@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>О нас | Mangystau Quest - Цифровой гид по Мангистау</title>
+    <meta name="description" content="Mangystau Quest - инновационная платформа для путешественников. Мы создаем лучший опыт исследования Мангистау с помощью AI технологий">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-dark: #0a0e27;
+            --primary-main: #1a1f3d;
+            --primary-light: #2a2f4f;
+            --accent-blue: #2563eb;
+            --accent-cyan: #06b6d4;
+            --accent-indigo: #4f46e5;
+            --accent-purple: #8b5cf6;
+            --text-white: #ffffff;
+            --text-gray: #a1a5b0;
+            --text-light: #cbd5e1;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --border-light: rgba(255, 255, 255, 0.1);
+            --card-bg: rgba(26, 31, 61, 0.95);
+            --gradient-primary: linear-gradient(135deg, #2563eb, #4f46e5);
+            --gradient-gold: linear-gradient(135deg, #fbbf24, #f59e0b);
+            --shadow-sm: 0 4px 6px rgba(0, 0, 0, 0.3);
+            --shadow-md: 0 10px 20px rgba(0, 0, 0, 0.4);
+            --shadow-lg: 0 20px 40px rgba(0, 0, 0, 0.5);
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 20px;
+            --radius-xl: 28px;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary-main) 100%);
+            color: var(--text-white);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        .navbar-premium {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(10, 14, 39, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border-light);
+            z-index: 1000;
+            padding: 16px 0;
+        }
+
+        .nav-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-premium {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.5rem;
+            font-weight: 700;
+            text-decoration: none;
+            color: var(--text-white);
+        }
+
+        .logo-premium i {
+            color: var(--accent-blue);
+            font-size: 1.75rem;
+        }
+
+        .logo-accent {
+            color: var(--accent-blue);
+        }
+
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+        }
+
+        .nav-link {
+            text-decoration: none;
+            color: var(--text-gray);
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+            padding: 8px 0;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: var(--text-white);
+        }
+
+        .nav-link.active::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: var(--gradient-primary);
+            border-radius: 2px;
+        }
+
+        .mobile-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--text-white);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .about-hero {
+            padding: 120px 24px 60px;
+            text-align: center;
+            background: linear-gradient(135deg, var(--primary-dark), var(--primary-main));
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .about-hero h1 {
+            font-size: 3rem;
+            margin-bottom: 16px;
+        }
+
+        .about-hero h1 i {
+            color: var(--accent-blue);
+            margin-right: 12px;
+        }
+
+        .about-hero p {
+            color: var(--text-gray);
+            font-size: 1.125rem;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* Mission Section */
+        .mission-section {
+            max-width: 1280px;
+            margin: 60px auto;
+            padding: 0 24px;
+        }
+
+        .mission-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-xl);
+            padding: 48px;
+            text-align: center;
+        }
+
+        .mission-icon {
+            width: 80px;
+            height: 80px;
+            background: rgba(37, 99, 235, 0.15);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 24px;
+        }
+
+        .mission-icon i {
+            font-size: 2.5rem;
+            color: var(--accent-blue);
+        }
+
+        .mission-card h2 {
+            font-size: 1.75rem;
+            margin-bottom: 16px;
+        }
+
+        .mission-card p {
+            color: var(--text-gray);
+            line-height: 1.8;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        /* Stats Section */
+        .stats-showcase {
+            max-width: 1280px;
+            margin: 60px auto;
+            padding: 0 24px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+        }
+
+        .stat-item {
+            background: var(--card-bg);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-lg);
+            padding: 32px 24px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .stat-item:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent-blue);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--accent-blue);
+            margin-bottom: 8px;
+        }
+
+        .stat-label {
+            color: var(--text-gray);
+            font-size: 0.875rem;
+        }
+
+        /* Features Section */
+        .features-about {
+            max-width: 1280px;
+            margin: 60px auto;
+            padding: 0 24px;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 48px;
+        }
+
+        .section-title h2 {
+            font-size: 2rem;
+            margin-bottom: 12px;
+        }
+
+        .section-title p {
+            color: var(--text-gray);
+        }
+
+        .features-about-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .feature-about-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-lg);
+            padding: 32px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .feature-about-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent-blue);
+        }
+
+        .feature-icon {
+            width: 70px;
+            height: 70px;
+            background: rgba(37, 99, 235, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+        }
+
+        .feature-icon i {
+            font-size: 2rem;
+            color: var(--accent-blue);
+        }
+
+        .feature-about-card h3 {
+            font-size: 1.25rem;
+            margin-bottom: 12px;
+        }
+
+        .feature-about-card p {
+            color: var(--text-gray);
+            font-size: 0.875rem;
+            line-height: 1.6;
+        }
+
+        /* Team Section */
+        .team-section {
+            max-width: 1280px;
+            margin: 60px auto;
+            padding: 0 24px;
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+        }
+
+        .team-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-lg);
+            padding: 24px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .team-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent-blue);
+        }
+
+        .team-avatar {
+            width: 100px;
+            height: 100px;
+            background: var(--gradient-primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 16px;
+            font-size: 2.5rem;
+            font-weight: 700;
+        }
+
+        .team-name {
+            font-size: 1.125rem;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .team-role {
+            font-size: 0.75rem;
+            color: var(--accent-blue);
+            margin-bottom: 12px;
+        }
+
+        .team-desc {
+            font-size: 0.75rem;
+            color: var(--text-gray);
+            line-height: 1.5;
+        }
+
+        /* Partners */
+        .partners-section {
+            max-width: 1280px;
+            margin: 60px auto;
+            padding: 0 24px;
+        }
+
+        .partners-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 30px;
+            text-align: center;
+        }
+
+        .partner-logo {
+            background: var(--card-bg);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-lg);
+            padding: 24px;
+            transition: all 0.3s ease;
+        }
+
+        .partner-logo:hover {
+            transform: translateY(-3px);
+            border-color: var(--accent-blue);
+        }
+
+        .partner-logo i {
+            font-size: 2.5rem;
+            color: var(--accent-blue);
+            margin-bottom: 12px;
+        }
+
+        .partner-logo span {
+            display: block;
+            font-size: 0.8rem;
+            color: var(--text-gray);
+        }
+
+        /* Footer */
+        .footer-premium {
+            background: var(--primary-dark);
+            border-top: 1px solid var(--border-light);
+            padding: 40px 0 30px;
+            margin-top: 60px;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid var(--border-light);
+            color: var(--text-gray);
+            font-size: 0.875rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .features-about-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .team-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .partners-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-menu {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: var(--primary-main);
+                flex-direction: column;
+                padding: 20px;
+                border-top: 1px solid var(--border-light);
+            }
+            
+            .nav-menu.show {
+                display: flex;
+            }
+            
+            .mobile-toggle {
+                display: block;
+            }
+
+            .about-hero h1 {
+                font-size: 2rem;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+            .features-about-grid {
+                grid-template-columns: 1fr;
+            }
+            .team-grid {
+                grid-template-columns: 1fr;
+            }
+            .partners-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .mission-card {
+                padding: 32px 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar-premium">
+        <div class="nav-container">
+            <a href="index.html" class="logo-premium">
+                <i class="fas fa-mountain"></i>
+                <span>Mangystau<span class="logo-accent">Quest</span></span>
+            </a>
+            <div class="nav-menu">
+                <a href="index.html" class="nav-link">Главная</a>
+                <a href="explore.html" class="nav-link">Исследовать</a>
+                <a href="about.html" class="nav-link active">О нас</a>
+                <a href="contacts.html" class="nav-link">Контакты</a>
+                <a href="partners.html" class="nav-link">Скидки</a>
+                <a href="login.html" class="btn-login-premium">Войти</a>
+            </div>
+            <button class="mobile-toggle" id="mobileToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <div class="about-hero">
+        <h1><i class="fas fa-heart"></i> О нас</h1>
+        <p>Mangystau Quest — инновационная платформа, созданная для того, чтобы открыть миру удивительный Мангистау</p>
+    </div>
+
+    <div class="mission-section">
+        <div class="mission-card">
+            <div class="mission-icon">
+                <i class="fas fa-bullseye"></i>
+            </div>
+            <h2>Наша миссия</h2>
+            <p>Сделать путешествия по Мангистау доступными, безопасными и незабываемыми. Мы объединяем передовые AI технологии, геймификацию и систему безопасности, чтобы каждый турист мог получить максимум от своего путешествия.</p>
+        </div>
+    </div>
+
+    <div class="stats-showcase">
+        <div class="stats-grid">
+            <div class="stat-item">
+                <div class="stat-number">50+</div>
+                <div class="stat-label">Достопримечательностей</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">5000+</div>
+                <div class="stat-label">Активных туристов</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">24/7</div>
+                <div class="stat-label">SOS поддержка</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">30%</div>
+                <div class="stat-label">Скидки у партнеров</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="features-about">
+        <div class="section-title">
+            <h2>Почему выбирают нас?</h2>
+            <p>Уникальные преимущества нашей платформы</p>
+        </div>
+        <div class="features-about-grid">
+            <div class="feature-about-card">
+                <div class="feature-icon"><i class="fas fa-robot"></i></div>
+                <h3>AI Travel Twin</h3>
+                <p>Искусственный интеллект создает персонализированные маршруты на основе ваших предпочтений и времени путешествия.</p>
+            </div>
+            <div class="feature-about-card">
+                <div class="feature-icon"><i class="fas fa-gamepad"></i></div>
+                <h3>Геймификация</h3>
+                <p>Получайте баллы за каждое посещение, открывайте достижения и соревнуйтесь с другими путешественниками.</p>
+            </div>
+            <div class="feature-about-card">
+                <div class="feature-icon"><i class="fas fa-shield-alt"></i></div>
+                <h3>SOS Безопасность</h3>
+                <p>Экстренная кнопка с автоматической отправкой координат спасательным службам 24/7.</p>
+            </div>
+            <div class="feature-about-card">
+                <div class="feature-icon"><i class="fas fa-tags"></i></div>
+                <h3>Кэшбэк баллами</h3>
+                <p>Накопленные баллы можно обменять на скидки у наших партнеров — отелей, ресторанов и турагентств.</p>
+            </div>
+            <div class="feature-about-card">
+                <div class="feature-icon"><i class="fas fa-camera"></i></div>
+                <h3>Фото-точки</h3>
+                <p>Профессиональные советы по съемке в лучших локациях Мангистау для идеальных фотографий.</p>
+            </div>
+            <div class="feature-about-card">
+                <div class="feature-icon"><i class="fas fa-map-marked-alt"></i></div>
+                <h3>Интерактивная карта</h3>
+                <p>Все достопримечательности на одной карте с возможностью построения маршрута и навигации.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="team-section">
+        <div class="section-title">
+            <h2>Наша команда</h2>
+            <p>Профессионалы, которые создают лучший опыт путешествий</p>
+        </div>
+        <div class="team-grid">
+            <div class="team-card">
+                <div class="team-avatar">А</div>
+                <h3 class="team-name">Айдар Нурланов</h3>
+                <div class="team-role">Основатель & CEO</div>
+                <p class="team-desc">Эксперт в сфере туризма с 10-летним опытом. Мечтает показать миру красоту Мангистау.</p>
+            </div>
+            <div class="team-card">
+                <div class="team-avatar">М</div>
+                <h3 class="team-name">Мария Ким</h3>
+                <div class="team-role">Tech Lead / AI Architect</div>
+                <p class="team-desc">Разработчик AI алгоритмов для персонализации маршрутов и рекомендаций.</p>
+            </div>
+            <div class="team-card">
+                <div class="team-avatar">Д</div>
+                <h3 class="team-name">Дмитрий Савельев</h3>
+                <div class="team-role">Lead Developer</div>
+                <p class="team-desc">Full-stack разработчик с 8-летним опытом. Отвечает за техническую архитектуру платформы.</p>
+            </div>
+            <div class="team-card">
+                <div class="team-avatar">С</div>
+                <h3 class="team-name">Салтанат Ержанова</h3>
+                <div class="team-role">Travel Expert</div>
+                <p class="team-desc">Исследователь Мангистау. Лично посетила все 50+ локаций на карте.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="partners-section">
+        <div class="section-title">
+            <h2>Наши партнеры</h2>
+            <p>С нами сотрудничают лучшие компании региона</p>
+        </div>
+        <div class="partners-grid">
+            <div class="partner-logo">
+                <i class="fas fa-hotel"></i>
+                <span>Grand Nur Plaza</span>
+            </div>
+            <div class="partner-logo">
+                <i class="fas fa-utensils"></i>
+                <span>Caspian Riviera</span>
+            </div>
+            <div class="partner-logo">
+                <i class="fas fa-bus"></i>
+                <span>Mangystau Tours</span>
+            </div>
+            <div class="partner-logo">
+                <i class="fas fa-shopping-bag"></i>
+                <span>Nomad Souvenirs</span>
+            </div>
+            <div class="partner-logo">
+                <i class="fas fa-tree"></i>
+                <span>Adventure Park</span>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer-premium">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>&copy; 2024 Mangystau Quest. Ваш надежный гид по Мангистау</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const mobileToggle = document.getElementById('mobileToggle');
+        const navMenu = document.querySelector('.nav-menu');
+        
+        if (mobileToggle) {
+            mobileToggle.addEventListener('click', () => {
+                navMenu.classList.toggle('show');
+            });
+        }
+
+        // Анимация появления карточек
+        const observerOptions = { threshold: 0.1, rootMargin: '0px 0px -50px 0px' };
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.stat-item, .feature-about-card, .team-card, .partner-logo').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(20px)';
+            el.style.transition = 'all 0.5s ease';
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>

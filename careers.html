@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Вакансии | Mangystau Quest - Работа в команде мечты</title>
+    <meta name="description" content="Карьера в Mangystau Quest. Актуальные вакансии, работа в IT, туризме, маркетинге. Присоединяйтесь к нашей команде!">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --primary-dark: #0a0e27; --primary-main: #1a1f3d; --primary-light: #2a2f4f;
+            --accent-blue: #2563eb; --accent-cyan: #06b6d4; --text-white: #ffffff;
+            --text-gray: #a1a5b0; --border-light: rgba(255, 255, 255, 0.1);
+            --card-bg: rgba(26, 31, 61, 0.95); --gradient-primary: linear-gradient(135deg, #2563eb, #4f46e5);
+            --radius-md: 12px; --radius-lg: 20px; --radius-xl: 28px;
+        }
+        body { font-family: 'Inter', sans-serif; background: linear-gradient(135deg, var(--primary-dark), var(--primary-main)); color: var(--text-white); }
+        .navbar-premium { position: fixed; top: 0; left: 0; right: 0; background: rgba(10, 14, 39, 0.95); backdrop-filter: blur(20px); border-bottom: 1px solid var(--border-light); z-index: 1000; padding: 16px 0; }
+        .nav-container { max-width: 1280px; margin: 0 auto; padding: 0 24px; display: flex; justify-content: space-between; align-items: center; }
+        .logo-premium { display: flex; align-items: center; gap: 10px; font-size: 1.5rem; font-weight: 700; text-decoration: none; color: var(--text-white); }
+        .logo-premium i { color: var(--accent-blue); font-size: 1.75rem; }
+        .logo-accent { color: var(--accent-blue); }
+        .nav-menu { display: flex; align-items: center; gap: 32px; }
+        .nav-link { text-decoration: none; color: var(--text-gray); font-weight: 500; transition: all 0.3s ease; padding: 8px 0; }
+        .nav-link:hover, .nav-link.active { color: var(--text-white); }
+        .nav-link.active::after { content: ''; position: absolute; bottom: -4px; left: 0; right: 0; height: 2px; background: var(--gradient-primary); border-radius: 2px; }
+        .mobile-toggle { display: none; background: none; border: none; color: var(--text-white); font-size: 1.5rem; cursor: pointer; }
+        .btn-login-premium { background: var(--gradient-primary); padding: 10px 24px; border-radius: var(--radius-md); text-decoration: none; color: white; font-weight: 600; display: flex; align-items: center; gap: 8px; }
+
+        .hero { padding: 120px 24px 60px; text-align: center; }
+        .hero h1 { font-size: 3rem; margin-bottom: 16px; }
+        .hero h1 i { color: var(--accent-blue); margin-right: 12px; }
+        .hero p { color: var(--text-gray); max-width: 700px; margin: 0 auto; }
+
+        .values-grid, .jobs-grid { max-width: 1280px; margin: 60px auto; padding: 0 24px; display: grid; gap: 30px; }
+        .values-grid { grid-template-columns: repeat(4, 1fr); }
+        .value-card, .job-card { background: var(--card-bg); border: 1px solid var(--border-light); border-radius: var(--radius-lg); padding: 32px; transition: all 0.3s ease; }
+        .value-card:hover, .job-card:hover { transform: translateY(-5px); border-color: var(--accent-blue); }
+        .value-icon { width: 60px; height: 60px; background: rgba(37, 99, 235, 0.15); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-bottom: 20px; }
+        .value-icon i { font-size: 1.5rem; color: var(--accent-blue); }
+        .value-card h3 { font-size: 1.25rem; margin-bottom: 12px; }
+        .value-card p { color: var(--text-gray); font-size: 0.875rem; }
+
+        .jobs-grid { grid-template-columns: repeat(2, 1fr); }
+        .job-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; flex-wrap: wrap; gap: 12px; }
+        .job-title { font-size: 1.25rem; font-weight: 700; }
+        .job-badge { background: rgba(37, 99, 235, 0.15); padding: 4px 12px; border-radius: 100px; font-size: 0.7rem; color: var(--accent-blue); }
+        .job-desc { color: var(--text-gray); font-size: 0.875rem; margin-bottom: 16px; line-height: 1.6; }
+        .job-details { display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 20px; }
+        .job-detail { display: flex; align-items: center; gap: 6px; font-size: 0.75rem; color: var(--text-gray); }
+        .job-detail i { color: var(--accent-cyan); }
+        .btn-apply { padding: 10px 20px; background: var(--gradient-primary); border: none; border-radius: var(--radius-md); color: white; font-weight: 600; cursor: pointer; transition: all 0.3s ease; width: 100%; }
+        .btn-apply:hover { transform: translateY(-2px); }
+
+        .form-section { max-width: 1280px; margin: 60px auto; padding: 0 24px; }
+        .form-container { background: var(--card-bg); border: 1px solid var(--border-light); border-radius: var(--radius-xl); padding: 48px; }
+        .form-title { text-align: center; margin-bottom: 32px; }
+        .form-title h2 { font-size: 1.5rem; margin-bottom: 8px; }
+        .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+        .form-group { margin-bottom: 24px; }
+        .form-group label { display: block; margin-bottom: 8px; font-size: 0.875rem; }
+        .form-group label i { margin-right: 8px; color: var(--accent-blue); }
+        .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 12px 16px; background: rgba(255, 255, 255, 0.05); border: 1px solid var(--border-light); border-radius: var(--radius-md); color: var(--text-white); font-family: inherit; }
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus { outline: none; border-color: var(--accent-blue); }
+        .full-width { grid-column: span 2; }
+        .btn-submit { width: 100%; padding: 14px; background: var(--gradient-primary); border: none; border-radius: var(--radius-md); color: white; font-weight: 600; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 10px; }
+        .btn-submit:hover { transform: translateY(-2px); }
+
+        .footer-premium { background: var(--primary-dark); border-top: 1px solid var(--border-light); padding: 40px 0 30px; margin-top: 60px; }
+        .container { max-width: 1280px; margin: 0 auto; padding: 0 24px; }
+        .footer-bottom { text-align: center; padding-top: 20px; border-top: 1px solid var(--border-light); color: var(--text-gray); font-size: 0.875rem; }
+
+        .alert-message { position: fixed; top: 100px; left: 50%; transform: translateX(-50%); background: var(--card-bg); border-left: 4px solid var(--success); padding: 16px 24px; border-radius: var(--radius-md); display: flex; align-items: center; gap: 12px; z-index: 1500; animation: slideDown 0.3s ease; }
+        @keyframes slideDown { from { opacity: 0; transform: translateX(-50%) translateY(-20px); } to { opacity: 1; transform: translateX(-50%) translateY(0); } }
+
+        @media (max-width: 1024px) { .values-grid { grid-template-columns: repeat(2, 1fr); } .jobs-grid { grid-template-columns: 1fr; } .form-grid { grid-template-columns: 1fr; } .full-width { grid-column: span 1; } }
+        @media (max-width: 768px) {
+            .nav-menu { display: none; position: absolute; top: 100%; left: 0; right: 0; background: var(--primary-main); flex-direction: column; padding: 20px; }
+            .nav-menu.show { display: flex; }
+            .mobile-toggle { display: block; }
+            .hero h1 { font-size: 2rem; }
+            .values-grid { grid-template-columns: 1fr; }
+            .form-container { padding: 32px 24px; }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar-premium">
+        <div class="nav-container">
+            <a href="index.html" class="logo-premium"><i class="fas fa-mountain"></i><span>Mangystau<span class="logo-accent">Quest</span></span></a>
+            <div class="nav-menu">
+                <a href="index.html" class="nav-link">Главная</a>
+                <a href="partners-business.html" class="nav-link">Партнерам</a>
+                <a href="careers.html" class="nav-link active">Вакансии</a>
+                <a href="about.html" class="nav-link">О нас</a>
+                <a href="contacts.html" class="nav-link">Контакты</a>
+                <a href="login.html" class="btn-login-premium">Войти</a>
+            </div>
+            <button class="mobile-toggle" id="mobileToggle"><i class="fas fa-bars"></i></button>
+        </div>
+    </nav>
+
+    <div class="hero">
+        <h1><i class="fas fa-briefcase"></i> Работа в Mangystau Quest</h1>
+        <p>Присоединяйтесь к команде, которая создает лучший туристический опыт в Мангистау</p>
+    </div>
+
+    <div class="values-grid">
+        <div class="value-card"><div class="value-icon"><i class="fas fa-heart"></i></div><h3>Страсть к путешествиям</h3><p>Мы любим Мангистау и хотим показать его миру</p></div>
+        <div class="value-card"><div class="value-icon"><i class="fas fa-lightbulb"></i></div><h3>Инновации</h3><p>Используем передовые технологии для лучшего опыта</p></div>
+        <div class="value-card"><div class="value-icon"><i class="fas fa-users"></i></div><h3>Команда</h3><p>Работаем вместе, поддерживая друг друга</p></div>
+        <div class="value-card"><div class="value-icon"><i class="fas fa-chart-line"></i></div><h3>Рост</h3><p>Постоянно развиваемся и учимся новому</p></div>
+    </div>
+
+    <div class="jobs-grid">
+        <div class="job-card"><div class="job-header"><h3 class="job-title">Frontend Developer</h3><span class="job-badge">Full-time</span></div><div class="job-desc">Разработка интерфейсов на HTML, CSS, JavaScript. Создание адаптивных и производительных веб-приложений.</div><div class="job-details"><span class="job-detail"><i class="fas fa-map-marker-alt"></i> Актау / Удаленно</span><span class="job-detail"><i class="fas fa-money-bill"></i> от 300 000 ₸</span><span class="job-detail"><i class="fas fa-clock"></i> Полный день</span></div><button class="btn-apply" onclick="openApplyModal('Frontend Developer')">Откликнуться →</button></div>
+        <div class="job-card"><div class="job-header"><h3 class="job-title">Backend Developer (PHP)</h3><span class="job-badge">Full-time</span></div><div class="job-desc">Разработка API, работа с базами данных MySQL, оптимизация производительности.</div><div class="job-details"><span class="job-detail"><i class="fas fa-map-marker-alt"></i> Актау / Удаленно</span><span class="job-detail"><i class="fas fa-money-bill"></i> от 350 000 ₸</span><span class="job-detail"><i class="fas fa-clock"></i> Полный день</span></div><button class="btn-apply" onclick="openApplyModal('Backend Developer (PHP)')">Откликнуться →</button></div>
+        <div class="job-card"><div class="job-header"><h3 class="job-title">Travel Expert / Гид</h3><span class="job-badge">Full-time</span></div><div class="job-desc">Знание достопримечательностей Мангистау, составление маршрутов, консультирование туристов.</div><div class="job-details"><span class="job-detail"><i class="fas fa-map-marker-alt"></i> Актау / Разъездная</span><span class="job-detail"><i class="fas fa-money-bill"></i> от 250 000 ₸</span><span class="job-detail"><i class="fas fa-clock"></i> Гибкий график</span></div><button class="btn-apply" onclick="openApplyModal('Travel Expert / Гид')">Откликнуться →</button></div>
+        <div class="job-card"><div class="job-header"><h3 class="job-title">Marketing Manager</h3><span class="job-badge">Full-time</span></div><div class="job-desc">Продвижение бренда, SMM, контент-маркетинг, работа с партнерами.</div><div class="job-details"><span class="job-detail"><i class="fas fa-map-marker-alt"></i> Актау</span><span class="job-detail"><i class="fas fa-money-bill"></i> от 280 000 ₸</span><span class="job-detail"><i class="fas fa-clock"></i> Полный день</span></div><button class="btn-apply" onclick="openApplyModal('Marketing Manager')">Откликнуться →</button></div>
+        <div class="job-card"><div class="job-header"><h3 class="job-title">UI/UX Designer</h3><span class="job-badge">Full-time</span></div><div class="job-desc">Дизайн интерфейсов, создание прототипов, исследование пользовательского опыта.</div><div class="job-details"><span class="job-detail"><i class="fas fa-map-marker-alt"></i> Актау / Удаленно</span><span class="job-detail"><i class="fas fa-money-bill"></i> от 300 000 ₸</span><span class="job-detail"><i class="fas fa-clock"></i> Полный день</span></div><button class="btn-apply" onclick="openApplyModal('UI/UX Designer')">Откликнуться →</button></div>
+        <div class="job-card"><div class="job-header"><h3 class="job-title">Customer Support Specialist</h3><span class="job-badge">Full-time</span></div><div class="job-desc">Поддержка пользователей, обработка обращений, помощь туристам.</div><div class="job-details"><span class="job-detail"><i class="fas fa-map-marker-alt"></i> Актау</span><span class="job-detail"><i class="fas fa-money-bill"></i> от 200 000 ₸</span><span class="job-detail"><i class="fas fa-clock"></i> Сменный график</span></div><button class="btn-apply" onclick="openApplyModal('Customer Support Specialist')">Откликнуться →</button></div>
+    </div>
+
+    <div class="form-section">
+        <div class="form-container">
+            <div class="form-title"><h2>Отправить резюме</h2><p>Заполните форму, и мы свяжемся с вами</p></div>
+            <form id="careerForm">
+                <div class="form-grid">
+                    <div class="form-group"><label><i class="fas fa-user"></i> ФИО *</label><input type="text" id="fullname" required></div>
+                    <div class="form-group"><label><i class="fas fa-envelope"></i> Email *</label><input type="email" id="email" required></div>
+                    <div class="form-group"><label><i class="fas fa-phone"></i> Телефон *</label><input type="tel" id="phone" required></div>
+                    <div class="form-group"><label><i class="fas fa-briefcase"></i> Вакансия *</label><select id="position"><option value="">Выберите вакансию</option><option>Frontend Developer</option><option>Backend Developer (PHP)</option><option>Travel Expert / Гид</option><option>Marketing Manager</option><option>UI/UX Designer</option><option>Customer Support Specialist</option></select></div>
+                    <div class="form-group"><label><i class="fas fa-file-alt"></i> Опыт работы</label><textarea id="experience" rows="3" placeholder="Расскажите о вашем опыте..."></textarea></div>
+                    <div class="form-group"><label><i class="fas fa-link"></i> Ссылка на резюме / портфолио</label><input type="text" id="portfolio" placeholder="https://..."></div>
+                    <div class="form-group full-width"><label><i class="fas fa-comment"></i> Дополнительная информация</label><textarea id="message" rows="3" placeholder="Почему вы хотите работать с нами?"></textarea></div>
+                </div>
+                <button type="submit" class="btn-submit"><i class="fas fa-paper-plane"></i> Отправить резюме</button>
+            </form>
+        </div>
+    </div>
+
+    <footer class="footer-premium"><div class="container"><div class="footer-bottom"><p>&copy; 2026 Mangystau Quest. Присоединяйтесь к нашей команде!</p></div></div></footer>
+
+    <script>
+        const mobileToggle = document.getElementById('mobileToggle');
+        const navMenu = document.querySelector('.nav-menu');
+        if (mobileToggle) { mobileToggle.addEventListener('click', () => { navMenu.classList.toggle('show'); }); }
+
+        function showAlert(message, isError = false) {
+            const alertDiv = document.createElement('div'); alertDiv.className = 'alert-message';
+            alertDiv.style.borderLeftColor = isError ? 'var(--danger)' : 'var(--success)';
+            alertDiv.innerHTML = `<i class="fas ${isError ? 'fa-exclamation-circle' : 'fa-check-circle'}"></i><span>${message}</span>`;
+            document.body.appendChild(alertDiv); setTimeout(() => alertDiv.remove(), 4000);
+        }
+
+        function openApplyModal(position) { document.getElementById('position').value = position; document.getElementById('careerForm').scrollIntoView({ behavior: 'smooth' }); }
+
+        document.getElementById('careerForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const fullname = document.getElementById('fullname').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const phone = document.getElementById('phone').value.trim();
+            if (!fullname) { showAlert('Введите ФИО', true); return; }
+            if (!email || !email.includes('@')) { showAlert('Введите корректный email', true); return; }
+            if (!phone) { showAlert('Введите номер телефона', true); return; }
+            const applications = JSON.parse(localStorage.getItem('job_applications') || '[]');
+            applications.push({ id: Date.now(), fullname, email, phone, position: document.getElementById('position').value, date: new Date().toISOString() });
+            localStorage.setItem('job_applications', JSON.stringify(applications));
+            showAlert('✅ Резюме отправлено! Мы свяжемся с вами в ближайшее время.');
+            document.getElementById('careerForm').reset();
+        });
+    </script>
+</body>
+</html>

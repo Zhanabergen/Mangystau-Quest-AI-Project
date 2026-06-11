@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Все места Мангистау | Полный гид по достопримечательностям</title>
+    <meta name="description" content="Все достопримечательности Мангистау: Бозжыра, Бекет-Ата, Шакпак-Ата, микрорайоны Актау, парки, набережные и другие удивительные места">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-dark: #0a0e27;
+            --primary-main: #1a1f3d;
+            --primary-light: #2a2f4f;
+            --accent-blue: #2563eb;
+            --accent-cyan: #06b6d4;
+            --accent-indigo: #4f46e5;
+            --text-white: #ffffff;
+            --text-gray: #a1a5b0;
+            --text-light: #cbd5e1;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --border-light: rgba(255, 255, 255, 0.1);
+            --card-bg: rgba(26, 31, 61, 0.95);
+            --gradient-primary: linear-gradient(135deg, #2563eb, #4f46e5);
+            --gradient-gold: linear-gradient(135deg, #fbbf24, #f59e0b);
+            --shadow-sm: 0 4px 6px rgba(0, 0, 0, 0.3);
+            --shadow-md: 0 10px 20px rgba(0, 0, 0, 0.4);
+            --shadow-lg: 0 20px 40px rgba(0, 0, 0, 0.5);
+            --radius-md: 12px;
+            --radius-lg: 20px;
+            --radius-xl: 28px;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary-main) 100%);
+            color: var(--text-white);
+            line-height: 1.6;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* Navigation */
+        .navbar-premium {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(10, 14, 39, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border-light);
+            z-index: 1000;
+            padding: 16px 0;
+        }
+
+        .nav-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-premium {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.5rem;
+            font-weight: 700;
+            text-decoration: none;
+            color: var(--text-white);
+        }
+
+        .logo-premium i {
+            color: var(--accent-blue);
+            font-size: 1.75rem;
+        }
+
+        .logo-accent {
+            color: var(--accent-blue);
+        }
+
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+        }
+
+        .nav-link {
+            text-decoration: none;
+            color: var(--text-gray);
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+            padding: 8px 0;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: var(--text-white);
+        }
+
+        .nav-link.active::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: var(--gradient-primary);
+            border-radius: 2px;
+        }
+
+        .btn-login-premium {
+            background: var(--gradient-primary);
+            padding: 10px 24px;
+            border-radius: var(--radius-md);
+            text-decoration: none;
+            color: white;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .mobile-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--text-white);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Header */
+        .all-places-header {
+            background: linear-gradient(135deg, var(--primary-dark), var(--primary-main));
+            padding: 120px 24px 60px;
+            text-align: center;
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .all-places-header h1 {
+            font-size: 3rem;
+            margin-bottom: 16px;
+        }
+
+        .all-places-header p {
+            color: var(--text-gray);
+            font-size: 1.125rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .header-stats {
+            display: flex;
+            justify-content: center;
+            gap: 48px;
+            margin-top: 40px;
+            flex-wrap: wrap;
+        }
+
+        .header-stat {
+            text-align: center;
+        }
+
+        .header-stat .number {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--accent-blue);
+        }
+
+        .header-stat .label {
+            font-size: 0.875rem;
+            color: var(--text-gray);
+        }
+
+        /* Filters */
+        .filters-section {
+            padding: 32px 24px;
+            background: rgba(26, 31, 61, 0.5);
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 80px;
+            z-index: 100;
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .filters-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .category-filters {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 8px 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border-light);
+            border-radius: 100px;
+            color: var(--text-gray);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.875rem;
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            background: var(--gradient-primary);
+            color: white;
+            border-color: transparent;
+        }
+
+        .search-box {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-md);
+            padding: 8px 16px;
+        }
+
+        .search-box i {
+            color: var(--text-gray);
+        }
+
+        .search-box input {
+            background: none;
+            border: none;
+            color: var(--text-white);
+            font-size: 1rem;
+            min-width: 250px;
+        }
+
+        .search-box input::placeholder {
+            color: var(--text-gray);
+        }
+
+        .search-box input:focus {
+            outline: none;
+        }
+
+        /* Places Grid */
+        .places-grid {
+            max-width: 1280px;
+            margin: 48px auto;
+            padding: 0 24px;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+        }
+
+        .place-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .place-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--accent-blue);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .place-image {
+            position: relative;
+            height: 220px;
+            background: linear-gradient(135deg, var(--primary-light), var(--primary-main));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .place-image i {
+            font-size: 4rem;
+            color: var(--accent-blue);
+            opacity: 0.5;
+        }
+
+        .place-category {
+            position: absolute;
+            top: 16px;
+            left: 16px;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(10px);
+            padding: 4px 12px;
+            border-radius: 100px;
+            font-size: 0.75rem;
+            font-weight: 500;
+        }
+
+        .place-rating {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(10px);
+            padding: 4px 12px;
+            border-radius: 100px;
+            font-size: 0.75rem;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .place-rating i {
+            font-size: 0.75rem;
+            color: var(--warning);
+        }
+
+        .place-content {
+            padding: 20px;
+        }
+
+        .place-content h3 {
+            font-size: 1.25rem;
+            margin-bottom: 8px;
+        }
+
+        .place-location {
+            color: var(--text-gray);
+            font-size: 0.75rem;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .place-description {
+            color: var(--text-light);
+            font-size: 0.875rem;
+            line-height: 1.5;
+            margin-bottom: 16px;
+        }
+
+        .place-tags {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 16px;
+            flex-wrap: wrap;
+        }
+
+        .place-tag {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 4px 12px;
+            border-radius: 100px;
+            font-size: 0.7rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .place-actions {
+            display: flex;
+            gap: 12px;
+            border-top: 1px solid var(--border-light);
+            padding-top: 16px;
+        }
+
+        .btn-place {
+            flex: 1;
+            padding: 8px;
+            border-radius: var(--radius-md);
+            text-align: center;
+            font-size: 0.875rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            border: none;
+        }
+
+        .btn-route-place {
+            background: rgba(37, 99, 235, 0.1);
+            border: 1px solid var(--accent-blue);
+            color: var(--accent-blue);
+        }
+
+        .btn-route-place:hover {
+            background: var(--accent-blue);
+            color: white;
+        }
+
+        .btn-details {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border-light);
+            color: var(--text-white);
+        }
+
+        .btn-details:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .no-results {
+            text-align: center;
+            padding: 60px;
+            color: var(--text-gray);
+        }
+
+        .no-results i {
+            font-size: 4rem;
+            margin-bottom: 16px;
+            display: block;
+        }
+
+        /* Back to Top */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: var(--gradient-primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            z-index: 1000;
+            border: none;
+        }
+
+        .back-to-top.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .back-to-top:hover {
+            transform: translateY(-5px);
+        }
+
+        /* Footer */
+        .footer-premium {
+            background: var(--primary-dark);
+            border-top: 1px solid var(--border-light);
+            padding: 60px 0 30px;
+            margin-top: 60px;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid var(--border-light);
+            color: var(--text-gray);
+            font-size: 0.875rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-menu {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: var(--primary-main);
+                flex-direction: column;
+                padding: 20px;
+                border-top: 1px solid var(--border-light);
+            }
+            
+            .nav-menu.show {
+                display: flex;
+            }
+            
+            .mobile-toggle {
+                display: block;
+            }
+            
+            .all-places-header h1 {
+                font-size: 2rem;
+            }
+            
+            .filters-container {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            
+            .category-filters {
+                justify-content: center;
+            }
+            
+            .search-box input {
+                min-width: auto;
+            }
+            
+            .places-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            
+            .header-stats {
+                gap: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar-premium">
+        <div class="nav-container">
+            <a href="index.html" class="logo-premium">
+                <i class="fas fa-mountain"></i>
+                <span>Mangystau<span class="logo-accent">Quest</span></span>
+            </a>
+            <div class="nav-menu">
+                <a href="index.html" class="nav-link">Главная</a>
+                <a href="map.html" class="nav-link">Карта</a>
+                <a href="all-places.html" class="nav-link active">Все места</a>
+                <a href="ai-guide.html" class="nav-link">AI Гид</a>
+                <a href="login.html" class="btn-login-premium">
+                    <i class="fas fa-user"></i>
+                    <span>Войти</span>
+                </a>
+            </div>
+            <button class="mobile-toggle" id="mobileToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <div class="all-places-header">
+        <h1><i class="fas fa-map-marked-alt"></i> Все места Мангистау</h1>
+        <p>Полный гид по достопримечательностям региона: от природных чудес до городских локаций</p>
+        <div class="header-stats">
+            <div class="header-stat">
+                <div class="number">45+</div>
+                <div class="label">Уникальных мест</div>
+            </div>
+            <div class="header-stat">
+                <div class="number">10</div>
+                <div class="label">Микрорайонов Актау</div>
+            </div>
+            <div class="header-stat">
+                <div class="number">7</div>
+                <div class="label">Природных объектов</div>
+            </div>
+            <div class="header-stat">
+                <div class="number">8+</div>
+                <div class="label">Культурных объектов</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="filters-section">
+        <div class="filters-container">
+            <div class="category-filters" id="categoryFilters">
+                <button class="filter-btn active" data-category="Все">Все</button>
+                <button class="filter-btn" data-category="Природа">🏔️ Природа</button>
+                <button class="filter-btn" data-category="Духовное">🕌 Духовное</button>
+                <button class="filter-btn" data-category="История">📜 История</button>
+                <button class="filter-btn" data-category="Район">🏙️ Район</button>
+                <button class="filter-btn" data-category="Парк">🌳 Парк</button>
+                <button class="filter-btn" data-category="Набережная">🌊 Набережная</button>
+                <button class="filter-btn" data-category="Торговый центр">🛍️ ТЦ</button>
+                <button class="filter-btn" data-category="Гора">⛰️ Гора</button>
+                <button class="filter-btn" data-category="Озеро">💧 Озеро</button>
+            </div>
+            <div class="search-box">
+                <i class="fas fa-search"></i>
+                <input type="text" id="searchInput" placeholder="Поиск мест...">
+            </div>
+        </div>
+    </div>
+
+    <div class="places-grid" id="placesGrid">
+        <!-- Природные достопримечательности -->
+        <div class="place-card" data-category="Природа" data-name="бозжыра каньон">
+            <div class="place-image"><i class="fas fa-mountain"></i><span class="place-category">Природа</span><div class="place-rating"><i class="fas fa-star"></i><span>4.9</span></div></div>
+            <div class="place-content"><h3>Бозжыра</h3><div class="place-location"><i class="fas fa-map-marker-alt"></i><span>Каньон, 150 км от Актау</span></div><p class="place-description">Уникальный каньон с белыми скалами мелового периода. Высота скал достигает 150 метров. Одно из самых фотографируемых мест Казахстана.</p><div class="place-tags"><span class="place-tag"><i class="far fa-clock"></i> 3-4 часа</span><span class="place-tag"><i class="fas fa-camera"></i> Рассвет/Закат</span><span class="place-tag"><i class="fas fa-chart-line"></i> Средняя сложность</span></div><div class="place-actions"><button class="btn-place btn-route-place" onclick="buildRoute(44.5333, 52.0167, 'Бозжыра')"><i class="fas fa-directions"></i> Маршрут</button><button class="btn-place btn-details" onclick="showDetails('Бозжыра', 'Уникальный каньон с белыми скалами мелового периода. Высота скал достигает 150 метров. Лучшее время для посещения: май-октябрь. Обязательно берите с собой воду и головной убор.')"><i class="fas fa-info-circle"></i> Подробнее</button></div></div>
+        </div>
+
+        <div class="place-card" data-category="Духовное" data-name="бекет-ата мечеть">
+            <div class="place-image"><i class="fas fa-mosque"></i><span class="place-category">Духовное</span><div class="place-rating"><i class="fas fa-star"></i><span>4.8</span></div></div>
+            <div class="place-content"><h3>Бекет-Ата</h3><div class="place-location"><i class="fas fa-map-marker-alt"></i><span>Подземная мечеть</span></div><p class="place-description">Подземная мечеть XVIII века, высеченная в скале. Духовный центр Мангистау. Место паломничества верующих со всего Казахстана.</p><div class="place-tags"><span class="place-tag"><i class="far fa-clock"></i> 2 часа</span><span class="place-tag"><i class="fas fa-camera"></i> Полдень</span><span class="place-tag"><i class="fas fa-chart-line"></i> Легкая</span></div><div class="place-actions"><button class="btn-place btn-route-place" onclick="buildRoute(43.3500, 54.0833, 'Бекет-Ата')"><i class="fas fa-directions"></i> Маршрут</button><button class="btn-place btn-details" onclick="showDetails('Бекет-Ата', 'Подземная мечеть, высеченная в скале в XVIII веке. Состоит из нескольких залов, включая молельный зал с куполом. Место силы и паломничества.')"><i class="fas fa-info-circle"></i> Подробнее</button></div></div>
+        </div>
+
+        <div class="place-card" data-category="Духовное" data-name="шакпак-ата">
+            <div class="place-image"><i class="fas fa-landmark"></i><span class="place-category">Духовное</span><div class="place-rating"><i class="fas fa-star"></i><span>4.7</span></div></div>
+            <div class="place-content"><h3>Шакпак-Ата</h3><div class="place-location"><i class="fas fa-map-marker-alt"></i><span>Некрополь, 120 км от Актау</span></div><p class="place-description">Древний некрополь и подземная мечеть IX-X века. Уникальный архитектурный комплекс, высеченный в скале.</p><div class="place-tags"><span class="place-tag"><i class="far fa-clock"></i> 2 часа</span><span class="place-tag"><i class="fas fa-camera"></i> Закат</span><span class="place-tag"><i class="fas fa-chart-line"></i> Средняя</span></div><div class="place-actions"><button class="btn-place btn-route-place" onclick="buildRoute(44.0167, 52.0000, 'Шакпак-Ата')"><i class="fas fa-directions"></i> Маршрут</button><button class="btn-place btn-details" onclick="showDetails('Шакпак-Ата', 'Древний некрополь и подземная мечеть. Комплекс включает мечеть, кельи для медитаций и древние захоронения. Возраст - более 1000 лет.')"><i class="fas fa-info-circle"></i> Подробнее</button></div></div>
+        </div>
+
+        <!-- Микрорайоны Актау -->
+        <div class="place-card" data-category="Район" data-name="1 микрорайон актау">
+            <div class="place-image"><i class="fas fa-city"></i><span class="place-category">Район</span><div class="place-rating"><i class="fas fa-star"></i><span>4.5</span></div></div>
+            <div class="place-content"><h3>Микрорайон 1</h3><div class="place-location"><i class="fas fa-map-marker-alt"></i><span>Центр Актау</span></div><p class="place-description">Исторический центр Актау с красивой набережной и парками. Здесь расположены главные административные здания города.</p><div class="place-tags"><span class="place-tag"><i class="far fa-clock"></i> 1-2 часа</span><span class="place-tag"><i class="fas fa-camera"></i> Весь день</span><span class="place-tag"><i class="fas fa-utensils"></i> Кафе и рестораны</span></div><div class="place-actions"><button class="btn-place btn-route-place" onclick="buildRoute(43.6512, 51.1542, 'Микрорайон 1 Актау')"><i class="fas fa-directions"></i> Маршрут</button><button class="btn-place btn-details" onclick="showDetails('Микрорайон 1', 'Исторический центр города. Обязательно посетите центральный парк и прогуляйтесь по набережной. Много кафе и магазинов.')"><i class="fas fa-info-circle"></i> Подробнее</button></div></div>
+        </div>
+
+        <div class="place-card" data-category="Район" data-name="2 микрорайон актау">
+            <div class="place-image"><i class="fas fa-building"></i><span class="place-category">Район</span><div class="place-rating"><i class="fas fa-star"></i><span>4.4</span></div></div>
+            <div class="place-content"><h3>Микрорайон 2</h3><div class="place-location"><i class="fas fa-map-marker-alt"></i><span>Старый город</span></div><p class="place-description">Один из старейших микрорайонов Актау с уникальной советской архитектурой и уютными дворами.</p><div class="place-tags"><span class="place-tag"><i class="far fa-clock"></i> 1 час</span><span class="place-tag"><i class="fas fa-camera"></i> Утро</span><span class="place-tag"><i class="fas fa-history"></i> Исторический</span></div><div class="place-actions"><button class="btn-place btn-route-place" onclick="buildRoute(43.6535, 51.1578, 'Микрорайон 2 Актау')"><i class="fas fa-directions"></i> Маршрут</button><button class="btn-place btn-details" onclick="showDetails('Микрорайон 2', 'Один из первых микрорайонов города. Обратите внимание на архитектуру 1960-х годов. Атмосферное место для прогулок.')"><i class="fas fa-info-circle"></i> Подробнее</button></div></div>
+        </div>
+
+        <div class="place-card" data-category="Район" data-name="3 микрорайон актау">
+            <div class="place-image"><i class="fas fa-shopping-bag"></i><span class="place-category">Район</span><div class="place-rating"><i class="fas fa-star"></i><span>4.7</span></div></div>
+            <div class="place-content"><h3>Микрорайон 3</h3><div class="place-location"><i class="fas fa-map-marker-alt"></i><span>Торговый центр Актау</span></div><p class="place-description">Торговый центр Актау с множеством магазинов, кафе и ресторанов. Сердце городской жизни.</p><div class="place-tags"><span class="place-tag"><i class="far fa-clock"></i> 2-3 часа</span><span class="place-tag"><i class="fas fa-camera"></i> Вечер</span><span class="place-tag"><i class="fas fa-shopping-cart"></i> Шопинг</span></div><div class="place-actions"><button class="btn-place btn-route-place" onclick="buildRoute(43.6550, 51.1600, 'Микрорайон 3 Актау')"><i class="fas fa-directions"></i> Маршрут</button><button class="btn-place btn-details" onclick="showDetails('Микрорайон 3', 'Главный торговый район города. Множество магазинов, кафе, ресторанов. Лучшее место для шопинга и вечернего отдыха.')"><i class="fas fa-info-circle"></i> Подробнее</button></div></div>
+        </div>
+
+        <div class="place-card" data-category="Район" data-name="4 микрорайон актау">
+            <div class="place-image"><i class="fas fa-water"></i><span class="place-category">Район</span><div class="place-rating"><i class="fas fa-star"></i><span>4.6</span></div></div>
+            <div class="place-content"><h3>Микрорайон 4</h3><div class="place-location"><i class="fas fa-map-marker-alt"></i><span>Вид на Каспий</span></div><p class="place-description">Спокойный жилой район с красивыми видами на Каспийское море. Идеален для спокойных прогулок.</p><div class="place-tags"><span class="place-tag"><i class="far fa-clock"></i> 1 час</span><span class="place-tag"><i class="fas fa-camera"></i> Закат</span><span class="place-tag"><i class="fas fa-water"></i> Вид на море</span></div><div class="place-actions"><button class="btn-place btn-route-place" onclick="buildRoute(43.6480, 51.1480, 'Микрорайон 4 Актау')"><i class="fas fa-directions"></i> Маршрут</button><button class="btn-place btn-details" onclick="showDetails('Микрорайон 4', 'Тихий район с прекрасными видами на море. Отличные места для фото закатов. Много уютных двориков.')"><i class="fas fa-info-circle"></i> Подробнее</button></div></div>
+        </div>
+
+        <div class="place-card" data-category="Район" data-name="5 микрорайон актау">
+            <div class="place-image"><i class="fas fa-home"></i><span class="place-category">Район</span><div class="place-rating"><i class="fas fa-star"></i><span>4.5</span></div></div>
+            <div class="place-content"><h3>Микрорайон 5</h3><div class="place-location"><i class="fas fa-map-marker-alt"></i><span>Престижный район</span></div><p class="place-description">Престижный район Актау с современными жилыми комплексами и развитой инфраструктурой.</p><div class="place-tags"><span class="place-tag"><i class="far fa-clock"></i> 1 час</span><span class="place-tag"><i class="fas fa-camera"></i> Любое</span><span class="place-tag"><i class="fas fa-coffee"></i> Кофейни</span></div><div class="place-actions"><button class="btn-place btn-route-place" onclick="buildRoute(43.6450, 51.1450, 'Микрорайон 5 Актау')"><i class="fas fa-directions"></i> Маршрут</button><button class="btn-place btn-details" onclick="showDetails('Микрорайон 5', 'Современный район с новой инфраструктурой. Много кофеен, ресторанов. Приятное место для прогулок.')"><i class="fas fa-info-circle"></i> Подробнее</button></div></div>
+        </div>
+
+        <div class="place-card" data-category="Район" data-name="6 микрорайон актау">
+            <div class="place-image"><i class="fas fa-graduation-cap"></i><span class="place-category">Район</span><div class="place-rating"><i class="fas fa-star"></i><span>4.3</span></div></div>
+            <div class="place-content"><h3>Микрорайон 18a</h3><div class="place-location"><i class="fas fa-map-marker-alt"></i><span>Образовательный центр</span></div><p class="place-description">Район с самым большим количеством образовательных учреждений и спортивных объектов.</p><div class="place-tags"><span class="place-tag"><i class="far fa-clock"></i> 1-2 часа</span><span class="place-tag"><i class="fas fa-camera"></i> День</span><span class="place-tag"><i class="fas fa-futbol"></i> Спорт</span></div><div class="place-actions"><button class="btn-place btn-route-place" onclick="buildRoute(43.6420, 51.1400, 'Микрорайон 6 Актау')"><i class="fas fa-directions"></i> Маршрут</button><button class="btn-place btn-details" onclick="showDetails('Микрорайон 6', 'Посетите спортивный комплекс и стадион. Район известен своей спортивной инфраструктурой.')"><i class="fas fa-info-circle"></i> Подробнее</button></div></div>
+        </div>
+
+        <div class="place-card" data-category="Район" data-name="7 микрорайон актау">
+            <div class="place-image"><i class="fas fa-tree"></i><span class="place-category">Район</span><div class="place-rating"><i class="fas fa-star"></i><span>4.4</span></div></div>
+            <div class="place-content"><h3>Микрорайон 17</h3><div class="place-location"><i class="fas fa-map-marker-alt"></i><span>Зеленый район</span></div><p class="place-description">Зеленый район Актау с множеством парков и скверов. Идеален для семейного отдыха.</p><div class="place-tags"><span class="place-tag"><i class="far fa-clock"></i> 1 час</span><span class="place-tag"><i class="fas fa-camera"></i> Утро</span><span class="place-tag"><i class="fas fa-child"></i> Семейный</span></div><div class="place-actions"><button class="btn-place btn-route-place" onclick="buildRoute(43.6390, 51.1350, 'Микрорайон 7 Актау')"><i class="fas fa-directions"></i> Маршрут</button><button class="btn-place btn-details" onclick="showDetails('Микрорайон 7', 'Самый зеленый район города. Идеально для утренних пробежек и семейных прогулок. Много парков.')"><i class="fas fa-info-circle"></i> Подробнее</button></div></div>
+        </div>
+
+        <div class="place-card" data-category="Район" data-name="8 микрорайон актау">
+            <div class="place-image"><i class="fas fa-music"></i><span class="place-category">Район</span><div class="place-rating"><i class="fas fa-star"></i><span>4.8</span></div></div>
+            <div class="place-content"><h3>Микрорайон 15</h3><div class="place-location"><i class="fas fa-map-marker-alt"></i><span>Молодежный центр</span></div><p class="place-description">Молодежный район с современными кафе, клубами и развлекательными центрами. Ночная жизнь города.</p><div class="place-tags"><span class="place-tag"><i class="far fa-clock"></i> 3-4 часа</span><span class="place-tag"><i class="fas fa-camera"></i> Вечер</span><span class="place-tag"><i class="fas fa-glass-cheers"></i> Ночная жизнь</span></div><div class="place-actions"><button class="btn-place btn-route-place" onclick="buildRoute(43.6360, 51.1300, 'Микрорайон 8 Актау')"><i class="fas fa-directions"></i> Маршрут</button><button class="btn-place btn-details" onclick="showDetails('Микрорайон 8', 'Центр молодежной жизни Актау. Лучшие клубы, бары и рестораны. Место для вечернего отдыха.')"><i class="fas fa-info-circle"></i> Подробнее</button></div></div>
+        </div>
+
+        <div class="place-card" data-category="Район" data-name="9 микрорайон актау">
+            <div class="place-image"><i class="fas fa-home"></i><span class="place-category">Район</span><div class="place-rating"><i class="fas fa-star"></i><span>4.2</span></div></div>
+            <div class="place-content"><h3>Микрорайон 13</h3><div class="place-location"><i class="fas fa-map-marker-alt"></i><span>Тихий район</span></div><p class="place-description">Тихий район Актау, идеальный для семейного отдыха. Много детских площадок.</p><div class="place-tags"><span class="place-tag"><i class="far fa-clock"></i> 1 час</span><span class="place-tag"><i class="fas fa-camera"></i> День</span><span class="place-tag"><i class="fas fa-family"></i> Семейный</span></div><div class="place-actions"><button class="btn-place btn-route-place" onclick="buildRoute(43.6330, 51.1250, 'Микрорайон 9 Актау')"><i class="fas fa-directions"></i> Маршрут</button><button class="btn-place btn-details" onclick="showDetails('Микрорайон 9', 'Спокойный район для семейного отдыха. Много детских площадок и парков. Хорошо подходит для проживания с детьми.')"><i class="fas fa-info-circle"></i> Подробнее</button></div></div>
+        </div>
+
+        <div class="place-card" data-category="Район" data-name="10 микрорайон актау">
+            <div class="place-image"><i class="fas fa-sunset"></i><span class="place-category">Район</span><div class="place-rating"><i class="fas fa-star"></i><span>4.9</span></div></div>
+            <div class="place-content"><h3>Микрорайон 14</h3><div class="place-location"><i class="fas fa-map-marker-alt"></i><span>Лучшие закаты</span></div><p class="place-description">Район с лучшими видами на Каспийское море и закаты. Обязательное место для фотосессий.</p><div class="place-tags"><span class="place-tag"><i class="far fa-clock"></i> 2 часа</span><span class="place-tag"><i class="fas fa-camera"></i> Закат</span><span class="place-tag"><i class="fas fa-photo-video"></i> Лучшие фото</span></div><div class="place-actions"><button class="btn-place btn-route-place" onclick="buildRoute(43.6300, 51.1200, 'Микрорайон 10 Актау')"><i class="fas fa-directions"></i> Маршрут</button><button class="btn-place btn-details" onclick="showDetails('Микрорайон 10', 'Самые красивые закаты в городе. Обязательно возьмите камеру! Отличные виды на Каспийское море.')"><i class="fas fa-info-circle"></i> Подробнее</button></div></div>
+        </div>
+
+        <!-- Парки и набережные -->
+        <div class="place-card" data-category="Парк" data-name="парк 60-летия актау">
+            <div class="place-image"><i class="fas fa-tree"></i><span class="place-category">Парк</span><div class="place-rating"><i class="fas fa-star"></i><span>4.7</span></div></div>
+            <div class="place-content"><h3>Парк имени 60-летия</h3><div class="place-location"><i class="fas fa-map-marker-alt"></i><span>Центр Актау</span></div><p class="place-description">Центральный парк Актау с фонтанами, аттракционами и прогулочными аллеями.</p><div class="place-tags"><span class="place-tag"><i class="far fa-clock"></i> 2-3 часа</span><span class="place-tag"><i class="fas fa-camera"></i> Вечер</span><span class="place-tag"><i class="fas fa-fountain"></i> Фонтаны</span></div><div class="place-actions"><button class="btn-place btn-route-place" onclick="buildRoute(43.6520, 51.1560, 'Парк 60-летия Актау')"><i class="fas fa-directions"></i> Маршрут</button><button class="btn-place btn-details" onclick="showDetails('Парк 60-летия', 'Главный парк города. Вечером включается подсветка фонтанов. Есть аттракционы для детей. Отличное место для прогулок.')"><i class="fas fa-info-circle"></i> Подробнее</button></div></div>
+        </div>
+
+        <div class="place-card" data-category="Набережная" data-name="набережная актау">
+            <div class="place-image"><i class="fas fa-water"></i><span class="place-category">Набережная</span><div class="place-rating"><i class="fas fa-star"></i><span>4.9</span></div></div>
+            <div class="place-content"><h3>Набережная Актау</h3><div class="place-location"><i class="fas fa-map-marker-alt"></i><span>Побережье Каспия</span></div><p class="place-description">Живописная набережная вдоль Каспийского моря с велодорожками и зонами отдыха.</p><div class="place-tags"><span class="place-tag"><i class="far fa-clock"></i> 3 часа</span><span class="place-tag"><i class="fas fa-camera"></i> Закат</span><span class="place-tag"><i class="fas fa-bicycle"></i> Велодорожка</span></div><div class="place-actions"><button class="btn-place btn-route-place" onclick="buildRoute(43.6560, 51.1650, 'Набережная Актау')"><i class="fas fa-directions"></i> Маршрут</button><button class="btn-place btn-details" onclick="showDetails('Набережная Актау', 'Лучшее место для прогулок и фото. Протяженность - несколько километров. Летом работают кафе и прокат велосипедов.')"><i class="fas fa-info-circle"></i> Подробнее</button></div></div>
+        </div>
+
+        <div class="place-card" data-category="Торговый центр" data-name="aktau mall">
+            <div class="place-image"><i class="fas fa-shopping-bag"></i><span class="place-category">Торговый центр</span><div class="place-rating"><i class="fas fa-star"></i><span>4.6</span></div></div>
+            <div class="place-content"><h3>ТРЦ Aktau Mall</h3><div class="place-location"><i class="fas fa-map-marker-alt"></i><span>Центр Актау</span></div><p class="place-description">Крупнейший торгово-развлекательный центр Актау с кинотеатром, фудкортом и магазинами.</p><div class="place-tags"><span class="place-tag"><i class="far fa-clock"></i> 4-5 часов</span><span class="place-tag"><i class="fas fa-camera"></i> Любое</span><span class="place-tag"><i class="fas fa-film"></i> Кинотеатр</span></div><div class="place-actions"><button class="btn-place btn-route-place" onclick="buildRoute(43.6470, 51.1520, 'Aktau Mall')"><i class="fas fa-directions"></i> Маршрут</button><button class="btn-place btn-details" onclick="showDetails('Aktau Mall', 'Крупнейший ТРЦ города. Есть кинотеатр, боулинг, фудкорт. Более 100 магазинов. Отличное место для шопинга и развлечений.')"><i class="fas fa-info-circle"></i> Подробнее</button></div></div>
+        </div>
+
+        <!-- Другие достопримечательности -->
+        <div class="place-card" data-category="Природа" data-name="торыш ущелье">
+            <div class="place-image"><i class="fas fa-mountain"></i><span class="place-category">Природа</span><div class="place-rating"><i class="fas fa-star"></i><span>4.8</span></div></div>
+            <div class="place-content"><h3>Ущелье Торыш</h3><div class="place-location"><i class="fas fa-map-marker-alt"></i><span>Мангистауская область</span></div><p class="place-description">Живописное ущелье с причудливыми скальными образованиями и пресноводными родниками.</p><div class="place-tags"><span class="place-tag"><i class="far fa-clock"></i> 3 часа</span><span class="place-tag"><i class="fas fa-camera"></i> Любое</span><span class="place-tag"><i class="fas fa-chart-line"></i> Средняя</span></div><div class="place-actions"><button class="btn-place btn-route-place" onclick="buildRoute(44.0167, 51.9833, 'Ущелье Торыш')"><i class="fas fa-directions"></i> Маршрут</button><button class="btn-place btn-details" onclick="showDetails('Ущелье Торыш', 'Красивое ущелье с родниками. Контрастные фото с голубым небом. Белые скалы особенно выразительны в солнечный день.')"><i class="fas fa-info-circle"></i> Подробнее</button></div></div>
+        </div>
+
+        <div class="place-card" data-category="Природа" data-name="кызылкуп ущелье">
+            <div class="place-image"><i class="fas fa-mountain"></i><span class="place-category">Природа</span><div class="place-rating"><i class="fas fa-star"></i><span>4.7</span></div></div>
+            <div class="place-content"><h3>Ущелье Кызылкуп</h3><div class="place-location"><i class="fas fa-map-marker-alt"></i><span>Красные скалы</span></div><p class="place-description">Живописное ущелье с красными скалами, образованными оксидами железа.</p><div class="place-tags"><span class="place-tag"><i class="far fa-clock"></i> 2-3 часа</span><span class="place-tag"><i class="fas fa-camera"></i> Закат</span><span class="place-tag"><i class="fas fa-chart-line"></i> Средняя</span></div><div class="place-actions"><button class="btn-place btn-route-place" onclick="buildRoute(44.1000, 52.0000, 'Ущелье Кызылкуп')"><i class="fas fa-directions"></i> Маршрут</button><button class="btn-place btn-details" onclick="showDetails('Ущелье Кызылкуп', 'Красные оттенки скал усиливаются в лучах заходящего солнца. Невероятно красивое место для фото.')"><i class="fas fa-info-circle"></i> Подробнее</button></div></div>
+        </div>
+
+        <div class="place-card" data-category="Природа" data-name="каспийское море">
+            <div class="place-image"><i class="fas fa-water"></i><span class="place-category">Природа</span><div class="place-rating"><i class="fas fa-star"></i><span>4.8</span></div></div>
+            <div class="place-content"><h3>Каспийское побережье</h3><div class="place-location"><i class="fas fa-map-marker-alt"></i><span>Пляжи Актау</span></div><p class="place-description">Песчаные пляжи и лазурная вода Каспийского моря. Отдых и рыбалка.</p><div class="place-tags"><span class="place-tag"><i class="far fa-clock"></i> 4 часа</span><span class="place-tag"><i class="fas fa-camera"></i> Рассвет/Закат</span><span class="place-tag"><i class="fas fa-swimmer"></i> Купание</span></div><div class="place-actions"><button class="btn-place btn-route-place" onclick="buildRoute(43.6500, 51.1500, 'Каспийское побережье')"><i class="fas fa-directions"></i> Маршрут</button><button class="btn-place btn-details" onclick="showDetails('Каспийское побережье', 'Лучшие пляжи для отдыха летом. Чистая вода, песчаные пляжи. Можно купаться, загорать, рыбачить.')"><i class="fas fa-info-circle"></i> Подробнее</button></div></div>
+        </div>
+
+        <div class="place-card" data-category="Гора" data-name="отпан тау">
+            <div class="place-image"><i class="fas fa-mountain"></i><span class="place-category">Гора</span><div class="place-rating"><i class="fas fa-star"></i><span>4.6</span></div></div>
+            <div class="place-content"><h3>Гора Отпан</h3><div class="place-location"><i class="fas fa-map-marker-alt"></i><span>Историческая гора</span></div><p class="place-description">Историческая гора, где по легенде собирались казахские воины для защиты земель.</p><div class="place-tags"><span class="place-tag"><i class="far fa-clock"></i> 2 часа</span><span class="place-tag"><i class="fas fa-camera"></i> Рассвет</span><span class="place-tag"><i class="fas fa-chart-line"></i> Легкая</span></div><div class="place-actions"><button class="btn-place btn-route-place" onclick="buildRoute(44.0500, 52.0500, 'Гора Отпан')"><i class="fas fa-directions"></i> Маршрут</button><button class="btn-place btn-details" onclick="showDetails('Гора Отпан', 'Красивый вид на степь. Историческое место. Легенды гласят, что здесь собирались воины.')"><i class="fas fa-info-circle"></i> Подробнее</button></div></div>
+        </div>
+
+        <div class="place-card" data-category="Духовное" data-name="султан-эпе мечеть">
+            <div class="place-image"><i class="fas fa-mosque"></i><span class="place-category">Духовное</span><div class="place-rating"><i class="fas fa-star"></i><span>4.7</span></div></div>
+            <div class="place-content"><h3>Подземная мечеть Султан-Эпе</h3><div class="place-location"><i class="fas fa-map-marker-alt"></i><span>Древняя мечеть</span></div><p class="place-description">Древняя подземная мечеть, высеченная в скале в X веке.</p><div class="place-tags"><span class="place-tag"><i class="far fa-clock"></i> 1-2 часа</span><span class="place-tag"><i class="fas fa-camera"></i> Полдень</span><span class="place-tag"><i class="fas fa-chart-line"></i> Легкая</span></div><div class="place-actions"><button class="btn-place btn-route-place" onclick="buildRoute(43.3800, 54.1000, 'Мечеть Султан-Эпе')"><i class="fas fa-directions"></i> Маршрут</button><button class="btn-place btn-details" onclick="showDetails('Подземная мечеть Султан-Эпе', 'Древняя мечеть X века. Уважайте святое место. Уникальная архитектура, высеченная в скале.')"><i class="fas fa-info-circle"></i> Подробнее</button></div></div>
+        </div>
+
+        <div class="place-card" data-category="Природа" data-name="тамшалы ущелье">
+            <div class="place-image"><i class="fas fa-water"></i><span class="place-category">Природа</span><div class="place-rating"><i class="fas fa-star"></i><span>4.8</span></div></div>
+            <div class="place-content"><h3>Ущелье Тамшалы</h3><div class="place-location"><i class="fas fa-map-marker-alt"></i><span>С родниками</span></div><p class="place-description">Живописное ущелье с пресноводными источниками и древними петроглифами.</p><div class="place-tags"><span class="place-tag"><i class="far fa-clock"></i> 3-4 часа</span><span class="place-tag"><i class="fas fa-camera"></i> Утро</span><span class="place-tag"><i class="fas fa-chart-line"></i> Средняя</span></div><div class="place-actions"><button class="btn-place btn-route-place" onclick="buildRoute(44.1000, 52.1000, 'Ущелье Тамшалы')"><i class="fas fa-directions"></i> Маршрут</button><button class="btn-place btn-details" onclick="showDetails('Ущелье Тамшалы', 'Возьмите воду и удобную обувь. Красивые виды, есть родники с пресной водой. Древние петроглифы.')"><i class="fas fa-info-circle"></i> Подробнее</button></div></div>
+        </div>
+
+        <div class="place-card" data-category="История" data-name="актауский маяк">
+            <div class="place-image"><i class="fas fa-lighthouse"></i><span class="place-category">История</span><div class="place-rating"><i class="fas fa-star"></i><span>4.9</span></div></div>
+            <div class="place-content"><h3>Актауский маяк</h3><div class="place-location"><i class="fas fa-map-marker-alt"></i><span>Символ города</span></div><p class="place-description">Символ города, расположенный на мысе с видом на Каспийское море.</p><div class="place-tags"><span class="place-tag"><i class="far fa-clock"></i> 1 час</span><span class="place-tag"><i class="fas fa-camera"></i> Закат</span><span class="place-tag"><i class="fas fa-photo-video"></i> Лучшая фото-точка</span></div><div class="place-actions"><button class="btn-place btn-route-place" onclick="buildRoute(43.6700, 51.1800, 'Актауский маяк')"><i class="fas fa-directions"></i> Маршрут</button><button class="btn-place btn-details" onclick="showDetails('Актауский маяк', 'Символ города Актау. Лучшая фото-точка города. Красивый вид на Каспийское море и город.')"><i class="fas fa-info-circle"></i> Подробнее</button></div></div>
+        </div>
+    </div>
+
+    <div id="noResults" class="no-results" style="display: none;">
+        <i class="fas fa-search"></i>
+        <h3>Ничего не найдено</h3>
+        <p>Попробуйте изменить параметры поиска или выбрать другую категорию</p>
+    </div>
+
+    <button class="back-to-top" id="backToTop">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <footer class="footer-premium">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>&copy; 2026 Mangystau Quest. Все права защищены. Исследуйте Мангистау вместе с нами!</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Мобильное меню
+        const mobileToggle = document.getElementById('mobileToggle');
+        const navMenu = document.querySelector('.nav-menu');
+        
+        if (mobileToggle) {
+            mobileToggle.addEventListener('click', () => {
+                navMenu.classList.toggle('show');
+            });
+        }
+        
+        // Фильтрация мест
+        let activeCategory = 'Все';
+        let searchQuery = '';
+        
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const searchInput = document.getElementById('searchInput');
+        const placesGrid = document.getElementById('placesGrid');
+        const noResults = document.getElementById('noResults');
+        const allPlaceCards = document.querySelectorAll('.place-card');
+        
+        function filterPlaces() {
+            let visibleCount = 0;
+            
+            allPlaceCards.forEach(card => {
+                const cardCategory = card.dataset.category;
+                const cardName = card.dataset.name;
+                
+                const categoryMatch = activeCategory === 'Все' || cardCategory === activeCategory;
+                const searchMatch = searchQuery === '' || cardName.includes(searchQuery.toLowerCase());
+                
+                if (categoryMatch && searchMatch) {
+                    card.style.display = 'block';
+                    visibleCount++;
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+            
+            if (visibleCount === 0) {
+                placesGrid.style.display = 'none';
+                noResults.style.display = 'block';
+            } else {
+                placesGrid.style.display = 'grid';
+                noResults.style.display = 'none';
+            }
+        }
+        
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                activeCategory = btn.dataset.category;
+                filterPlaces();
+            });
+        });
+        
+        searchInput.addEventListener('input', (e) => {
+            searchQuery = e.target.value;
+            filterPlaces();
+        });
+        
+        // Построение маршрута
+        function buildRoute(lat, lng, name) {
+            const url = `https://www.google.com/maps/dir/?api=1&destination=${lat},${lng}`;
+            window.open(url, '_blank');
+        }
+        
+        // Показать подробности
+        function showDetails(name, description) {
+            alert(`📍 ${name}\n\n${description}\n\n✨ Рекомендуем посетить это место!`);
+        }
+        
+        // Кнопка "Наверх"
+        const backToTop = document.getElementById('backToTop');
+        
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 300) {
+                backToTop.classList.add('show');
+            } else {
+                backToTop.classList.remove('show');
+            }
+        });
+        
+        backToTop.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+        
+        // Анимация появления карточек
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+        
+        document.querySelectorAll('.place-card').forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(20px)';
+            card.style.transition = 'all 0.5s ease';
+            observer.observe(card);
+        });
+    </script>
+</body>
+</html>

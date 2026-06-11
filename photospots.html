@@ -1,0 +1,988 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Фото-точки Мангистау | Лучшие места для фотографий</title>
+    <meta name="description" content="Лучшие места для фото в Мангистау: рассветы, закаты, каньоны, подземные мечети. Профессиональные советы для идеальных снимков">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-dark: #0a0e27;
+            --primary-main: #1a1f3d;
+            --primary-light: #2a2f4f;
+            --accent-blue: #2563eb;
+            --accent-cyan: #06b6d4;
+            --accent-indigo: #4f46e5;
+            --accent-purple: #8b5cf6;
+            --text-white: #ffffff;
+            --text-gray: #a1a5b0;
+            --text-light: #cbd5e1;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --border-light: rgba(255, 255, 255, 0.1);
+            --card-bg: rgba(26, 31, 61, 0.95);
+            --gradient-primary: linear-gradient(135deg, #2563eb, #4f46e5);
+            --gradient-gold: linear-gradient(135deg, #fbbf24, #f59e0b);
+            --gradient-purple: linear-gradient(135deg, #8b5cf6, #6366f1);
+            --shadow-sm: 0 4px 6px rgba(0, 0, 0, 0.3);
+            --shadow-md: 0 10px 20px rgba(0, 0, 0, 0.4);
+            --shadow-lg: 0 20px 40px rgba(0, 0, 0, 0.5);
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 20px;
+            --radius-xl: 28px;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary-main) 100%);
+            color: var(--text-white);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        .navbar-premium {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(10, 14, 39, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border-light);
+            z-index: 1000;
+            padding: 16px 0;
+        }
+
+        .nav-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-premium {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.5rem;
+            font-weight: 700;
+            text-decoration: none;
+            color: var(--text-white);
+        }
+
+        .logo-premium i {
+            color: var(--accent-blue);
+            font-size: 1.75rem;
+        }
+
+        .logo-accent {
+            color: var(--accent-blue);
+        }
+
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+        }
+
+        .nav-link {
+            text-decoration: none;
+            color: var(--text-gray);
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+            padding: 8px 0;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: var(--text-white);
+        }
+
+        .nav-link.active::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: var(--gradient-primary);
+            border-radius: 2px;
+        }
+
+        .btn-login-premium {
+            background: var(--gradient-primary);
+            padding: 10px 24px;
+            border-radius: var(--radius-md);
+            text-decoration: none;
+            color: white;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .mobile-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--text-white);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .photospots-hero {
+            padding: 120px 24px 60px;
+            text-align: center;
+            background: linear-gradient(135deg, var(--primary-dark), var(--primary-main));
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .photospots-hero h1 {
+            font-size: 3rem;
+            margin-bottom: 16px;
+        }
+
+        .photospots-hero h1 i {
+            color: var(--warning);
+            margin-right: 12px;
+        }
+
+        .photospots-hero p {
+            color: var(--text-gray);
+            font-size: 1.125rem;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* Camera Tips Banner */
+        .camera-tips-banner {
+            max-width: 1280px;
+            margin: -30px auto 0;
+            padding: 0 24px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .tips-card {
+            background: var(--gradient-purple);
+            border-radius: var(--radius-xl);
+            padding: 24px 32px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .tips-info {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .tips-icon {
+            width: 60px;
+            height: 60px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .tips-icon i {
+            font-size: 28px;
+            color: white;
+        }
+
+        .tips-text h3 {
+            font-size: 1rem;
+            margin-bottom: 4px;
+            opacity: 0.9;
+        }
+
+        .tips-text p {
+            font-size: 0.875rem;
+        }
+
+        /* Filters */
+        .filters-section {
+            padding: 32px 24px;
+            background: rgba(26, 31, 61, 0.5);
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 80px;
+            z-index: 100;
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .filters-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .filter-buttons {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 8px 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border-light);
+            border-radius: 100px;
+            color: var(--text-gray);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.875rem;
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            background: var(--gradient-primary);
+            color: white;
+            border-color: transparent;
+        }
+
+        .search-box {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-md);
+            padding: 8px 16px;
+        }
+
+        .search-box i {
+            color: var(--text-gray);
+        }
+
+        .search-box input {
+            background: none;
+            border: none;
+            color: var(--text-white);
+            font-size: 0.9rem;
+            min-width: 250px;
+        }
+
+        .search-box input::placeholder {
+            color: var(--text-gray);
+        }
+
+        .search-box input:focus {
+            outline: none;
+        }
+
+        /* Photospots Grid */
+        .photospots-container {
+            max-width: 1280px;
+            margin: 48px auto;
+            padding: 0 24px;
+        }
+
+        .photospots-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+            gap: 30px;
+        }
+
+        .photospot-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .photospot-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--accent-blue);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .photospot-image {
+            position: relative;
+            height: 220px;
+            background: linear-gradient(135deg, var(--primary-light), var(--primary-main));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .photospot-image i {
+            font-size: 4rem;
+            color: var(--accent-blue);
+            opacity: 0.5;
+        }
+
+        .time-badge {
+            position: absolute;
+            top: 16px;
+            left: 16px;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(10px);
+            padding: 6px 14px;
+            border-radius: 100px;
+            font-size: 0.75rem;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .time-badge i {
+            font-size: 0.75rem;
+            color: var(--warning);
+            opacity: 1;
+        }
+
+        .difficulty-badge {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(10px);
+            padding: 6px 14px;
+            border-radius: 100px;
+            font-size: 0.75rem;
+        }
+
+        .photospot-content {
+            padding: 24px;
+        }
+
+        .photospot-content h3 {
+            font-size: 1.25rem;
+            margin-bottom: 8px;
+        }
+
+        .photospot-location {
+            color: var(--text-gray);
+            font-size: 0.75rem;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .photospot-desc {
+            color: var(--text-light);
+            font-size: 0.875rem;
+            line-height: 1.5;
+            margin-bottom: 16px;
+        }
+
+        /* Photo Tips Section */
+        .photo-tips-section {
+            background: rgba(6, 182, 212, 0.05);
+            border-radius: var(--radius-md);
+            padding: 16px;
+            margin-bottom: 16px;
+            border-left: 3px solid var(--accent-cyan);
+        }
+
+        .photo-tips-section h4 {
+            font-size: 0.8rem;
+            margin-bottom: 8px;
+            color: var(--accent-cyan);
+        }
+
+        .photo-tips-section p {
+            font-size: 0.75rem;
+            line-height: 1.5;
+            color: var(--text-gray);
+        }
+
+        .time-info {
+            display: flex;
+            gap: 16px;
+            margin-bottom: 16px;
+            flex-wrap: wrap;
+        }
+
+        .time-info-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.75rem;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 6px 12px;
+            border-radius: 100px;
+        }
+
+        .time-info-item i {
+            color: var(--warning);
+        }
+
+        .equipment-tags {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 16px;
+        }
+
+        .equip-tag {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 4px 12px;
+            border-radius: 100px;
+            font-size: 0.7rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .photospot-actions {
+            display: flex;
+            gap: 12px;
+            border-top: 1px solid var(--border-light);
+            padding-top: 16px;
+        }
+
+        .btn-photospot {
+            flex: 1;
+            padding: 10px;
+            border-radius: var(--radius-md);
+            text-align: center;
+            font-size: 0.8rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .btn-route {
+            background: rgba(6, 182, 212, 0.1);
+            border: 1px solid var(--accent-cyan);
+            color: var(--accent-cyan);
+        }
+
+        .btn-route:hover {
+            background: var(--accent-cyan);
+            color: white;
+        }
+
+        .btn-save {
+            background: rgba(16, 185, 129, 0.1);
+            border: 1px solid var(--success);
+            color: var(--success);
+        }
+
+        .btn-save:hover {
+            background: var(--success);
+            color: white;
+        }
+
+        /* General Tips Section */
+        .general-tips {
+            max-width: 1280px;
+            margin: 0 auto 48px;
+            padding: 0 24px;
+        }
+
+        .general-tips h2 {
+            font-size: 1.5rem;
+            margin-bottom: 24px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .tips-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+        }
+
+        .general-tip-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-lg);
+            padding: 24px;
+            transition: all 0.3s ease;
+        }
+
+        .general-tip-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--accent-blue);
+        }
+
+        .tip-icon {
+            width: 50px;
+            height: 50px;
+            background: rgba(37, 99, 235, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 16px;
+        }
+
+        .tip-icon i {
+            font-size: 1.25rem;
+            color: var(--accent-blue);
+        }
+
+        .general-tip-card h3 {
+            font-size: 1rem;
+            margin-bottom: 8px;
+        }
+
+        .general-tip-card p {
+            font-size: 0.8rem;
+            color: var(--text-gray);
+            line-height: 1.5;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(10px);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.active {
+            display: flex;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal-content {
+            background: var(--card-bg);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-xl);
+            padding: 32px;
+            max-width: 500px;
+            width: 90%;
+            text-align: center;
+        }
+
+        .modal-btn {
+            padding: 12px 24px;
+            background: var(--gradient-primary);
+            border: none;
+            border-radius: var(--radius-md);
+            color: white;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+
+        /* Footer */
+        .footer-premium {
+            background: var(--primary-dark);
+            border-top: 1px solid var(--border-light);
+            padding: 40px 0 30px;
+            margin-top: 60px;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid var(--border-light);
+            color: var(--text-gray);
+            font-size: 0.875rem;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        /* No Results */
+        .no-results {
+            text-align: center;
+            padding: 60px;
+            color: var(--text-gray);
+        }
+
+        .no-results i {
+            font-size: 4rem;
+            margin-bottom: 16px;
+            display: block;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .photospots-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-menu {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: var(--primary-main);
+                flex-direction: column;
+                padding: 20px;
+                border-top: 1px solid var(--border-light);
+            }
+            
+            .nav-menu.show {
+                display: flex;
+            }
+            
+            .mobile-toggle {
+                display: block;
+            }
+
+            .photospots-hero h1 {
+                font-size: 2rem;
+            }
+
+            .filters-container {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .filter-buttons {
+                justify-content: center;
+            }
+
+            .search-box input {
+                min-width: auto;
+            }
+
+            .photospots-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .tips-card {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .tips-info {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar-premium">
+        <div class="nav-container">
+            <a href="index.html" class="logo-premium">
+                <i class="fas fa-mountain"></i>
+                <span>Mangystau<span class="logo-accent">Quest</span></span>
+            </a>
+            <div class="nav-menu">
+                <a href="index.html" class="nav-link">Главная</a>
+                <a href="explore.html" class="nav-link">Исследовать</a>
+                <a href="map.html" class="nav-link">Карта</a>
+                <a href="photospots.html" class="nav-link active">Фото-точки</a>
+                <a href="ai-guide.html" class="nav-link">AI Гид</a>
+                <a href="partners.html" class="nav-link">Скидки</a>
+                <a href="login.html" class="btn-login-premium">Войти</a>
+            </div>
+            <button class="mobile-toggle" id="mobileToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <div class="photospots-hero">
+        <h1><i class="fas fa-camera-retro"></i> Фото-точки Мангистау</h1>
+        <p>Лучшие места для фотографий: рассветы, закаты, каньоны и подземные мечети. Профессиональные советы для идеальных снимков</p>
+    </div>
+
+    <div class="camera-tips-banner">
+        <div class="tips-card">
+            <div class="tips-info">
+                <div class="tips-icon">
+                    <i class="fas fa-camera"></i>
+                </div>
+                <div class="tips-text">
+                    <h3>Совет фотографа</h3>
+                    <p>Лучшее время для фото — золотой час: за час до заката и через час после рассвета</p>
+                </div>
+            </div>
+            <div class="tips-info">
+                <div class="tips-icon">
+                    <i class="fas fa-sun"></i>
+                </div>
+                <div class="tips-text">
+                    <h3>Погода</h3>
+                    <p>В Мангистау более 300 солнечных дней в году — идеально для съемки!</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="filters-section">
+        <div class="filters-container">
+            <div class="filter-buttons" id="filterButtons">
+                <button class="filter-btn active" data-category="all">Все фото-точки</button>
+                <button class="filter-btn" data-category="sunrise">🌅 Рассвет</button>
+                <button class="filter-btn" data-category="sunset">🌇 Закат</button>
+                <button class="filter-btn" data-category="golden">✨ Золотой час</button>
+                <button class="filter-btn" data-category="night">🌙 Ночная съемка</button>
+            </div>
+            <div class="search-box">
+                <i class="fas fa-search"></i>
+                <input type="text" id="searchInput" placeholder="Поиск фото-точки...">
+            </div>
+        </div>
+    </div>
+
+    <div class="photospots-container">
+        <div id="photospotsGrid" class="photospots-grid"></div>
+        <div id="noResults" class="no-results" style="display: none;">
+            <i class="fas fa-camera"></i>
+            <h3>Ничего не найдено</h3>
+            <p>Попробуйте изменить параметры поиска или выбрать другую категорию</p>
+        </div>
+    </div>
+
+    <!-- Общие советы -->
+    <div class="general-tips">
+        <h2><i class="fas fa-lightbulb"></i> Советы для идеальных фото</h2>
+        <div class="tips-grid">
+            <div class="general-tip-card">
+                <div class="tip-icon"><i class="fas fa-clock"></i></div>
+                <h3>Золотой час</h3>
+                <p>Снимайте за час до заката и через час после рассвета. Свет в это время наиболее мягкий и теплый.</p>
+            </div>
+            <div class="general-tip-card">
+                <div class="tip-icon"><i class="fas fa-laptop"></i></div>
+                <h3>Формат RAW</h3>
+                <p>Снимайте в RAW для лучшей обработки. Контрастные сцены требуют широкого динамического диапазона.</p>
+            </div>
+            <div class="general-tip-card">
+                <div class="tip-icon"><i class="fas fa-filter"></i></div>
+                <h3>Поляризационный фильтр</h3>
+                <p>Используйте поляризационный фильтр для убирания бликов с воды и насыщения неба.</p>
+            </div>
+            <div class="general-tip-card">
+                <div class="tip-icon"><i class="fas fa-camera-retro"></i></div>
+                <h3>Штатив</h3>
+                <p>Для съемки рассветов, закатов и ночных кадров обязательно используйте штатив.</p>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer-premium">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>&copy; 2026 Mangystau Quest. Лучшие фото-точки Мангистау для ваших идеальных снимков</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal -->
+    <div class="modal" id="saveModal">
+        <div class="modal-content">
+            <i class="fas fa-heart" style="font-size: 3rem; color: var(--success); margin-bottom: 16px; display: block;"></i>
+            <h3>Фото-точка сохранена!</h3>
+            <p id="saveMessage"></p>
+            <button class="modal-btn" onclick="closeModal()">Закрыть</button>
+        </div>
+    </div>
+
+    <script>
+        // Мобильное меню
+        const mobileToggle = document.getElementById('mobileToggle');
+        const navMenu = document.querySelector('.nav-menu');
+        
+        if (mobileToggle) {
+            mobileToggle.addEventListener('click', () => {
+                navMenu.classList.toggle('show');
+            });
+        }
+
+        // Данные о фото-точках
+        const photospotsData = [
+            // Бозжыра
+            { id: 1, name: 'Бозжыра', category: 'sunrise', categoryName: 'Рассвет', location: 'Каньон, 150 км от Актау', description: 'Белые скалы мелового периода. Одно из самых фотографируемых мест Казахстана.', photoTips: 'Используйте широкоугольный объектив. Лучший свет - первые часы после восхода. Для панорам используйте штатив.', bestTime: 'Рассвет (5:30-6:30)', bestSeason: 'Май-Октябрь', difficulty: 'Средняя', equipment: ['Широкоугольный объектив', 'Поляризационный фильтр', 'Штатив'], lat: 44.5333, lng: 52.0167 },
+            // Бекет-Ата
+            { id: 2, name: 'Бекет-Ата', category: 'golden', categoryName: 'Золотой час', location: 'Подземная мечеть', description: 'Подземная мечеть XVIII века, высеченная в скале. Уникальная игра света.', photoTips: 'Для съемки интерьеров используйте штатив. Естественный свет из купола создает мистическую атмосферу.', bestTime: 'Полдень (12:00-14:00)', bestSeason: 'Апрель-Октябрь', difficulty: 'Легкая', equipment: ['Штатив', 'Светосильный объектив', 'Светоотражатель'], lat: 43.3500, lng: 54.0833 },
+            // Шакпак-Ата
+            { id: 3, name: 'Шакпак-Ата', category: 'sunset', categoryName: 'Закат', location: 'Некрополь, 120 км от Актау', description: 'Древний некрополь и подземная мечеть. Уникальные тени на стенах.', photoTips: 'Красивые тени на каменных стенах в вечернее время. Игра света и тени создает драматичные кадры.', bestTime: 'Закат (18:00-19:30)', bestSeason: 'Май-Сентябрь', difficulty: 'Средняя', equipment: ['Широкоугольный объектив', 'Штатив', 'Запасные батареи'], lat: 44.0167, lng: 52.0000 },
+            // Каспийское побережье
+            { id: 4, name: 'Каспийское побережье', category: 'sunset', categoryName: 'Закат', location: 'Пляжи Актау', description: 'Песчаные пляжи и лазурная вода Каспийского моря.', photoTips: 'Панорамные снимки с использованием поляризационного фильтра для убирания бликов с воды.', bestTime: 'Рассвет и закат', bestSeason: 'Июнь-Сентябрь', difficulty: 'Легкая', equipment: ['Поляризационный фильтр', 'ND фильтр', 'Штатив'], lat: 43.6500, lng: 51.1500 },
+            // Ущелье Торыш
+            { id: 5, name: 'Ущелье Торыш', category: 'golden', categoryName: 'Золотой час', location: 'Мангистауская область', description: 'Живописное ущелье с причудливыми скальными образованиями.', photoTips: 'Контрастные фото с голубым небом. Белые скалы особенно выразительны в солнечный день.', bestTime: 'Любое время', bestSeason: 'Май-Сентябрь', difficulty: 'Средняя', equipment: ['Широкоугольный объектив', 'Поляризационный фильтр', 'Защита от пыли'], lat: 44.0167, lng: 51.9833 },
+            // Ущелье Кызылкуп
+            { id: 6, name: 'Ущелье Кызылкуп', category: 'sunset', categoryName: 'Закат', location: 'Мангистауская область', description: 'Красные скалы, образованные оксидами железа.', photoTips: 'Красные оттенки скал усиливаются в лучах заходящего солнца.', bestTime: 'Закат', bestSeason: 'Май-Октябрь', difficulty: 'Средняя', equipment: ['Широкоугольный объектив', 'Поляризационный фильтр', 'Штатив'], lat: 44.1000, lng: 52.0000 },
+            // Набережная Актау
+            { id: 7, name: 'Набережная Актау', category: 'sunset', categoryName: 'Закат', location: 'Актау, побережье', description: 'Живописная набережная вдоль Каспийского моря.', photoTips: 'Снимайте панорамы города на закате. Используйте длинную выдержку для воды.', bestTime: 'Закат', bestSeason: 'Круглый год', difficulty: 'Легкая', equipment: ['Штатив', 'ND фильтр', 'Широкоугольный объектив'], lat: 43.6560, lng: 51.1650 },
+            // Актауский маяк
+            { id: 8, name: 'Актауский маяк', category: 'night', categoryName: 'Ночная съемка', location: 'Мыс, Актау', description: 'Символ города, расположенный на мысе с видом на море.', photoTips: 'Ночная съемка маяка. Используйте штатив и длинную выдержку.', bestTime: 'Ночь', bestSeason: 'Круглый год', difficulty: 'Легкая', equipment: ['Штатив', 'Светосильный объектив', 'Пульт ДУ'], lat: 43.6700, lng: 51.1800 },
+            // Микрорайон 10
+            { id: 9, name: 'Микрорайон 10', category: 'sunset', categoryName: 'Закат', location: 'Актау', description: 'Район с лучшими видами на Каспийское море и закаты.', photoTips: 'Снимайте закаты с верхних этажей. Панорамные виды на город и море.', bestTime: 'Закат', bestSeason: 'Круглый год', difficulty: 'Легкая', equipment: ['Широкоугольный объектив', 'Штатив'], lat: 43.6300, lng: 51.1200 },
+            // Ущелье Тамшалы
+            { id: 10, name: 'Ущелье Тамшалы', category: 'golden', categoryName: 'Золотой час', location: 'Мангистауская область', description: 'Ущелье с пресноводными источниками и древними петроглифами.', photoTips: 'Снимайте источники и петроглифы при мягком утреннем свете.', bestTime: 'Утро', bestSeason: 'Апрель-Октябрь', difficulty: 'Средняя', equipment: ['Макрообъектив', 'Штатив', 'Поляризационный фильтр'], lat: 44.1000, lng: 52.1000 },
+            // Гора Отпан
+            { id: 11, name: 'Гора Отпан', category: 'sunrise', categoryName: 'Рассвет', location: 'Мангистауская область', description: 'Историческая гора с видом на степь.', photoTips: 'Снимайте рассвет над степью. Панорамные виды открываются с вершины.', bestTime: 'Рассвет', bestSeason: 'Май-Сентябрь', difficulty: 'Легкая', equipment: ['Широкоугольный объектив', 'Штатив'], lat: 44.0500, lng: 52.0500 }
+        ];
+
+        let currentFilter = 'all';
+        let currentSearch = '';
+
+        // Отображение фото-точек
+        function renderPhotospots() {
+            let filtered = photospotsData;
+            
+            if (currentFilter !== 'all') {
+                filtered = filtered.filter(spot => spot.category === currentFilter);
+            }
+            
+            if (currentSearch) {
+                filtered = filtered.filter(spot => 
+                    spot.name.toLowerCase().includes(currentSearch.toLowerCase()) ||
+                    spot.location.toLowerCase().includes(currentSearch.toLowerCase()) ||
+                    spot.description.toLowerCase().includes(currentSearch.toLowerCase())
+                );
+            }
+            
+            const container = document.getElementById('photospotsGrid');
+            const noResults = document.getElementById('noResults');
+            
+            if (filtered.length === 0) {
+                container.style.display = 'none';
+                noResults.style.display = 'block';
+                return;
+            }
+            
+            container.style.display = 'grid';
+            noResults.style.display = 'none';
+            
+            // Определяем иконку для категории
+            const getCategoryIcon = (category) => {
+                const icons = {
+                    'sunrise': '🌅',
+                    'sunset': '🌇',
+                    'golden': '✨',
+                    'night': '🌙'
+                };
+                return icons[category] || '📸';
+            };
+            
+            container.innerHTML = filtered.map(spot => `
+                <div class="photospot-card">
+                    <div class="photospot-image">
+                        <i class="fas fa-camera"></i>
+                        <div class="time-badge">
+                            <i class="fas fa-clock"></i> ${spot.bestTime}
+                        </div>
+                        <div class="difficulty-badge">
+                            ${spot.difficulty === 'Легкая' ? '🥾' : spot.difficulty === 'Средняя' ? '⛰️' : '🧗'} ${spot.difficulty}
+                        </div>
+                    </div>
+                    <div class="photospot-content">
+                        <h3>${getCategoryIcon(spot.category)} ${spot.name}</h3>
+                        <div class="photospot-location">
+                            <i class="fas fa-map-marker-alt"></i> ${spot.location}
+                        </div>
+                        <p class="photospot-desc">${spot.description}</p>
+                        
+                        <div class="photo-tips-section">
+                            <h4><i class="fas fa-lightbulb"></i> Совет для фото</h4>
+                            <p>${spot.photoTips}</p>
+                        </div>
+                        
+                        <div class="time-info">
+                            <div class="time-info-item"><i class="fas fa-sun"></i> Лучшее время: ${spot.bestTime}</div>
+                            <div class="time-info-item"><i class="fas fa-calendar"></i> Сезон: ${spot.bestSeason}</div>
+                        </div>
+                        
+                        <div class="equipment-tags">
+                            ${spot.equipment.map(eq => `<span class="equip-tag"><i class="fas fa-camera"></i> ${eq}</span>`).join('')}
+                        </div>
+                        
+                        <div class="photospot-actions">
+                            <button class="btn-photospot btn-route" onclick="buildRoute(${spot.lat}, ${spot.lng}, '${spot.name}')">
+                                <i class="fas fa-directions"></i> Маршрут
+                            </button>
+                            <button class="btn-photospot btn-save" onclick="saveSpot(${spot.id}, '${spot.name}')">
+                                <i class="fas fa-heart"></i> Сохранить
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Построить маршрут
+        function buildRoute(lat, lng, name) {
+            const url = `https://www.google.com/maps/dir/?api=1&destination=${lat},${lng}`;
+            window.open(url, '_blank');
+        }
+
+        // Сохранить фото-точку
+        function saveSpot(id, name) {
+            let saved = JSON.parse(localStorage.getItem('mangystau_saved_spots') || '[]');
+            if (!saved.includes(id)) {
+                saved.push(id);
+                localStorage.setItem('mangystau_saved_spots', JSON.stringify(saved));
+                document.getElementById('saveMessage').textContent = `"${name}" добавлена в сохраненные фото-точки!`;
+                document.getElementById('saveModal').classList.add('active');
+            } else {
+                document.getElementById('saveMessage').textContent = `"${name}" уже в сохраненных!`;
+                document.getElementById('saveModal').classList.add('active');
+            }
+        }
+
+        function closeModal() {
+            document.getElementById('saveModal').classList.remove('active');
+        }
+
+        // Event listeners
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                currentFilter = btn.dataset.category;
+                renderPhotospots();
+            });
+        });
+        
+        document.getElementById('searchInput').addEventListener('input', (e) => {
+            currentSearch = e.target.value;
+            renderPhotospots();
+        });
+
+        // Инициализация
+        renderPhotospots();
+    </script>
+</body>
+</html>

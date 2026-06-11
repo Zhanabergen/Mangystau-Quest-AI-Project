@@ -1,0 +1,1136 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>AI Гид | Интеллектуальный помощник для путешествий по Мангистау</title>
+    <meta name="description" content="Персональный AI помощник для путешествий по Мангистау. Задайте любой вопрос о достопримечательностях, маршрутах, погоде и получите мгновенный ответ.">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-dark: #0a0e27;
+            --primary-main: #1a1f3d;
+            --primary-light: #2a2f4f;
+            --accent-blue: #2563eb;
+            --accent-cyan: #06b6d4;
+            --accent-indigo: #4f46e5;
+            --accent-purple: #8b5cf6;
+            --text-white: #ffffff;
+            --text-gray: #a1a5b0;
+            --text-light: #cbd5e1;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --border-light: rgba(255, 255, 255, 0.1);
+            --card-bg: rgba(26, 31, 61, 0.95);
+            --gradient-primary: linear-gradient(135deg, #2563eb, #4f46e5);
+            --gradient-gold: linear-gradient(135deg, #fbbf24, #f59e0b);
+            --gradient-purple: linear-gradient(135deg, #8b5cf6, #6366f1);
+            --shadow-sm: 0 4px 6px rgba(0, 0, 0, 0.3);
+            --shadow-md: 0 10px 20px rgba(0, 0, 0, 0.4);
+            --shadow-lg: 0 20px 40px rgba(0, 0, 0, 0.5);
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 20px;
+            --radius-xl: 28px;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary-main) 100%);
+            color: var(--text-white);
+            line-height: 1.6;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* Navigation */
+        .navbar-premium {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(10, 14, 39, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border-light);
+            z-index: 1000;
+            padding: 16px 0;
+        }
+
+        .nav-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-premium {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.5rem;
+            font-weight: 700;
+            text-decoration: none;
+            color: var(--text-white);
+        }
+
+        .logo-premium i {
+            color: var(--accent-blue);
+            font-size: 1.75rem;
+        }
+
+        .logo-accent {
+            color: var(--accent-blue);
+        }
+
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+        }
+
+        .nav-link {
+            text-decoration: none;
+            color: var(--text-gray);
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+            padding: 8px 0;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: var(--text-white);
+        }
+
+        .nav-link.active::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: var(--gradient-primary);
+            border-radius: 2px;
+        }
+
+        .btn-login-premium {
+            background: var(--gradient-primary);
+            padding: 10px 24px;
+            border-radius: var(--radius-md);
+            text-decoration: none;
+            color: white;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .mobile-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--text-white);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* AI Guide Header */
+        .ai-guide-header {
+            padding: 120px 24px 60px;
+            text-align: center;
+            background: linear-gradient(135deg, var(--primary-dark), var(--primary-main));
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .ai-guide-header h1 {
+            font-size: 3rem;
+            margin-bottom: 16px;
+        }
+
+        .ai-guide-header h1 i {
+            background: var(--gradient-purple);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .ai-guide-header p {
+            color: var(--text-gray);
+            font-size: 1.125rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Main Content */
+        .ai-guide-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 48px 24px;
+        }
+
+        /* Chat Section */
+        .chat-section {
+            background: var(--card-bg);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-xl);
+            overflow: hidden;
+            margin-bottom: 48px;
+        }
+
+        .chat-header {
+            padding: 24px;
+            background: linear-gradient(135deg, rgba(37, 99, 235, 0.2), rgba(79, 70, 229, 0.2));
+            border-bottom: 1px solid var(--border-light);
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .ai-avatar {
+            width: 60px;
+            height: 60px;
+            background: var(--gradient-purple);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: pulse 2s infinite;
+        }
+
+        .ai-avatar i {
+            font-size: 30px;
+            color: white;
+        }
+
+        .chat-header h2 {
+            font-size: 1.5rem;
+            margin-bottom: 4px;
+        }
+
+        .chat-header p {
+            color: var(--text-gray);
+            font-size: 0.875rem;
+        }
+
+        .chat-messages {
+            height: 400px;
+            overflow-y: auto;
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .message {
+            display: flex;
+            gap: 12px;
+            animation: fadeInUp 0.3s ease;
+        }
+
+        .message-ai {
+            justify-content: flex-start;
+        }
+
+        .message-user {
+            justify-content: flex-end;
+        }
+
+        .message-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .message-ai .message-avatar {
+            background: var(--gradient-purple);
+        }
+
+        .message-user .message-avatar {
+            background: var(--gradient-primary);
+        }
+
+        .message-avatar i {
+            font-size: 18px;
+            color: white;
+        }
+
+        .message-bubble {
+            max-width: 70%;
+            padding: 12px 18px;
+            border-radius: 20px;
+            font-size: 0.9375rem;
+            line-height: 1.5;
+        }
+
+        .message-ai .message-bubble {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border-light);
+            border-bottom-left-radius: 4px;
+        }
+
+        .message-user .message-bubble {
+            background: var(--gradient-primary);
+            border-bottom-right-radius: 4px;
+        }
+
+        .message-time {
+            font-size: 0.7rem;
+            color: var(--text-gray);
+            margin-top: 4px;
+            display: block;
+        }
+
+        .chat-input-container {
+            padding: 20px 24px;
+            border-top: 1px solid var(--border-light);
+            background: rgba(26, 31, 61, 0.5);
+        }
+
+        .chat-input-wrapper {
+            display: flex;
+            gap: 12px;
+            align-items: flex-end;
+        }
+
+        .chat-input {
+            flex: 1;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-md);
+            padding: 14px 18px;
+            color: var(--text-white);
+            font-size: 1rem;
+            resize: none;
+            font-family: inherit;
+        }
+
+        .chat-input:focus {
+            outline: none;
+            border-color: var(--accent-blue);
+        }
+
+        .chat-input::placeholder {
+            color: var(--text-gray);
+        }
+
+        .send-btn {
+            width: 50px;
+            height: 50px;
+            background: var(--gradient-primary);
+            border: none;
+            border-radius: var(--radius-md);
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .send-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        /* FAQ Section */
+        .faq-section {
+            margin-bottom: 48px;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 32px;
+        }
+
+        .section-title h2 {
+            font-size: 2rem;
+            margin-bottom: 8px;
+        }
+
+        .section-title p {
+            color: var(--text-gray);
+        }
+
+        .faq-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .faq-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-lg);
+            padding: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .faq-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--accent-blue);
+        }
+
+        .faq-question {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        .faq-question i {
+            color: var(--accent-blue);
+            transition: transform 0.3s ease;
+        }
+
+        .faq-card:hover .faq-question i {
+            transform: translateX(4px);
+        }
+
+        .faq-answer {
+            color: var(--text-gray);
+            font-size: 0.875rem;
+            line-height: 1.5;
+            display: none;
+            margin-top: 12px;
+            padding-top: 12px;
+            border-top: 1px solid var(--border-light);
+        }
+
+        .faq-card.active .faq-answer {
+            display: block;
+        }
+
+        /* Travel Tips Section */
+        .tips-section {
+            margin-bottom: 48px;
+        }
+
+        .tips-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 24px;
+        }
+
+        .tip-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-lg);
+            padding: 24px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .tip-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--accent-cyan);
+        }
+
+        .tip-icon {
+            width: 70px;
+            height: 70px;
+            background: rgba(6, 182, 212, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 16px;
+        }
+
+        .tip-icon i {
+            font-size: 32px;
+            color: var(--accent-cyan);
+        }
+
+        .tip-card h3 {
+            font-size: 1.125rem;
+            margin-bottom: 12px;
+        }
+
+        .tip-card p {
+            color: var(--text-gray);
+            font-size: 0.875rem;
+        }
+
+        /* Quick Questions */
+        .quick-questions {
+            margin-bottom: 48px;
+        }
+
+        .questions-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        .quick-question-btn {
+            padding: 10px 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border-light);
+            border-radius: 100px;
+            color: var(--text-white);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.875rem;
+        }
+
+        .quick-question-btn:hover {
+            background: var(--gradient-primary);
+            border-color: transparent;
+            transform: translateY(-2px);
+        }
+
+        /* Recommendation Form */
+        .recommendation-section {
+            background: linear-gradient(135deg, rgba(37, 99, 235, 0.1), rgba(79, 70, 229, 0.1));
+            border-radius: var(--radius-xl);
+            padding: 48px;
+            text-align: center;
+            border: 1px solid var(--border-light);
+        }
+
+        .recommendation-section h2 {
+            margin-bottom: 16px;
+        }
+
+        .recommendation-section p {
+            color: var(--text-gray);
+            margin-bottom: 32px;
+        }
+
+        .recommendation-form {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            justify-content: center;
+        }
+
+        .rec-select {
+            padding: 12px 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-md);
+            color: var(--text-white);
+            font-size: 0.875rem;
+            cursor: pointer;
+        }
+
+        .rec-select option {
+            background: var(--primary-main);
+        }
+
+        .btn-recommend {
+            padding: 12px 32px;
+            background: var(--gradient-primary);
+            border: none;
+            border-radius: var(--radius-md);
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-recommend:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .recommendation-result {
+            margin-top: 32px;
+            padding: 24px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: var(--radius-lg);
+            display: none;
+            text-align: left;
+        }
+
+        .recommendation-result h3 {
+            margin-bottom: 16px;
+            color: var(--accent-cyan);
+        }
+
+        .rec-place {
+            padding: 12px;
+            border-bottom: 1px solid var(--border-light);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .rec-place:last-child {
+            border-bottom: none;
+        }
+
+        .rec-place-name {
+            font-weight: 500;
+        }
+
+        .rec-place-match {
+            font-size: 0.75rem;
+            color: var(--success);
+        }
+
+        /* Footer */
+        .footer-premium {
+            background: var(--primary-dark);
+            border-top: 1px solid var(--border-light);
+            padding: 60px 0 30px;
+            margin-top: 60px;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid var(--border-light);
+            color: var(--text-gray);
+            font-size: 0.875rem;
+        }
+
+        /* Animations */
+        @keyframes pulse {
+            0%, 100% {
+                box-shadow: 0 0 0 0 rgba(139, 92, 246, 0.7);
+            }
+            50% {
+                box-shadow: 0 0 0 15px rgba(139, 92, 246, 0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .typing-indicator {
+            display: flex;
+            gap: 4px;
+            padding: 12px 18px;
+        }
+
+        .typing-indicator span {
+            width: 8px;
+            height: 8px;
+            background: var(--text-gray);
+            border-radius: 50%;
+            animation: typing 1.4s infinite ease-in-out;
+        }
+
+        .typing-indicator span:nth-child(1) { animation-delay: 0s; }
+        .typing-indicator span:nth-child(2) { animation-delay: 0.2s; }
+        .typing-indicator span:nth-child(3) { animation-delay: 0.4s; }
+
+        @keyframes typing {
+            0%, 60%, 100% {
+                transform: translateY(0);
+                opacity: 0.4;
+            }
+            30% {
+                transform: translateY(-10px);
+                opacity: 1;
+            }
+        }
+
+        /* Scrollbar */
+        .chat-messages::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .chat-messages::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 3px;
+        }
+
+        .chat-messages::-webkit-scrollbar-thumb {
+            background: var(--accent-blue);
+            border-radius: 3px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-menu {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: var(--primary-main);
+                flex-direction: column;
+                padding: 20px;
+                border-top: 1px solid var(--border-light);
+            }
+            
+            .nav-menu.show {
+                display: flex;
+            }
+            
+            .mobile-toggle {
+                display: block;
+            }
+
+            .ai-guide-header h1 {
+                font-size: 2rem;
+            }
+
+            .message-bubble {
+                max-width: 85%;
+            }
+
+            .recommendation-section {
+                padding: 32px 24px;
+            }
+
+            .recommendation-form {
+                flex-direction: column;
+            }
+
+            .rec-select {
+                width: 100%;
+            }
+        }
+    </style>
+</head> 
+<body>
+    <nav class="navbar-premium">
+        <div class="nav-container">
+            <a href="index.html" class="logo-premium">
+                <i class="fas fa-mountain"></i>
+                <span>Mangystau<span class="logo-accent">Quest</span></span>
+            </a>
+            <div class="nav-menu">
+                <a href="index.html" class="nav-link">Главная</a>
+                <a href="map.html" class="nav-link">Карта</a>
+                <a href="all-places.html" class="nav-link">Все места</a>
+                <a href="ai-guide.html" class="nav-link active">AI Гид</a>
+                <a href="login.html" class="btn-login-premium">
+                    <i class="fas fa-user"></i>
+                    <span>Войти</span>
+                </a>
+            </div>
+            <button class="mobile-toggle" id="mobileToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <div class="ai-guide-header">
+        <h1><i class="fas fa-robot"></i> AI Travel Twin</h1>
+        <p>Ваш персональный интеллектуальный помощник для путешествий по Мангистау</p>
+    </div>
+
+    <div class="ai-guide-container">
+        <!-- Chat Section -->
+        <div class="chat-section">
+            <div class="chat-header">
+                <div class="ai-avatar">
+                    <i class="fas fa-robot"></i>
+                </div>
+                <div>
+                    <h2>AI Гид Мангистау</h2>
+                    <p>Онлайн 24/7 • Отвечаю на любые вопросы о путешествиях</p>
+                </div>
+            </div>
+            
+            <div class="chat-messages" id="chatMessages">
+                <div class="message message-ai">
+                    <div class="message-avatar">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <div class="message-bubble">
+                        Здравствуйте! Я AI гид по Мангистау. 👋<br>
+                        Могу помочь с:
+                        <br>• Достопримечательностями и маршрутами
+                        <br>• Погодой и лучшим временем для посещения
+                        <br>• Советами по фотографии и экипировке
+                        <br>• Ресторанами, отелями и транспортом
+                        <br><br>Задайте мне любой вопрос!
+                        <span class="message-time">Только что</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="chat-input-container">
+                <div class="chat-input-wrapper">
+                    <textarea class="chat-input" id="chatInput" placeholder="Напишите ваш вопрос..." rows="1"></textarea>
+                    <button class="send-btn" id="sendBtn">
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick Questions -->
+        <div class="quick-questions">
+            <div class="section-title">
+                <h2>Быстрые вопросы</h2>
+                <p>Нажмите на вопрос, чтобы получить мгновенный ответ</p>
+            </div>
+            <div class="questions-grid">
+                <button class="quick-question-btn" data-question="Что посмотреть в Мангистау за один день?">🏔️ Что посмотреть за один день?</button>
+                <button class="quick-question-btn" data-question="Какая погода в Мангистау сейчас?">☀️ Погода в Мангистау</button>
+                <button class="quick-question-btn" data-question="Где лучшие места для фото?">📸 Лучшие фото-точки</button>
+                <button class="quick-question-btn" data-question="Как добраться до Бозжыры?">🚗 Как добраться до Бозжыры?</button>
+                <button class="quick-question-btn" data-question="Что взять с собой в поездку?">🎒 Что взять с собой?</button>
+                <button class="quick-question-btn" data-question="Где поесть в Актау?">🍽️ Лучшие рестораны</button>
+                <button class="quick-question-btn" data-question="Безопасно ли путешествовать?">🛡️ Безопасность туристов</button>
+                <button class="quick-question-btn" data-question="Сколько стоит экскурсия?">💰 Цены на экскурсии</button>
+            </div>
+        </div>
+
+        <!-- FAQ Section -->
+        <div class="faq-section">
+            <div class="section-title">
+                <h2>Часто задаваемые вопросы</h2>
+                <p>Нажмите на вопрос, чтобы увидеть ответ</p>
+            </div>
+            <div class="faq-grid">
+                <div class="faq-card">
+                    <div class="faq-question">
+                        <span>🏔️ Какие места обязательно посетить?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        Топ-5 обязательных мест: Бозжыра (каньон с белыми скалами), Бекет-Ата (подземная мечеть), Каспийское побережье, ущелье Торыш и подземная мечеть Шакпак-Ата. Каждое место уникально и не похоже на другие!
+                    </div>
+                </div>
+                <div class="faq-card">
+                    <div class="faq-question">
+                        <span>🌡️ Когда лучше ехать в Мангистау?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        Лучшее время: апрель-июнь (цветущая степь, +20-30°C) и сентябрь-октябрь (бархатный сезон, +20-25°C). Зимой можно увидеть снежные пейзажи, но температура может опускаться до -10°C.
+                    </div>
+                </div>
+                <div class="faq-card">
+                    <div class="faq-question">
+                        <span>🚙 Как передвигаться по Мангистау?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        Лучше всего арендовать полноприводный автомобиль (SUV). Общественный транспорт ходит редко. Также можно взять экскурсию или нанять гида с машиной. Расстояния большие, планируйте маршрут заранее.
+                    </div>
+                </div>
+                <div class="faq-card">
+                    <div class="faq-question">
+                        <span>💧 Сколько воды брать с собой?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        В пустыне обязательно берите минимум 3-4 литра воды на человека в день! В отдаленных местах нет источников воды. Также возьмите с собой головной убор, солнцезащитный крем и закрытую одежду.
+                    </div>
+                </div>
+                <div class="faq-card">
+                    <div class="faq-question">
+                        <span>📷 Где лучшие места для фото?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        Топ фото-точек: Бозжыра на рассвете, набережная Актау на закате, ущелье Кызылкуп, микрорайон 10 с видом на море, подземные мечети в полдень. Рекомендуем широкоугольный объектив и поляризационный фильтр.
+                    </div>
+                </div>
+                <div class="faq-card">
+                    <div class="faq-question">
+                        <span>🍽️ Что попробовать из еды?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        Обязательно попробуйте: казахский плов (палау), бешбармак, куырдак, баурсаки, шубат (верблюжье молоко), местную рыбу из Каспия. Лучшие рестораны в микрорайонах 3 и 8.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Travel Tips -->
+        <div class="tips-section">
+            <div class="section-title">
+                <h2>💡 Советы от AI гида</h2>
+                <p>Полезные рекомендации для комфортного путешествия</p>
+            </div>
+            <div class="tips-grid">
+                <div class="tip-card">
+                    <div class="tip-icon"><i class="fas fa-sun"></i></div>
+                    <h3>Защита от солнца</h3>
+                    <p>Используйте SPF 50+, носите головной убор и светлую одежду. Солнце в Мангистау очень активное даже весной.</p>
+                </div>
+                <div class="tip-card">
+                    <div class="tip-icon"><i class="fas fa-battery-full"></i></div>
+                    <h3>Зарядка устройств</h3>
+                    <p>Берите пауэрбанк! В отдаленных местах нет розеток. Заряжайте телефон перед каждой поездкой.</p>
+                </div>
+                <div class="tip-card">
+                    <div class="tip-icon"><i class="fas fa-map"></i></div>
+                    <h3>Офлайн карты</h3>
+                    <p>Скачайте карты Мангистау в Google Maps офлайн. Связь есть не везде, особенно в каньонах.</p>
+                </div>
+                <div class="tip-card">
+                    <div class="tip-icon"><i class="fas fa-first-aid"></i></div>
+                    <h3>Аптечка</h3>
+                    <p>Возьмите пластыри, бинты, антисептик, обезболивающее, средства от аллергии и расстройства желудка.</p>
+                </div>
+                <div class="tip-card">
+                    <div class="tip-icon"><i class="fas fa-car"></i></div>
+                    <h3>Топливо</h3>
+                    <p>Заправляйтесь в Актау полным баком. В отдаленных районах заправок нет или они работают нестабильно.</p>
+                </div>
+                <div class="tip-card">
+                    <div class="tip-icon"><i class="fas fa-language"></i></div>
+                    <h3>Язык</h3>
+                    <p>Выучите несколько фраз: "Сәлеметсіз бе" (Здравствуйте), "Рахмет" (Спасибо). Местные будут рады!</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Recommendation Form -->
+        <div class="recommendation-section">
+            <h2>🎯 Получите персональные рекомендации</h2>
+            <p>Ответьте на 4 вопроса, и AI подберет идеальный маршрут именно для вас</p>
+            
+            <div class="recommendation-form">
+                <select class="rec-select" id="recNature">
+                    <option value="yes">👍 Люблю природу и активный отдых</option>
+                    <option value="no">👎 Предпочитаю спокойный отдых</option>
+                </select>
+                <select class="rec-select" id="recHistory">
+                    <option value="yes">🏛️ Интересуюсь историей и культурой</option>
+                    <option value="no">🎡 Больше люблю развлечения</option>
+                </select>
+                <select class="rec-select" id="recTransport">
+                    <option value="yes">🚗 У меня есть машина (полный привод)</option>
+                    <option value="no">🚕 Планирую брать экскурсии/такси</option>
+                </select>
+                <select class="rec-select" id="recDays">
+                    <option value="1">📅 1 день</option>
+                    <option value="2" selected>📅 2-3 дня</option>
+                    <option value="5">📅 5-7 дней</option>
+                </select>
+                <button class="btn-recommend" id="getRecommendationBtn">Создать маршрут</button>
+            </div>
+            
+            <div class="recommendation-result" id="recommendationResult">
+                <h3>✨ Ваш персональный маршрут:</h3>
+                <div id="recPlaces"></div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer-premium">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>&copy; 2024 Mangystau Quest. AI гид работает 24/7 для вашего комфортного путешествия!</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Мобильное меню
+        const mobileToggle = document.getElementById('mobileToggle');
+        const navMenu = document.querySelector('.nav-menu');
+        
+        if (mobileToggle) {
+            mobileToggle.addEventListener('click', () => {
+                navMenu.classList.toggle('show');
+            });
+        }
+        
+        // Chat functionality
+        const chatMessages = document.getElementById('chatMessages');
+        const chatInput = document.getElementById('chatInput');
+        const sendBtn = document.getElementById('sendBtn');
+        
+        // Knowledge base for AI
+        const knowledgeBase = {
+            'бозжыра': 'Бозжыра - это уникальный каньон с белыми скалами мелового периода. 🌄 Лучшее время для посещения: рассвет (5:30-6:30) или закат. Совет: берите широкоугольный объектив и много воды!',
+            'бекет-ата': 'Бекет-Ата - подземная мечеть XVIII века. 🕌 Открыта круглый год. Лучшее время для фото: полдень, когда свет падает через купол. Вход бесплатный, но нужна одежда, закрывающая плечи и колени.',
+            'шакпак-ата': 'Шакпак-Ата - древний некрополь и подземная мечеть IX-X века. 🏛️ Очень атмосферное место! Берите фонарик, чтобы рассмотреть детали интерьера.',
+            'каспий': 'Каспийское море - самое большое озеро в мире! 🌊 Лучшие пляжи в микрорайонах 10 и 11. Купаться лучше в июле-августе, вода прогревается до +25°C.',
+            'погода': 'Погода в Мангистау резко-континентальная. 🌡️ Лето жаркое (+30-45°C), зима мягкая (-5..+5°C). Лучшее время для поездки: апрель-июнь и сентябрь-октябрь.',
+            'транспорт': 'Лучший способ передвижения - аренда полноприводного автомобиля (SUV). 🚙 Цена аренды от 15 000 тенге/сутки. Бронируйте заранее!',
+            'экскурсия': 'Средняя цена экскурсии: индивидуальная - от 30 000 тенге, групповая - от 10 000 тенге на человека. 💰 Экскурсии можно заказать в туристических центрах Актау.',
+            'еда': 'Обязательно попробуйте: бешбармак, куырдак, баурсаки, шубат (верблюжье молоко). 🍽️ Лучшие рестораны в микрорайонах 3 и 8.',
+            'одежда': 'Берите: легкую одежду из натуральных тканей, головной убор, солнцезащитные очки, закрытую обувь, теплую кофту на вечер, дождевик. 👕',
+            'вода': 'БЕРИТЕ МНОГО ВОДЫ! 💧 Минимум 3-4 литра на человека в день. В пустыне обезвоживание наступает быстро.',
+            'безопасность': 'Мангистау безопасен для туристов. ✅ Главные правила: не путешествуйте ночью, сообщайте маршрут близким, берите воду, заряжайте телефон, пользуйтесь SOS кнопкой в приложении.',
+            'фото': 'Лучшее время для фото: рассвет (5:30-6:30) и закат (18:00-19:30). 📸 Используйте поляризационный фильтр и широкоугольный объектив.',
+            'жилье': 'В Актау много отелей от 10 000 тенге/ночь. 🏨 В отдаленных местах можно остановиться в гостевых домах или разбить палатку.',
+            'магазины': 'Главные ТЦ: Aktau Mall (микрорайон 3), City Center (микрорайон 4). 🛍️ Сувениры лучше покупать на рынке "Шымкент" в микрорайоне 3.',
+            'деньги': 'Берите наличные тенге. 💵 В отдаленных районах карты не принимают. Банкоматы есть только в Актау.'
+        };
+        
+        function addMessage(text, isUser = true) {
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${isUser ? 'message-user' : 'message-ai'}`;
+            messageDiv.innerHTML = `
+                <div class="message-avatar">
+                    <i class="${isUser ? 'fas fa-user' : 'fas fa-robot'}"></i>
+                </div>
+                <div class="message-bubble">
+                    ${text}
+                    <span class="message-time">${new Date().toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'})}</span>
+                </div>
+            `;
+            chatMessages.appendChild(messageDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+        
+        function addTypingIndicator() {
+            const typingDiv = document.createElement('div');
+            typingDiv.className = 'message message-ai';
+            typingDiv.id = 'typingIndicator';
+            typingDiv.innerHTML = `
+                <div class="message-avatar">
+                    <i class="fas fa-robot"></i>
+                </div>
+                <div class="message-bubble">
+                    <div class="typing-indicator">
+                        <span></span><span></span><span></span>
+                    </div>
+                </div>
+            `;
+            chatMessages.appendChild(typingDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+        
+        function removeTypingIndicator() {
+            const indicator = document.getElementById('typingIndicator');
+            if (indicator) indicator.remove();
+        }
+        
+        function getAIResponse(question) {
+            const lowerQuestion = question.toLowerCase();
+            let response = '';
+            
+            // Check for keywords
+            for (const [keyword, answer] of Object.entries(knowledgeBase)) {
+                if (lowerQuestion.includes(keyword)) {
+                    response = answer;
+                    break;
+                }
+            }
+            
+            if (!response) {
+                response = "🤔 Извините, я пока не могу ответить на этот вопрос. Но я могу помочь с информацией о:\n\n• Достопримечательностях (Бозжыра, Бекет-Ата, Шакпак-Ата)\n• Погоде и лучшем времени для поездки\n• Транспорте и экскурсиях\n• Еде, одежде и воде\n• Безопасности и фото-точках\n\nПопробуйте переформулировать вопрос!";
+            }
+            
+            return response;
+        }
+        
+        async function sendMessage() {
+            const message = chatInput.value.trim();
+            if (!message) return;
+            
+            addMessage(message, true);
+            chatInput.value = '';
+            
+            addTypingIndicator();
+            
+            setTimeout(() => {
+                removeTypingIndicator();
+                const response = getAIResponse(message);
+                addMessage(response, false);
+            }, 800);
+        }
+        
+        sendBtn.addEventListener('click', sendMessage);
+        chatInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter' && !e.shiftKey) {
+                e.preventDefault();
+                sendMessage();
+            }
+        });
+        
+        // Quick questions
+        document.querySelectorAll('.quick-question-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const question = btn.dataset.question;
+                chatInput.value = question;
+                sendMessage();
+            });
+        });
+        
+        // FAQ accordion
+        document.querySelectorAll('.faq-card').forEach(card => {
+            card.addEventListener('click', () => {
+                card.classList.toggle('active');
+            });
+        });
+        
+        // Recommendation system
+        document.getElementById('getRecommendationBtn').addEventListener('click', () => {
+            const nature = document.getElementById('recNature').value;
+            const history = document.getElementById('recHistory').value;
+            const transport = document.getElementById('recTransport').value;
+            const days = document.getElementById('recDays').value;
+            
+            let recommendations = [];
+            let allPlaces = [
+                { name: 'Бозжыра', type: 'nature', transport: 'yes', duration: 1, match: 0 },
+                { name: 'Бекет-Ата', type: 'history', transport: 'yes', duration: 1, match: 0 },
+                { name: 'Шакпак-Ата', type: 'history', transport: 'yes', duration: 1, match: 0 },
+                { name: 'Каспийское побережье', type: 'nature', transport: 'any', duration: 1, match: 0 },
+                { name: 'Ущелье Торыш', type: 'nature', transport: 'yes', duration: 1, match: 0 },
+                { name: 'Ущелье Кызылкуп', type: 'nature', transport: 'yes', duration: 1, match: 0 },
+                { name: 'Микрорайон 10 (видовой)', type: 'relax', transport: 'any', duration: 0.5, match: 0 },
+                { name: 'Набережная Актау', type: 'relax', transport: 'any', duration: 0.5, match: 0 },
+                { name: 'Парк 60-летия', type: 'relax', transport: 'any', duration: 0.5, match: 0 }
+            ];
+            
+            allPlaces.forEach(place => {
+                let match = 0;
+                if (nature === 'yes' && place.type === 'nature') match += 30;
+                if (history === 'yes' && place.type === 'history') match += 30;
+                if (transport === 'no' && place.transport === 'any') match += 20;
+                if (transport === 'yes' && place.transport === 'yes') match += 10;
+                place.match = match;
+            });
+            
+            allPlaces.sort((a, b) => b.match - a.match);
+            recommendations = allPlaces.slice(0, 4);
+            
+            const recDiv = document.getElementById('recPlaces');
+            recDiv.innerHTML = recommendations.map(place => `
+                <div class="rec-place">
+                    <span class="rec-place-name">📍 ${place.name}</span>
+                    <span class="rec-place-match">${place.match}% совпадение</span>
+                </div>
+            `).join('');
+            
+            document.getElementById('recommendationResult').style.display = 'block';
+        });
+        
+        // Auto-resize textarea
+        chatInput.addEventListener('input', function() {
+            this.style.height = 'auto';
+            this.style.height = Math.min(this.scrollHeight, 100) + 'px';
+        });
+    </script>
+</body>
+</html>

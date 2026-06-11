@@ -1,0 +1,1073 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Партнерские скидки | Mangystau Quest - Экономьте с нами</title>
+    <meta name="description" content="Эксклюзивные скидки от партнеров Mangystau Quest. Отели, рестораны, экскурсии, магазины - до 30% скидки за баллы">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-dark: #0a0e27;
+            --primary-main: #1a1f3d;
+            --primary-light: #2a2f4f;
+            --accent-blue: #2563eb;
+            --accent-cyan: #06b6d4;
+            --accent-indigo: #4f46e5;
+            --accent-purple: #8b5cf6;
+            --text-white: #ffffff;
+            --text-gray: #a1a5b0;
+            --text-light: #cbd5e1;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --border-light: rgba(255, 255, 255, 0.1);
+            --card-bg: rgba(26, 31, 61, 0.95);
+            --gradient-primary: linear-gradient(135deg, #2563eb, #4f46e5);
+            --gradient-gold: linear-gradient(135deg, #fbbf24, #f59e0b);
+            --gradient-purple: linear-gradient(135deg, #8b5cf6, #6366f1);
+            --shadow-sm: 0 4px 6px rgba(0, 0, 0, 0.3);
+            --shadow-md: 0 10px 20px rgba(0, 0, 0, 0.4);
+            --shadow-lg: 0 20px 40px rgba(0, 0, 0, 0.5);
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 20px;
+            --radius-xl: 28px;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary-main) 100%);
+            color: var(--text-white);
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* Navigation */
+        .navbar-premium {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(10, 14, 39, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border-light);
+            z-index: 1000;
+            padding: 16px 0;
+        }
+
+        .nav-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-premium {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.5rem;
+            font-weight: 700;
+            text-decoration: none;
+            color: var(--text-white);
+        }
+
+        .logo-premium i {
+            color: var(--accent-blue);
+            font-size: 1.75rem;
+        }
+
+        .logo-accent {
+            color: var(--accent-blue);
+        }
+
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+        }
+
+        .nav-link {
+            text-decoration: none;
+            color: var(--text-gray);
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+            padding: 8px 0;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: var(--text-white);
+        }
+
+        .nav-link.active::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: var(--gradient-primary);
+            border-radius: 2px;
+        }
+
+        .btn-login-premium {
+            background: var(--gradient-primary);
+            padding: 10px 24px;
+            border-radius: var(--radius-md);
+            text-decoration: none;
+            color: white;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .mobile-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--text-white);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Header */
+        .partners-header {
+            padding: 120px 24px 60px;
+            text-align: center;
+            background: linear-gradient(135deg, var(--primary-dark), var(--primary-main));
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .partners-header h1 {
+            font-size: 3rem;
+            margin-bottom: 16px;
+        }
+
+        .partners-header h1 i {
+            color: var(--warning);
+            margin-right: 12px;
+        }
+
+        .partners-header p {
+            color: var(--text-gray);
+            font-size: 1.125rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* User Points Banner */
+        .user-points-banner {
+            max-width: 1280px;
+            margin: -30px auto 0;
+            padding: 0 24px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .points-card {
+            background: var(--gradient-gold);
+            border-radius: var(--radius-xl);
+            padding: 24px 32px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .points-info {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .points-icon {
+            width: 60px;
+            height: 60px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .points-icon i {
+            font-size: 28px;
+            color: white;
+        }
+
+        .points-text h3 {
+            font-size: 1rem;
+            margin-bottom: 4px;
+            opacity: 0.9;
+        }
+
+        .points-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: white;
+        }
+
+        .login-prompt {
+            background: var(--card-bg);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-xl);
+            padding: 20px 32px;
+            text-align: center;
+        }
+
+        .login-prompt a {
+            color: var(--accent-blue);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .login-prompt a:hover {
+            text-decoration: underline;
+        }
+
+        /* Categories */
+        .categories-section {
+            max-width: 1280px;
+            margin: 48px auto 0;
+            padding: 0 24px;
+        }
+
+        .categories-tabs {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-bottom: 40px;
+        }
+
+        .category-tab {
+            padding: 10px 24px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border-light);
+            border-radius: 100px;
+            color: var(--text-gray);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.875rem;
+            font-weight: 500;
+        }
+
+        .category-tab:hover,
+        .category-tab.active {
+            background: var(--gradient-primary);
+            color: white;
+            border-color: transparent;
+        }
+
+        /* Discounts Grid */
+        .discounts-grid {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px 48px;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+        }
+
+        .discount-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .discount-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--accent-blue);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .discount-card.available {
+            border-color: var(--success);
+        }
+
+        .discount-badge {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            background: var(--gradient-gold);
+            padding: 6px 14px;
+            border-radius: 100px;
+            font-weight: 700;
+            font-size: 1rem;
+            color: var(--primary-dark);
+            z-index: 2;
+        }
+
+        .discount-image {
+            height: 160px;
+            background: linear-gradient(135deg, var(--primary-light), var(--primary-main));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .discount-image i {
+            font-size: 4rem;
+            color: var(--accent-blue);
+            opacity: 0.5;
+        }
+
+        .partner-logo {
+            position: absolute;
+            bottom: -20px;
+            right: 20px;
+            width: 50px;
+            height: 50px;
+            background: var(--gradient-primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 3px solid var(--primary-dark);
+        }
+
+        .partner-logo i {
+            font-size: 24px;
+            color: white;
+            opacity: 1;
+        }
+
+        .discount-content {
+            padding: 24px;
+        }
+
+        .partner-name {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .partner-category {
+            font-size: 0.75rem;
+            color: var(--accent-cyan);
+            margin-bottom: 12px;
+            display: inline-block;
+            background: rgba(6, 182, 212, 0.1);
+            padding: 2px 10px;
+            border-radius: 100px;
+        }
+
+        .discount-description {
+            color: var(--text-gray);
+            font-size: 0.875rem;
+            line-height: 1.5;
+            margin-bottom: 16px;
+        }
+
+        .discount-details {
+            display: flex;
+            gap: 16px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .detail-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.75rem;
+            color: var(--text-light);
+        }
+
+        .detail-item i {
+            color: var(--accent-blue);
+            width: 16px;
+        }
+
+        .points-required {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-top: 1px solid var(--border-light);
+            border-bottom: 1px solid var(--border-light);
+            margin-bottom: 20px;
+        }
+
+        .points-label {
+            font-size: 0.875rem;
+            color: var(--text-gray);
+        }
+
+        .points-number {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--warning);
+        }
+
+        .points-number i {
+            font-size: 14px;
+            margin-right: 4px;
+        }
+
+        .discount-actions {
+            display: flex;
+            gap: 12px;
+        }
+
+        .btn-get-discount {
+            flex: 1;
+            padding: 12px;
+            background: var(--gradient-primary);
+            border: none;
+            border-radius: var(--radius-md);
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.875rem;
+        }
+
+        .btn-get-discount:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .btn-get-discount.disabled {
+            background: rgba(255, 255, 255, 0.1);
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .btn-get-discount.disabled:hover {
+            transform: none;
+            box-shadow: none;
+        }
+
+        .points-needed {
+            flex: 1;
+            padding: 12px;
+            background: rgba(239, 68, 68, 0.1);
+            border: 1px solid var(--danger);
+            border-radius: var(--radius-md);
+            color: var(--danger);
+            font-size: 0.75rem;
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        /* How It Works */
+        .how-it-works {
+            background: linear-gradient(135deg, rgba(37, 99, 235, 0.05), rgba(79, 70, 229, 0.05));
+            border-top: 1px solid var(--border-light);
+            border-bottom: 1px solid var(--border-light);
+            padding: 60px 24px;
+            margin: 48px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 48px;
+        }
+
+        .section-title h2 {
+            font-size: 2rem;
+            margin-bottom: 12px;
+        }
+
+        .section-title p {
+            color: var(--text-gray);
+        }
+
+        .steps-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+        }
+
+        .step-card {
+            text-align: center;
+            padding: 24px;
+        }
+
+        .step-number {
+            width: 60px;
+            height: 60px;
+            background: var(--gradient-primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin: 0 auto 20px;
+        }
+
+        .step-card h3 {
+            font-size: 1.125rem;
+            margin-bottom: 12px;
+        }
+
+        .step-card p {
+            color: var(--text-gray);
+            font-size: 0.875rem;
+        }
+
+        /* Become Partner */
+        .become-partner {
+            max-width: 1280px;
+            margin: 0 auto 60px;
+            padding: 48px;
+            background: var(--gradient-purple);
+            border-radius: var(--radius-xl);
+            text-align: center;
+        }
+
+        .become-partner h2 {
+            font-size: 1.75rem;
+            margin-bottom: 16px;
+        }
+
+        .become-partner p {
+            margin-bottom: 24px;
+            opacity: 0.9;
+        }
+
+        .btn-partner {
+            padding: 14px 36px;
+            background: white;
+            border: none;
+            border-radius: var(--radius-md);
+            color: var(--accent-purple);
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-partner:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        /* Footer */
+        .footer-premium {
+            background: var(--primary-dark);
+            border-top: 1px solid var(--border-light);
+            padding: 60px 0 30px;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid var(--border-light);
+            color: var(--text-gray);
+            font-size: 0.875rem;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(10px);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.active {
+            display: flex;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal-content {
+            background: var(--card-bg);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-xl);
+            padding: 32px;
+            max-width: 450px;
+            width: 90%;
+            text-align: center;
+        }
+
+        .modal-icon {
+            font-size: 4rem;
+            margin-bottom: 20px;
+        }
+
+        .modal-content h3 {
+            font-size: 1.5rem;
+            margin-bottom: 12px;
+        }
+
+        .modal-content p {
+            color: var(--text-gray);
+            margin-bottom: 24px;
+        }
+
+        .promocode {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 16px;
+            border-radius: var(--radius-md);
+            font-size: 1.25rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            margin-bottom: 24px;
+            border: 1px dashed var(--accent-blue);
+        }
+
+        .modal-btn {
+            padding: 12px 24px;
+            background: var(--gradient-primary);
+            border: none;
+            border-radius: var(--radius-md);
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 968px) {
+            .steps-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-menu {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: var(--primary-main);
+                flex-direction: column;
+                padding: 20px;
+                border-top: 1px solid var(--border-light);
+            }
+            
+            .nav-menu.show {
+                display: flex;
+            }
+            
+            .mobile-toggle {
+                display: block;
+            }
+
+            .partners-header h1 {
+                font-size: 2rem;
+            }
+
+            .discounts-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .steps-container {
+                grid-template-columns: 1fr;
+            }
+
+            .points-card {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .points-info {
+                justify-content: center;
+            }
+
+            .become-partner {
+                padding: 32px 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar-premium">
+        <div class="nav-container">
+            <a href="index.html" class="logo-premium">
+                <i class="fas fa-mountain"></i>
+                <span>Mangystau<span class="logo-accent">Quest</span></span>
+            </a>
+            <div class="nav-menu">
+                <a href="index.html" class="nav-link">Главная</a>
+                <a href="map.html" class="nav-link">Карта</a>
+                <a href="all-places.html" class="nav-link">Все места</a>
+                <a href="ai-guide.html" class="nav-link">AI Гид</a>
+                <a href="partners.html" class="nav-link active">Скидки</a>
+                <a href="login.html" class="btn-login-premium">
+                    <i class="fas fa-user"></i>
+                    <span>Войти</span>
+                </a>
+            </div>
+            <button class="mobile-toggle" id="mobileToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <div class="partners-header">
+        <h1><i class="fas fa-tags"></i> Партнерские скидки</h1>
+        <p>Эксклюзивные предложения от проверенных партнеров. Копите баллы и экономьте!</p>
+    </div>
+
+    <div class="user-points-banner" id="userPointsBanner">
+        <!-- Will be populated by JS -->
+        <div class="login-prompt">
+            <i class="fas fa-star" style="color: var(--warning); margin-right: 8px;"></i>
+            <a href="login.html">Войдите в аккаунт</a>, чтобы копить баллы и получать скидки до 30%
+        </div>
+    </div>
+
+    <div class="categories-section">
+        <div class="categories-tabs" id="categoriesTabs">
+            <button class="category-tab active" data-category="all">Все предложения</button>
+            <button class="category-tab" data-category="hotel">🏨 Отели</button>
+            <button class="category-tab" data-category="restaurant">🍽️ Рестораны и кафе</button>
+            <button class="category-tab" data-category="tour">🗺️ Экскурсии</button>
+            <button class="category-tab" data-category="shop">🛍️ Магазины</button>
+            <button class="category-tab" data-category="entertainment">🎢 Развлечения</button>
+        </div>
+    </div>
+
+    <div class="discounts-grid" id="discountsGrid">
+        <!-- Will be populated by JS -->
+    </div>
+
+    <div class="how-it-works">
+        <div class="section-title">
+            <h2>Как получить скидку?</h2>
+            <p>Всего 4 простых шага</p>
+        </div>
+        <div class="steps-container">
+            <div class="step-card">
+                <div class="step-number">1</div>
+                <h3>Зарегистрируйтесь</h3>
+                <p>Создайте аккаунт и получите приветственные баллы</p>
+            </div>
+            <div class="step-card">
+                <div class="step-number">2</div>
+                <h3>Посещайте места</h3>
+                <p>Отмечайтесь в достопримечательностях и получайте баллы</p>
+            </div>
+            <div class="step-card">
+                <div class="step-number">3</div>
+                <h3>Копите баллы</h3>
+                <p>Накопите нужное количество для желаемой скидки</p>
+            </div>
+            <div class="step-card">
+                <div class="step-number">4</div>
+                <h3>Получайте скидку</h3>
+                <p>Активируйте промокод и пользуйтесь привилегиями</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="become-partner">
+        <h2>🤝 Стать партнером программы</h2>
+        <p>Присоединяйтесь к программе лояльности Mangystau Quest и привлекайте больше туристов!</p>
+        <button class="btn-partner" onclick="alert('📧 Свяжитесь с нами: partners@mangystau-quest.kz\n📞 Или позвоните: +7 702 693 8727')">
+            Стать партнером →
+        </button>
+    </div>
+
+    <footer class="footer-premium">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>&copy; 2026 Mangystau Quest. Копите баллы, получайте скидки и путешествуйте выгодно!</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal for promocode -->
+    <div class="modal" id="promoModal">
+        <div class="modal-content">
+            <div class="modal-icon">🎉</div>
+            <h3>Скидка активирована!</h3>
+            <p>Ваш промокод для получения скидки:</p>
+            <div class="promocode" id="promocodeValue">MANGYSTAU2024</div>
+            <p style="font-size: 0.8rem;">Покажите этот код на кассе партнера</p>
+            <button class="modal-btn" onclick="closeModal()">Закрыть</button>
+        </div>
+    </div>
+
+    <script>
+        // Мобильное меню
+        const mobileToggle = document.getElementById('mobileToggle');
+        const navMenu = document.querySelector('.nav-menu');
+        
+        if (mobileToggle) {
+            mobileToggle.addEventListener('click', () => {
+                navMenu.classList.toggle('show');
+            });
+        }
+
+        // Данные о скидках
+        const discountsData = [
+            // Отели
+            { id: 1, name: 'Grand Nur Plaza', category: 'hotel', categoryName: 'Отель', icon: 'hotel', discount: 15, pointsRequired: 100, description: 'Скидка 15% на проживание в номерах категории "Стандарт" и выше. Включает завтрак.', validUntil: '2025-12-31', location: 'Микрорайон 1, Актау', phone: '+7 (7292) 50-00-01', rating: 4.8 },
+            { id: 2, name: 'Renaissance Caspian', category: 'hotel', categoryName: 'Отель', icon: 'hotel', discount: 20, pointsRequired: 150, description: 'Скидка 20% на все категории номеров. Премиальный сервис, вид на море.', validUntil: '2025-12-31', location: 'Микрорайон 10, Актау', phone: '+7 (7292) 50-00-02', rating: 4.9 },
+            { id: 3, name: 'Aktau Beach Hotel', category: 'hotel', categoryName: 'Отель', icon: 'hotel', discount: 10, pointsRequired: 80, description: 'Скидка 10% на пляжный отдых. Прямой выход к морю.', validUntil: '2025-12-31', location: 'Побережье, Актау', phone: '+7 (7292) 50-00-03', rating: 4.6 },
+            
+            // Рестораны и кафе
+            { id: 4, name: 'Caspian Riviera', category: 'restaurant', categoryName: 'Ресторан', icon: 'utensils', discount: 20, pointsRequired: 80, description: 'Скидка 20% на комплексные обеды и ужины. Европейская и казахская кухня.', validUntil: '2025-12-31', location: 'Микрорайон 3, Актау', phone: '+7 (7292) 50-00-04', rating: 4.7 },
+            { id: 5, name: 'Nomad Coffee', category: 'restaurant', categoryName: 'Кафе', icon: 'mug-hot', discount: 15, pointsRequired: 50, description: 'Скидка 15% на весь ассортимент кофе и десертов. Авторские напитки.', validUntil: '2025-12-31', location: 'Микрорайон 8, Актау', phone: '+7 (7292) 50-00-05', rating: 4.9 },
+            { id: 6, name: 'Mangystau Dastarkhan', category: 'restaurant', categoryName: 'Ресторан', icon: 'utensils', discount: 25, pointsRequired: 120, description: 'Скидка 25% на национальную кухню. Бешбармак, куырдак, баурсаки.', validUntil: '2025-12-31', location: 'Микрорайон 5, Актау', phone: '+7 (7292) 50-00-06', rating: 4.8 },
+            
+            // Экскурсии
+            { id: 7, name: 'Mangystau Tours', category: 'tour', categoryName: 'Туроператор', icon: 'bus', discount: 25, pointsRequired: 150, description: 'Скидка 25% на индивидуальные туры длительностью от 3 дней. Посещение Бозжыры, Бекет-Ата, Шакпак-Ата.', validUntil: '2025-12-31', location: 'Микрорайон 4, Актау', phone: '+7 (7292) 50-00-07', rating: 4.9 },
+            { id: 8, name: '4x4 Expedition', category: 'tour', categoryName: 'Автопрокат', icon: 'car', discount: 20, pointsRequired: 130, description: 'Скидка 20% на аренду полноприводного автомобиля. Отличное состояние, полная страховка.', validUntil: '2025-12-31', location: 'Микрорайон 2, Актау', phone: '+7 (7292) 50-00-08', rating: 4.8 },
+            { id: 9, name: 'Canyon Explorer', category: 'tour', categoryName: 'Экскурсии', icon: 'mountain', discount: 30, pointsRequired: 200, description: 'Скидка 30% на джип-тур по каньонам Мангистау. Посещение 5 локаций за 1 день.', validUntil: '2025-12-31', location: 'Микрорайон 7, Актау', phone: '+7 (7292) 50-00-09', rating: 5.0 },
+            
+            // Магазины
+            { id: 10, name: 'Nomad Souvenirs', category: 'shop', categoryName: 'Сувениры', icon: 'gift', discount: 25, pointsRequired: 75, description: 'Скидка 25% на все сувениры ручной работы. Уникальные изделия местных мастеров.', validUntil: '2025-12-31', location: 'Микрорайон 3, Актау', phone: '+7 (7292) 50-00-10', rating: 4.7 },
+            { id: 11, name: 'Caspian Gifts', category: 'shop', categoryName: 'Магазин', icon: 'shopping-bag', discount: 20, pointsRequired: 60, description: 'Скидка 20% на украшения из ракушек и морские сувениры.', validUntil: '2025-12-31', location: 'Микрорайон 1, Актау', phone: '+7 (7292) 50-00-11', rating: 4.6 },
+            
+            // Развлечения
+            { id: 12, name: 'Adventure Park', category: 'entertainment', categoryName: 'Парк', icon: 'tree', discount: 30, pointsRequired: 150, description: 'Скидка 30% на посещение веревочного парка и скалодрома.', validUntil: '2025-12-31', location: 'Микрорайон 6, Актау', phone: '+7 (7292) 50-00-12', rating: 4.8 },
+            { id: 13, name: 'Caspian Cinema', category: 'entertainment', categoryName: 'Кинотеатр', icon: 'film', discount: 20, pointsRequired: 60, description: 'Скидка 20% на билеты в кино в любой день недели.', validUntil: '2025-12-31', location: 'Aktau Mall, микрорайон 3', phone: '+7 (7292) 50-00-13', rating: 4.7 },
+            { id: 14, name: 'Bowling Club', category: 'entertainment', categoryName: 'Боулинг', icon: 'gamepad', discount: 25, pointsRequired: 90, description: 'Скидка 25% на 1 час игры в боулинг.', validUntil: '2025-12-31', location: 'Микрорайон 8, Актау', phone: '+7 (7292) 50-00-14', rating: 4.6 }
+        ];
+
+        // Для имитации - пользователь не авторизован
+        // При авторизации здесь будут баллы пользователя
+        let userPoints = 0;
+        let isLoggedIn = false;
+
+        // Проверяем localStorage для сохранения состояния авторизации
+        const savedUser = localStorage.getItem('mangystau_user');
+        if (savedUser) {
+            try {
+                const user = JSON.parse(savedUser);
+                isLoggedIn = true;
+                userPoints = user.points || 0;
+            } catch(e) {}
+        }
+
+        let currentCategory = 'all';
+
+        // Функция для обновления отображения баллов пользователя
+        function updateUserPointsDisplay() {
+            const banner = document.getElementById('userPointsBanner');
+            if (isLoggedIn) {
+                banner.innerHTML = `
+                    <div class="points-card">
+                        <div class="points-info">
+                            <div class="points-icon">
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <div class="points-text">
+                                <h3>Ваши баллы</h3>
+                                <div class="points-value">${userPoints} баллов</div>
+                            </div>
+                        </div>
+                        <div class="points-info">
+                            <div class="points-icon">
+                                <i class="fas fa-chart-line"></i>
+                            </div>
+                            <div class="points-text">
+                                <h3>До следующей скидки</h3>
+                                <div class="points-value">${100 - userPoints > 0 ? 100 - userPoints : 0} баллов</div>
+                            </div>
+                        </div>
+                        <div class="points-info">
+                            <div class="points-icon">
+                                <i class="fas fa-gem"></i>
+                            </div>
+                            <div class="points-text">
+                                <h3>Доступно скидок</h3>
+                                <div class="points-value">${discountsData.filter(d => d.pointsRequired <= userPoints).length}</div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            } else {
+                banner.innerHTML = `
+                    <div class="login-prompt">
+                        <i class="fas fa-star" style="color: var(--warning); margin-right: 8px;"></i>
+                        <a href="login.html">Войдите в аккаунт</a>, чтобы копить баллы и получать скидки до 30%
+                    </div>
+                `;
+            }
+        }
+
+        // Функция для отображения скидок
+        function renderDiscounts() {
+            const container = document.getElementById('discountsGrid');
+            let filteredDiscounts = discountsData;
+            
+            if (currentCategory !== 'all') {
+                filteredDiscounts = discountsData.filter(d => d.category === currentCategory);
+            }
+            
+            // Сортируем по требуемым баллам
+            filteredDiscounts.sort((a, b) => a.pointsRequired - b.pointsRequired);
+            
+            container.innerHTML = filteredDiscounts.map(discount => {
+                const isAvailable = isLoggedIn && userPoints >= discount.pointsRequired;
+                const pointsNeeded = isLoggedIn ? discount.pointsRequired - userPoints : discount.pointsRequired;
+                
+                return `
+                    <div class="discount-card ${isAvailable ? 'available' : ''}">
+                        <div class="discount-badge">-${discount.discount}%</div>
+                        <div class="discount-image">
+                            <i class="fas fa-${getIconForCategory(discount.category)}"></i>
+                            <div class="partner-logo">
+                                <i class="fas fa-${getIconForCategory(discount.category)}"></i>
+                            </div>
+                        </div>
+                        <div class="discount-content">
+                            <h3 class="partner-name">${discount.name}</h3>
+                            <span class="partner-category">${discount.categoryName}</span>
+                            <p class="discount-description">${discount.description}</p>
+                            <div class="discount-details">
+                                <span class="detail-item"><i class="fas fa-location-dot"></i> ${discount.location}</span>
+                                <span class="detail-item"><i class="fas fa-phone"></i> ${discount.phone}</span>
+                                <span class="detail-item"><i class="fas fa-star"></i> ${discount.rating}</span>
+                            </div>
+                            <div class="points-required">
+                                <span class="points-label"><i class="fas fa-calendar"></i> Действует до: ${discount.validUntil}</span>
+                                <span class="points-number"><i class="fas fa-star"></i> ${discount.pointsRequired} баллов</span>
+                            </div>
+                            <div class="discount-actions">
+                                ${isAvailable 
+                                    ? `<button class="btn-get-discount" onclick="activateDiscount(${discount.id}, '${discount.name}', ${discount.discount})">
+                                        <i class="fas fa-ticket-alt"></i> Активировать скидку
+                                       </button>`
+                                    : `<div class="points-needed">
+                                        <i class="fas fa-star"></i> Не хватает ${pointsNeeded} баллов
+                                       </div>`
+                                }
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function getIconForCategory(category) {
+            const icons = {
+                'hotel': 'hotel',
+                'restaurant': 'utensils',
+                'tour': 'bus',
+                'shop': 'shopping-bag',
+                'entertainment': 'gamepad'
+            };
+            return icons[category] || 'tag';
+        }
+
+        // Активация скидки
+        function activateDiscount(id, name, discount) {
+            if (!isLoggedIn) {
+                alert('Пожалуйста, войдите в аккаунт для активации скидки');
+                window.location.href = 'login.html';
+                return;
+            }
+            
+            const discountItem = discountsData.find(d => d.id === id);
+            if (userPoints >= discountItem.pointsRequired) {
+                // Списываем баллы
+                userPoints -= discountItem.pointsRequired;
+                
+                // Обновляем в localStorage
+                const user = JSON.parse(localStorage.getItem('mangystau_user') || '{}');
+                user.points = userPoints;
+                localStorage.setItem('mangystau_user', JSON.stringify(user));
+                
+                // Генерируем промокод
+                const promocode = generatePromocode();
+                document.getElementById('promocodeValue').textContent = promocode;
+                document.getElementById('promoModal').classList.add('active');
+                
+                // Обновляем отображение
+                updateUserPointsDisplay();
+                renderDiscounts();
+            }
+        }
+
+        function generatePromocode() {
+            const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ0123456789';
+            let result = 'MANGYSTAU';
+            for (let i = 0; i < 6; i++) {
+                result += chars.charAt(Math.floor(Math.random() * chars.length));
+            }
+            return result;
+        }
+
+        function closeModal() {
+            document.getElementById('promoModal').classList.remove('active');
+        }
+
+        // Обработка категорий
+        document.querySelectorAll('.category-tab').forEach(tab => {
+            tab.addEventListener('click', () => {
+                document.querySelectorAll('.category-tab').forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+                currentCategory = tab.dataset.category;
+                renderDiscounts();
+            });
+        });
+
+        // Инициализация
+        updateUserPointsDisplay();
+        renderDiscounts();
+
+        // Для демонстрации - функция добавления баллов (в реальном приложении через посещения)
+        window.addDemoPoints = function(points) {
+            if (isLoggedIn) {
+                userPoints += points;
+                const user = JSON.parse(localStorage.getItem('mangystau_user') || '{}');
+                user.points = userPoints;
+                localStorage.setItem('mangystau_user', JSON.stringify(user));
+                updateUserPointsDisplay();
+                renderDiscounts();
+                alert(`✅ +${points} баллов! Всего: ${userPoints} баллов`);
+            } else {
+                alert('Войдите в аккаунт для начисления баллов');
+            }
+        };
+    </script>
+</body>
+</html>

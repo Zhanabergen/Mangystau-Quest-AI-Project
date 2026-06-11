@@ -1,0 +1,954 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Контакты | Mangystau Quest - Свяжитесь с нами</title>
+    <meta name="description" content="Контактная информация Mangystau Quest: адрес, телефон, email, форма обратной связи. Мы всегда рады помочь вам в путешествии по Мангистау!">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-dark: #0a0e27;
+            --primary-main: #1a1f3d;
+            --primary-light: #2a2f4f;
+            --accent-blue: #2563eb;
+            --accent-cyan: #06b6d4;
+            --accent-indigo: #4f46e5;
+            --accent-purple: #8b5cf6;
+            --text-white: #ffffff;
+            --text-gray: #a1a5b0;
+            --text-light: #cbd5e1;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --border-light: rgba(255, 255, 255, 0.1);
+            --card-bg: rgba(26, 31, 61, 0.95);
+            --gradient-primary: linear-gradient(135deg, #2563eb, #4f46e5);
+            --shadow-sm: 0 4px 6px rgba(0, 0, 0, 0.3);
+            --shadow-md: 0 10px 20px rgba(0, 0, 0, 0.4);
+            --shadow-lg: 0 20px 40px rgba(0, 0, 0, 0.5);
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 20px;
+            --radius-xl: 28px;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary-main) 100%);
+            color: var(--text-white);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        .navbar-premium {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(10, 14, 39, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border-light);
+            z-index: 1000;
+            padding: 16px 0;
+        }
+
+        .nav-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-premium {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.5rem;
+            font-weight: 700;
+            text-decoration: none;
+            color: var(--text-white);
+        }
+
+        .logo-premium i {
+            color: var(--accent-blue);
+            font-size: 1.75rem;
+        }
+
+        .logo-accent {
+            color: var(--accent-blue);
+        }
+
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+        }
+
+        .nav-link {
+            text-decoration: none;
+            color: var(--text-gray);
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+            padding: 8px 0;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: var(--text-white);
+        }
+
+        .nav-link.active::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: var(--gradient-primary);
+            border-radius: 2px;
+        }
+
+        .mobile-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--text-white);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .contacts-hero {
+            padding: 120px 24px 60px;
+            text-align: center;
+            background: linear-gradient(135deg, var(--primary-dark), var(--primary-main));
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .contacts-hero h1 {
+            font-size: 3rem;
+            margin-bottom: 16px;
+        }
+
+        .contacts-hero h1 i {
+            color: var(--accent-blue);
+            margin-right: 12px;
+        }
+
+        .contacts-hero p {
+            color: var(--text-gray);
+            font-size: 1.125rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Contact Cards */
+        .contact-cards-section {
+            max-width: 1280px;
+            margin: -30px auto 0;
+            padding: 0 24px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .contact-cards-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+        }
+
+        .contact-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-lg);
+            padding: 32px 24px;
+            text-align: center;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .contact-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent-blue);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .contact-icon {
+            width: 70px;
+            height: 70px;
+            background: rgba(37, 99, 235, 0.15);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 16px;
+        }
+
+        .contact-icon i {
+            font-size: 1.75rem;
+            color: var(--accent-blue);
+        }
+
+        .contact-card h3 {
+            font-size: 1.125rem;
+            margin-bottom: 12px;
+        }
+
+        .contact-card p {
+            color: var(--text-gray);
+            font-size: 0.875rem;
+            margin-bottom: 8px;
+        }
+
+        .contact-card a {
+            color: var(--accent-cyan);
+            text-decoration: none;
+            font-size: 0.875rem;
+        }
+
+        .contact-card a:hover {
+            text-decoration: underline;
+        }
+
+        /* Contact Form Section */
+        .form-section {
+            max-width: 1280px;
+            margin: 60px auto;
+            padding: 0 24px;
+        }
+
+        .form-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            background: var(--card-bg);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-xl);
+            overflow: hidden;
+        }
+
+        .form-info {
+            background: linear-gradient(135deg, rgba(37, 99, 235, 0.1), rgba(79, 70, 229, 0.05));
+            padding: 48px;
+        }
+
+        .form-info h2 {
+            font-size: 1.5rem;
+            margin-bottom: 16px;
+        }
+
+        .form-info p {
+            color: var(--text-gray);
+            line-height: 1.6;
+            margin-bottom: 32px;
+        }
+
+        .info-list {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .info-icon {
+            width: 45px;
+            height: 45px;
+            background: rgba(37, 99, 235, 0.15);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .info-icon i {
+            font-size: 1.25rem;
+            color: var(--accent-blue);
+        }
+
+        .info-text h4 {
+            font-size: 0.9rem;
+            margin-bottom: 4px;
+        }
+
+        .info-text p, .info-text a {
+            font-size: 0.8rem;
+            color: var(--text-gray);
+            text-decoration: none;
+        }
+
+        .info-text a:hover {
+            color: var(--accent-cyan);
+        }
+
+        /* Social Links in Form Info */
+        .social-links-form {
+            display: flex;
+            gap: 16px;
+            margin-top: 32px;
+        }
+
+        .social-link {
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .social-link:hover {
+            background: var(--accent-blue);
+            transform: translateY(-3px);
+        }
+
+        .social-link i {
+            font-size: 1.25rem;
+            color: var(--text-white);
+        }
+
+        /* Form */
+        .contact-form {
+            padding: 48px;
+        }
+
+        .form-group {
+            margin-bottom: 24px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 0.875rem;
+            font-weight: 500;
+        }
+
+        .form-group label i {
+            margin-right: 8px;
+            color: var(--accent-blue);
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 16px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-md);
+            color: var(--text-white);
+            font-size: 0.9rem;
+            font-family: inherit;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--accent-blue);
+            background: rgba(37, 99, 235, 0.1);
+        }
+
+        .form-group input::placeholder,
+        .form-group textarea::placeholder {
+            color: var(--text-gray);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 14px;
+            background: var(--gradient-primary);
+            border: none;
+            border-radius: var(--radius-md);
+            color: white;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        /* Map Section */
+        .map-section {
+            max-width: 1280px;
+            margin: 60px auto;
+            padding: 0 24px;
+        }
+
+        .map-container {
+            background: var(--card-bg);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-xl);
+            overflow: hidden;
+        }
+
+        .map-placeholder {
+            height: 400px;
+            background: linear-gradient(135deg, var(--primary-light), var(--primary-main));
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .map-placeholder i {
+            font-size: 4rem;
+            color: var(--accent-blue);
+            opacity: 0.5;
+            margin-bottom: 16px;
+        }
+
+        .map-placeholder p {
+            color: var(--text-gray);
+        }
+
+        .map-coords {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            background: rgba(0, 0, 0, 0.7);
+            padding: 8px 16px;
+            border-radius: var(--radius-md);
+            font-size: 0.75rem;
+            font-family: monospace;
+        }
+
+        /* FAQ Section */
+        .faq-section {
+            max-width: 1280px;
+            margin: 60px auto;
+            padding: 0 24px;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 48px;
+        }
+
+        .section-title h2 {
+            font-size: 1.75rem;
+            margin-bottom: 8px;
+        }
+
+        .section-title p {
+            color: var(--text-gray);
+        }
+
+        .faq-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+        }
+
+        .faq-item {
+            background: var(--card-bg);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-lg);
+            padding: 24px;
+            transition: all 0.3s ease;
+        }
+
+        .faq-item:hover {
+            border-color: var(--accent-blue);
+        }
+
+        .faq-question {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        .faq-question i {
+            color: var(--accent-blue);
+            font-size: 1.25rem;
+        }
+
+        .faq-question h3 {
+            font-size: 1rem;
+        }
+
+        .faq-answer {
+            color: var(--text-gray);
+            font-size: 0.875rem;
+            line-height: 1.6;
+            padding-left: 32px;
+        }
+
+        /* Alert Message */
+        .alert-message {
+            position: fixed;
+            top: 100px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--card-bg);
+            border-left: 4px solid var(--success);
+            padding: 16px 24px;
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            z-index: 1500;
+            animation: slideDown 0.3s ease;
+        }
+
+        .alert-message.error {
+            border-left-color: var(--danger);
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateX(-50%) translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(-50%) translateY(0);
+            }
+        }
+
+        /* Footer */
+        .footer-premium {
+            background: var(--primary-dark);
+            border-top: 1px solid var(--border-light);
+            padding: 40px 0 30px;
+            margin-top: 60px;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid var(--border-light);
+            color: var(--text-gray);
+            font-size: 0.875rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .contact-cards-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .form-container {
+                grid-template-columns: 1fr;
+            }
+            .faq-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-menu {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: var(--primary-main);
+                flex-direction: column;
+                padding: 20px;
+                border-top: 1px solid var(--border-light);
+            }
+            
+            .nav-menu.show {
+                display: flex;
+            }
+            
+            .mobile-toggle {
+                display: block;
+            }
+
+            .contacts-hero h1 {
+                font-size: 2rem;
+            }
+
+            .contact-cards-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .form-info, .contact-form {
+                padding: 32px 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar-premium">
+        <div class="nav-container">
+            <a href="index.html" class="logo-premium">
+                <i class="fas fa-mountain"></i>
+                <span>Mangystau<span class="logo-accent">Quest</span></span>
+            </a>
+            <div class="nav-menu">
+                <a href="index.html" class="nav-link">Главная</a>
+                <a href="explore.html" class="nav-link">Исследовать</a>
+                <a href="about.html" class="nav-link">О нас</a>
+                <a href="contacts.html" class="nav-link active">Контакты</a>
+                <a href="partners.html" class="nav-link">Скидки</a>
+                <a href="login.html" class="btn-login-premium">Войти</a>
+            </div>
+            <button class="mobile-toggle" id="mobileToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <div class="contacts-hero">
+        <h1><i class="fas fa-address-card"></i> Контакты</h1>
+        <p>Мы всегда на связи и готовы помочь вам в организации идеального путешествия по Мангистау</p>
+    </div>
+
+    <div class="contact-cards-section">
+        <div class="contact-cards-grid">
+            <div class="contact-card">
+                <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
+                <h3>Адрес</h3>
+                <p>г. Актау,</p>
+                <p>микрорайон 6, 50</p>
+                <p> "Mangystau Hub", 2 этаж</p>
+            </div>
+            <div class="contact-card">
+                <div class="contact-icon"><i class="fas fa-phone-alt"></i></div>
+                <h3>Телефон</h3>
+               
+                <p>+7 (702) 693-87-27</p>
+                <a href="tel:+77292123456">Позвонить →</a>
+            </div>
+            <div class="contact-card">
+                <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+                <h3>Email</h3>
+                <p>info@mangystau-quest.kz</p>
+                <p>support@mangystau-quest.kz</p>
+                <a href="mailto:info@mangystau-quest.kz">Написать →</a>
+            </div>
+            <div class="contact-card">
+                <div class="contact-icon"><i class="fas fa-clock"></i></div>
+                <h3>Режим работы</h3>
+                <p>Пн-Пт: 09:00 - 19:00</p>
+                <p>Сб: 10:00 - 16:00</p>
+                <p>Вс: Выходной</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="form-section">
+        <div class="form-container">
+            <div class="form-info">
+                <h2>Свяжитесь с нами</h2>
+                <p>Заполните форму, и мы свяжемся с вами в ближайшее время. Консультация по туризму, партнерство, вопросы о сотрудничестве — мы ответим на все!</p>
+                
+                <div class="info-list">
+                    <div class="info-item">
+                        <div class="info-icon"><i class="fas fa-phone-alt"></i></div>
+                        <div class="info-text">
+                            <h4>Экстренная помощь 24/7</h4>
+                            <p>911 (SOS)</p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-icon"><i class="fab fa-telegram"></i></div>
+                        <div class="info-text">
+                            <h4>Telegram канал</h4>
+                            <a href="#">@mangystau_quest</a>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-icon"><i class="fab fa-instagram"></i></div>
+                        <div class="info-text">
+                            <h4>Instagram</h4>
+                            <a href="#">@mangystau.quest</a>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-icon"><i class="fab fa-whatsapp"></i></div>
+                        <div class="info-text">
+                            <h4>WhatsApp</h4>
+                            <a href="#">+7 (702) 693-87-27</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="social-links-form">
+                    <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-telegram"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-whatsapp"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-youtube"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+                </div>
+            </div>
+
+            <div class="contact-form">
+                <form id="contactForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label><i class="fas fa-user"></i> Ваше имя *</label>
+                            <input type="text" id="name" placeholder="Иван Иванов" required>
+                        </div>
+                        <div class="form-group">
+                            <label><i class="fas fa-envelope"></i> Email *</label>
+                            <input type="email" id="email" placeholder="ivan@example.com" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label><i class="fas fa-phone"></i> Телефон</label>
+                            <input type="tel" id="phone" placeholder="+7 700 123 45 67">
+                        </div>
+                        <div class="form-group">
+                            <label><i class="fas fa-tag"></i> Тема обращения *</label>
+                            <select id="subject" required>
+                                <option value="">Выберите тему</option>
+                                <option value="question">📝 Вопрос о туризме</option>
+                                <option value="partnership">🤝 Сотрудничество</option>
+                                <option value="support">🆘 Техническая поддержка</option>
+                                <option value="suggestion">💡 Предложение</option>
+                                <option value="other">📌 Другое</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label><i class="fas fa-comment"></i> Сообщение *</label>
+                        <textarea id="message" rows="5" placeholder="Опишите ваш вопрос или предложение..." required></textarea>
+                    </div>
+
+                    <button type="submit" class="btn-submit">
+                        <i class="fas fa-paper-plane"></i> Отправить сообщение
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="map-section">
+        <div class="map-container">
+            <div class="map-placeholder" id="mapPlaceholder">
+                <i class="fas fa-map-marked-alt"></i>
+                <p>📍 г. Актау, «Mangystau Hub» микрорайон 6, дом 50</p>
+                <div class="map-coords">
+                    <i class="fas fa-location-dot"></i> 43.6667, 51.25
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="faq-section">
+        <div class="section-title">
+            <h2>Часто задаваемые вопросы</h2>
+            <p>Ответы на популярные вопросы о нашем сервисе</p>
+        </div>
+        <div class="faq-grid">
+            <div class="faq-item">
+                <div class="faq-question">
+                    <i class="fas fa-question-circle"></i>
+                    <h3>Как зарегистрироваться в системе?</h3>
+                </div>
+                <div class="faq-answer">
+                    Нажмите на кнопку "Войти" в правом верхнем углу, затем выберите "Регистрация". Заполните форму — это займет не более 2 минут. После регистрации вы получите +150 приветственных баллов!
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">
+                    <i class="fas fa-question-circle"></i>
+                    <h3>Как начисляются баллы?</h3>
+                </div>
+                <div class="faq-answer">
+                    За каждое посещение достопримечательности вы получаете +10 баллов. Просто нажмите кнопку "Отметить посещение" на карте или в разделе "Достижения". Баллы можно обменять на скидки у наших партнеров.
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">
+                    <i class="fas fa-question-circle"></i>
+                    <h3>Работает ли система за пределами Актау?</h3>
+                </div>
+                <div class="faq-answer">
+                    Да! Мы покрываем всю Мангистаускую область. Все достопримечательности, включая отдаленные каньоны и подземные мечети, отмечены на нашей карте.
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">
+                    <i class="fas fa-question-circle"></i>
+                    <h3>Безопасно ли пользоваться приложением?</h3>
+                </div>
+                <div class="faq-answer">
+                    Абсолютно! Мы использует шифрование данных. Функция SOS отправляет ваши координаты спасательным службам в экстренной ситуации. Ваши данные не передаются третьим лицам.
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">
+                    <i class="fas fa-question-circle"></i>
+                    <h3>Как стать партнером программы?</h3>
+                </div>
+                <div class="faq-answer">
+                    Свяжитесь с нами по email: partners@mangystau-quest.kz или заполните форму на этой странице. Мы рассмотрим ваше предложение и свяжемся с вами.
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">
+                    <i class="fas fa-question-circle"></i>
+                    <h3>Что делать в экстренной ситуации?</h3>
+                </div>
+                <div class="faq-answer">
+                    Нажмите красную кнопку SOS в приложении. Ваши координаты будут автоматически отправлены спасательным службам. Также можно позвонить по номеру 112 (единая служба спасения).
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer-premium">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>&copy; 2026 Mangystau Quest. Ваш надежный гид по Мангистау</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Мобильное меню
+        const mobileToggle = document.getElementById('mobileToggle');
+        const navMenu = document.querySelector('.nav-menu');
+        
+        if (mobileToggle) {
+            mobileToggle.addEventListener('click', () => {
+                navMenu.classList.toggle('show');
+            });
+        }
+
+        // Show alert message
+        function showAlert(message, isError = false) {
+            const alertDiv = document.createElement('div');
+            alertDiv.className = `alert-message ${isError ? 'error' : 'success'}`;
+            alertDiv.innerHTML = `
+                <i class="fas ${isError ? 'fa-exclamation-circle' : 'fa-check-circle'}"></i>
+                <span>${message}</span>
+            `;
+            document.body.appendChild(alertDiv);
+            
+            setTimeout(() => {
+                alertDiv.remove();
+            }, 4000);
+        }
+
+        // Form submission
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('name').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const subject = document.getElementById('subject').value;
+            const message = document.getElementById('message').value.trim();
+            
+            if (!name) {
+                showAlert('Пожалуйста, введите ваше имя', true);
+                return;
+            }
+            
+            if (!email) {
+                showAlert('Пожалуйста, введите email', true);
+                return;
+            }
+            
+            if (!email.includes('@') || !email.includes('.')) {
+                showAlert('Введите корректный email адрес', true);
+                return;
+            }
+            
+            if (!subject) {
+                showAlert('Пожалуйста, выберите тему обращения', true);
+                return;
+            }
+            
+            if (!message) {
+                showAlert('Пожалуйста, введите сообщение', true);
+                return;
+            }
+            
+            if (message.length < 10) {
+                showAlert('Сообщение должно содержать минимум 10 символов', true);
+                return;
+            }
+            
+            // Сохраняем в localStorage
+            const messages = JSON.parse(localStorage.getItem('contact_messages') || '[]');
+            messages.push({
+                id: Date.now(),
+                name: name,
+                email: email,
+                subject: subject,
+                message: message,
+                date: new Date().toISOString()
+            });
+            localStorage.setItem('contact_messages', JSON.stringify(messages));
+            
+            showAlert('✅ Сообщение отправлено! Мы свяжемся с вами в ближайшее время.');
+            
+            // Очищаем форму
+            document.getElementById('contactForm').reset();
+        });
+
+        // Анимация появления карточек
+        const observerOptions = { threshold: 0.1, rootMargin: '0px 0px -50px 0px' };
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.contact-card, .faq-item').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(20px)';
+            el.style.transition = 'all 0.5s ease';
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>

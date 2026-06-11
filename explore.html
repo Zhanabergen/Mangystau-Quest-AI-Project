@@ -1,0 +1,1010 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Исследовать Мангистау | Все достопримечательности и места</title>
+    <meta name="description" content="Исследуйте все достопримечательности Мангистау: каньоны, подземные мечети, ущелья, микрорайоны Актау и многое другое">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-dark: #0a0e27;
+            --primary-main: #1a1f3d;
+            --primary-light: #2a2f4f;
+            --accent-blue: #2563eb;
+            --accent-cyan: #06b6d4;
+            --accent-indigo: #4f46e5;
+            --accent-purple: #8b5cf6;
+            --text-white: #ffffff;
+            --text-gray: #a1a5b0;
+            --text-light: #cbd5e1;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --border-light: rgba(255, 255, 255, 0.1);
+            --card-bg: rgba(26, 31, 61, 0.95);
+            --gradient-primary: linear-gradient(135deg, #2563eb, #4f46e5);
+            --gradient-gold: linear-gradient(135deg, #fbbf24, #f59e0b);
+            --shadow-sm: 0 4px 6px rgba(0, 0, 0, 0.3);
+            --shadow-md: 0 10px 20px rgba(0, 0, 0, 0.4);
+            --shadow-lg: 0 20px 40px rgba(0, 0, 0, 0.5);
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 20px;
+            --radius-xl: 28px;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary-main) 100%);
+            color: var(--text-white);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        .navbar-premium {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(10, 14, 39, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border-light);
+            z-index: 1000;
+            padding: 16px 0;
+        }
+
+        .nav-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-premium {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.5rem;
+            font-weight: 700;
+            text-decoration: none;
+            color: var(--text-white);
+        }
+
+        .logo-premium i {
+            color: var(--accent-blue);
+            font-size: 1.75rem;
+        }
+
+        .logo-accent {
+            color: var(--accent-blue);
+        }
+
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+        }
+
+        .nav-link {
+            text-decoration: none;
+            color: var(--text-gray);
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+            padding: 8px 0;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: var(--text-white);
+        }
+
+        .nav-link.active::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: var(--gradient-primary);
+            border-radius: 2px;
+        }
+
+        .btn-login-premium {
+            background: var(--gradient-primary);
+            padding: 10px 24px;
+            border-radius: var(--radius-md);
+            text-decoration: none;
+            color: white;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .mobile-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--text-white);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .explore-hero {
+            padding: 120px 24px 60px;
+            text-align: center;
+            background: linear-gradient(135deg, var(--primary-dark), var(--primary-main));
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .explore-hero h1 {
+            font-size: 3rem;
+            margin-bottom: 16px;
+        }
+
+        .explore-hero h1 i {
+            color: var(--accent-blue);
+            margin-right: 12px;
+        }
+
+        .explore-hero p {
+            color: var(--text-gray);
+            font-size: 1.125rem;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: 48px;
+            margin-top: 48px;
+            flex-wrap: wrap;
+        }
+
+        .hero-stat {
+            text-align: center;
+        }
+
+        .hero-stat .number {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--accent-blue);
+        }
+
+        .hero-stat .label {
+            font-size: 0.8rem;
+            color: var(--text-gray);
+        }
+
+        /* Filters */
+        .filters-section {
+            padding: 24px;
+            background: rgba(26, 31, 61, 0.5);
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 80px;
+            z-index: 100;
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .filters-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .filter-buttons {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 8px 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border-light);
+            border-radius: 100px;
+            color: var(--text-gray);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.875rem;
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            background: var(--gradient-primary);
+            color: white;
+            border-color: transparent;
+        }
+
+        .search-box {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-md);
+            padding: 8px 16px;
+        }
+
+        .search-box i {
+            color: var(--text-gray);
+        }
+
+        .search-box input {
+            background: none;
+            border: none;
+            color: var(--text-white);
+            font-size: 0.9rem;
+            min-width: 250px;
+        }
+
+        .search-box input::placeholder {
+            color: var(--text-gray);
+        }
+
+        .search-box input:focus {
+            outline: none;
+        }
+
+        .view-toggle {
+            display: flex;
+            gap: 8px;
+        }
+
+        .view-btn {
+            padding: 8px 12px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-md);
+            color: var(--text-gray);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .view-btn.active {
+            background: var(--accent-blue);
+            color: white;
+        }
+
+        /* Places Grid */
+        .places-container {
+            max-width: 1280px;
+            margin: 48px auto;
+            padding: 0 24px;
+        }
+
+        .places-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+        }
+
+        .place-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .place-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--accent-blue);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .place-image {
+            position: relative;
+            height: 220px;
+            background: linear-gradient(135deg, var(--primary-light), var(--primary-main));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .place-image i {
+            font-size: 4rem;
+            color: var(--accent-blue);
+            opacity: 0.5;
+        }
+
+        .place-category {
+            position: absolute;
+            top: 16px;
+            left: 16px;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(10px);
+            padding: 4px 12px;
+            border-radius: 100px;
+            font-size: 0.7rem;
+            font-weight: 500;
+        }
+
+        .place-rating {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(10px);
+            padding: 4px 12px;
+            border-radius: 100px;
+            font-size: 0.75rem;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .place-rating i {
+            font-size: 0.7rem;
+            color: var(--warning);
+        }
+
+        .place-content {
+            padding: 20px;
+        }
+
+        .place-content h3 {
+            font-size: 1.25rem;
+            margin-bottom: 8px;
+        }
+
+        .place-location {
+            color: var(--text-gray);
+            font-size: 0.75rem;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .place-description {
+            color: var(--text-light);
+            font-size: 0.875rem;
+            line-height: 1.5;
+            margin-bottom: 16px;
+        }
+
+        .place-tags {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 16px;
+            flex-wrap: wrap;
+        }
+
+        .place-tag {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 4px 12px;
+            border-radius: 100px;
+            font-size: 0.7rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .place-actions {
+            display: flex;
+            gap: 12px;
+            border-top: 1px solid var(--border-light);
+            padding-top: 16px;
+        }
+
+        .btn-place {
+            flex: 1;
+            padding: 8px;
+            border-radius: var(--radius-md);
+            text-align: center;
+            font-size: 0.8rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .btn-route {
+            background: rgba(6, 182, 212, 0.1);
+            border: 1px solid var(--accent-cyan);
+            color: var(--accent-cyan);
+        }
+
+        .btn-route:hover {
+            background: var(--accent-cyan);
+            color: white;
+        }
+
+        .btn-details {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border-light);
+            color: var(--text-white);
+        }
+
+        .btn-details:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .btn-visited {
+            background: rgba(16, 185, 129, 0.1);
+            border: 1px solid var(--success);
+            color: var(--success);
+            cursor: default;
+        }
+
+        /* List View */
+        .places-list-view {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .place-row {
+            background: var(--card-bg);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-lg);
+            padding: 16px 20px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .place-row:hover {
+            border-color: var(--accent-blue);
+        }
+
+        .place-row-icon {
+            width: 50px;
+            height: 50px;
+            background: rgba(37, 99, 235, 0.1);
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .place-row-info {
+            flex: 1;
+        }
+
+        .place-row-info h3 {
+            font-size: 1rem;
+            margin-bottom: 4px;
+        }
+
+        .place-row-info p {
+            font-size: 0.75rem;
+            color: var(--text-gray);
+        }
+
+        .place-row-category {
+            font-size: 0.7rem;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 2px 10px;
+            border-radius: 100px;
+        }
+
+        .place-row-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .row-btn {
+            padding: 6px 12px;
+            border-radius: var(--radius-sm);
+            font-size: 0.7rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        /* No Results */
+        .no-results {
+            text-align: center;
+            padding: 60px;
+            color: var(--text-gray);
+        }
+
+        .no-results i {
+            font-size: 4rem;
+            margin-bottom: 16px;
+            display: block;
+        }
+
+        /* Footer */
+        .footer-premium {
+            background: var(--primary-dark);
+            border-top: 1px solid var(--border-light);
+            padding: 40px 0 30px;
+            margin-top: 60px;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid var(--border-light);
+            color: var(--text-gray);
+            font-size: 0.875rem;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(10px);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.active {
+            display: flex;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal-content {
+            background: var(--card-bg);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-xl);
+            padding: 32px;
+            max-width: 450px;
+            width: 90%;
+            text-align: center;
+        }
+
+        .modal-btn {
+            padding: 12px 24px;
+            background: var(--gradient-primary);
+            border: none;
+            border-radius: var(--radius-md);
+            color: white;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .places-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-menu {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: var(--primary-main);
+                flex-direction: column;
+                padding: 20px;
+                border-top: 1px solid var(--border-light);
+            }
+            
+            .nav-menu.show {
+                display: flex;
+            }
+            
+            .mobile-toggle {
+                display: block;
+            }
+
+            .explore-hero h1 {
+                font-size: 2rem;
+            }
+
+            .filters-container {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .filter-buttons {
+                justify-content: center;
+            }
+
+            .search-box input {
+                min-width: auto;
+            }
+
+            .places-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-stats {
+                gap: 24px;
+            }
+
+            .place-row {
+                flex-wrap: wrap;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar-premium">
+        <div class="nav-container">
+            <a href="index.html" class="logo-premium">
+                <i class="fas fa-mountain"></i>
+                <span>Mangystau<span class="logo-accent">Quest</span></span>
+            </a>
+            <div class="nav-menu">
+                <a href="index.html" class="nav-link">Главная</a>
+                <a href="explore.html" class="nav-link active">Исследовать</a>
+                <a href="map.html" class="nav-link">Карта</a>
+                <a href="ai-guide.html" class="nav-link">AI Гид</a>
+                <a href="partners.html" class="nav-link">Скидки</a>
+                
+                    echo '<a href="dashboard.html" class="nav-link">Профиль</a>';
+                    echo '<a href="logout.html" class="nav-link" style="color: #ef4444;">Выйти</a>';
+             
+                    echo '<a href="login.html" class="btn-login-premium">Войти</a>';
+                
+            
+            </div>
+            <button class="mobile-toggle" id="mobileToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <div class="explore-hero">
+        <h1><i class="fas fa-compass"></i> Исследовать Мангистау</h1>
+        <p>Откройте для себя удивительные места: от древних подземных мечетей до захватывающих каньонов и современных городских районов</p>
+        <div class="hero-stats">
+            <div class="hero-stat">
+                <div class="number">30+</div>
+                <div class="label">Уникальных мест</div>
+            </div>
+            <div class="hero-stat">
+                <div class="number">10</div>
+                <div class="label">Микрорайонов Актау</div>
+            </div>
+            <div class="hero-stat">
+                <div class="number">7</div>
+                <div class="label">Природных объектов</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="filters-section">
+        <div class="filters-container">
+            <div class="filter-buttons" id="filterButtons">
+                <button class="filter-btn active" data-category="all">Все места</button>
+                <button class="filter-btn" data-category="nature">🏔️ Природа</button>
+                <button class="filter-btn" data-category="culture">🕌 Духовное</button>
+                <button class="filter-btn" data-category="city">🏙️ Город</button>
+                <button class="filter-btn" data-category="history">📜 История</button>
+                <button class="filter-btn" data-category="beach">🏖️ Пляжи</button>
+            </div>
+            <div class="search-box">
+                <i class="fas fa-search"></i>
+                <input type="text" id="searchInput" placeholder="Поиск места...">
+            </div>
+            <div class="view-toggle">
+                <button class="view-btn active" data-view="grid"><i class="fas fa-th-large"></i></button>
+                <button class="view-btn" data-view="list"><i class="fas fa-list"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <div class="places-container">
+        <div id="placesContainer" class="places-grid"></div>
+        <div id="noResults" class="no-results" style="display: none;">
+            <i class="fas fa-search"></i>
+            <h3>Ничего не найдено</h3>
+            <p>Попробуйте изменить параметры поиска или выбрать другую категорию</p>
+        </div>
+    </div>
+
+    <footer class="footer-premium">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>&copy; 2026 Mangystau Quest. Исследуйте Мангистау вместе с нами!</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal -->
+    <div class="modal" id="detailsModal">
+        <div class="modal-content">
+            <div id="modalContent"></div>
+            <button class="modal-btn" onclick="closeModal()">Закрыть</button>
+        </div>
+    </div>
+
+    <script>
+        // Мобильное меню
+        const mobileToggle = document.getElementById('mobileToggle');
+        const navMenu = document.querySelector('.nav-menu');
+        
+        if (mobileToggle) {
+            mobileToggle.addEventListener('click', () => {
+                navMenu.classList.toggle('show');
+            });
+        }
+
+        // Данные о местах
+        const placesData = [
+            // Природа
+            { id: 1, name: 'Бозжыра', category: 'nature', categoryName: 'Природа', icon: 'mountain', description: 'Уникальный каньон с белыми скалами мелового периода. Высота скал до 150 метров.', location: 'Мангистауская область, 150 км от Актау', duration: '3-4 часа', bestTime: 'Рассвет (5:30-6:30)', difficulty: 'Средняя', rating: 4.9, lat: 44.5333, lng: 52.0167 },
+            { id: 2, name: 'Ущелье Торыш', category: 'nature', categoryName: 'Природа', icon: 'mountain', description: 'Живописное ущелье с причудливыми скальными образованиями и пресноводными родниками.', location: 'Мангистауская область', duration: '3 часа', bestTime: 'Любое', difficulty: 'Средняя', rating: 4.8, lat: 44.0167, lng: 51.9833 },
+            { id: 3, name: 'Ущелье Кызылкуп', category: 'nature', categoryName: 'Природа', icon: 'mountain', description: 'Живописное ущелье с красными скалами, образованными оксидами железа.', location: 'Мангистауская область', duration: '2-3 часа', bestTime: 'Закат', difficulty: 'Средняя', rating: 4.7, lat: 44.1000, lng: 52.0000 },
+            { id: 4, name: 'Ущелье Тамшалы', category: 'nature', categoryName: 'Природа', icon: 'water', description: 'Ущелье с пресноводными источниками и древними петроглифами.', location: 'Мангистауская область', duration: '3-4 часа', bestTime: 'Утро', difficulty: 'Средняя', rating: 4.8, lat: 44.1000, lng: 52.1000 },
+            { id: 5, name: 'Каспийское побережье', category: 'beach', categoryName: 'Пляж', icon: 'umbrella-beach', description: 'Песчаные пляжи и лазурная вода Каспийского моря. Лучшие пляжи в микрорайонах 10 и 11.', location: 'Актау, побережье', duration: '4 часа', bestTime: 'Лето', difficulty: 'Легкая', rating: 4.7, lat: 43.6500, lng: 51.1500 },
+            
+            // Духовные места
+            { id: 6, name: 'Бекет-Ата', category: 'culture', categoryName: 'Духовное', icon: 'mosque', description: 'Подземная мечеть XVIII века, высеченная в скале. Духовный центр Мангистау.', location: 'Мангистауская область', duration: '2 часа', bestTime: 'Полдень', difficulty: 'Легкая', rating: 4.9, lat: 43.3500, lng: 54.0833 },
+            { id: 7, name: 'Шакпак-Ата', category: 'culture', categoryName: 'Духовное', icon: 'landmark', description: 'Древний некрополь и подземная мечеть IX-X века.', location: 'Мангистауская область', duration: '2 часа', bestTime: 'Закат', difficulty: 'Средняя', rating: 4.8, lat: 44.0167, lng: 52.0000 },
+            { id: 8, name: 'Мечеть Султан-Эпе', category: 'culture', categoryName: 'Духовное', icon: 'mosque', description: 'Древняя подземная мечеть X века. Место силы и паломничества.', location: 'Мангистауская область', duration: '1-2 часа', bestTime: 'Полдень', difficulty: 'Легкая', rating: 4.7, lat: 43.3800, lng: 54.1000 },
+            
+            // Микрорайоны Актау
+            { id: 9, name: 'Микрорайон 1', category: 'city', categoryName: 'Микрорайон', icon: 'city', description: 'Исторический центр Актау с красивой набережной и парками. Административные здания.', location: 'Актау, центр', duration: '1-2 часа', bestTime: 'Весь день', difficulty: 'Легкая', rating: 4.5, lat: 43.6512, lng: 51.1542 },
+            { id: 10, name: 'Микрорайон 2', category: 'city', categoryName: 'Микрорайон', icon: 'building', description: 'Один из старейших микрорайонов с уникальной советской архитектурой.', location: 'Актау', duration: '1 час', bestTime: 'Утро', difficulty: 'Легкая', rating: 4.4, lat: 43.6535, lng: 51.1578 },
+            { id: 11, name: 'Микрорайон 3', category: 'city', categoryName: 'Микрорайон', icon: 'shopping-bag', description: 'Торговый центр Актау с множеством магазинов, кафе и ресторанов.', location: 'Актау', duration: '2-3 часа', bestTime: 'Вечер', difficulty: 'Легкая', rating: 4.7, lat: 43.6550, lng: 51.1600 },
+            { id: 12, name: 'Микрорайон 4', category: 'city', categoryName: 'Микрорайон', icon: 'home', description: 'Спокойный жилой район с красивыми видами на Каспийское море.', location: 'Актау', duration: '1 час', bestTime: 'Закат', difficulty: 'Легкая', rating: 4.6, lat: 43.6480, lng: 51.1480 },
+            { id: 13, name: 'Микрорайон 5', category: 'city', categoryName: 'Микрорайон', icon: 'home', description: 'Престижный район с современными жилыми комплексами.', location: 'Актау', duration: '1 час', bestTime: 'Любое', difficulty: 'Легкая', rating: 4.5, lat: 43.6450, lng: 51.1450 },
+            { id: 14, name: 'Микрорайон 8', category: 'city', categoryName: 'Микрорайон', icon: 'music', description: 'Молодежный район с современными кафе, клубами и развлекательными центрами.', location: 'Актау', duration: '3-4 часа', bestTime: 'Вечер', difficulty: 'Легкая', rating: 4.8, lat: 43.6360, lng: 51.1300 },
+            { id: 15, name: 'Микрорайон 10', category: 'city', categoryName: 'Микрорайон', icon: 'sunset', description: 'Район с лучшими видами на Каспийское море и закаты.', location: 'Актау', duration: '2 часа', bestTime: 'Закат', difficulty: 'Легкая', rating: 4.9, lat: 43.6300, lng: 51.1200 },
+            { id: 16, name: 'Микрорайон 13', category: 'city', categoryName: 'Микрорайон', icon: 'home', description: 'Современный жилой район с новой инфраструктурой.', location: 'Актау', duration: '1 час', bestTime: 'День', difficulty: 'Легкая', rating: 4.4, lat: 43.6380, lng: 51.1330 },
+            { id: 17, name: 'Микрорайон 14', category: 'city', categoryName: 'Микрорайон', icon: 'home', description: 'Спокойный район с хорошей экологией.', location: 'Актау', duration: '1 час', bestTime: 'День', difficulty: 'Легкая', rating: 4.3, lat: 43.6350, lng: 51.1280 },
+            { id: 18, name: 'Микрорайон 15', category: 'city', categoryName: 'Микрорайон', icon: 'home', description: 'Район с зелеными зонами и парками.', location: 'Актау', duration: '1 час', bestTime: 'Утро', difficulty: 'Легкая', rating: 4.4, lat: 43.6320, lng: 51.1230 },
+            { id: 19, name: 'Микрорайон 17', category: 'city', categoryName: 'Микрорайон', icon: 'home', description: 'Один из новых микрорайонов с современной застройкой.', location: 'Актау', duration: '1 час', bestTime: 'День', difficulty: 'Легкая', rating: 4.3, lat: 43.6280, lng: 51.1180 },
+            { id: 20, name: 'Микрорайон 18а', category: 'city', categoryName: 'Микрорайон', icon: 'home', description: 'Новый микрорайон с современной планировкой.', location: 'Актау', duration: '1 час', bestTime: 'День', difficulty: 'Легкая', rating: 4.2, lat: 43.6250, lng: 51.1150 },
+            
+            // Парки и достопримечательности
+            { id: 21, name: 'Парк 60-летия', category: 'city', categoryName: 'Парк', icon: 'tree', description: 'Центральный парк с фонтанами, аттракционами и прогулочными аллеями.', location: 'Актау, микрорайон 1', duration: '2-3 часа', bestTime: 'Вечер', difficulty: 'Легкая', rating: 4.7, lat: 43.6520, lng: 51.1560 },
+            { id: 22, name: 'Набережная Актау', category: 'beach', categoryName: 'Набережная', icon: 'water', description: 'Живописная набережная вдоль Каспийского моря с велодорожками.', location: 'Актау', duration: '3 часа', bestTime: 'Закат', difficulty: 'Легкая', rating: 4.9, lat: 43.6560, lng: 51.1650 },
+            { id: 23, name: 'Актауский маяк', category: 'city', categoryName: 'Достопримечательность', icon: 'lighthouse', description: 'Символ города, расположенный на мысе с видом на море.', location: 'Актау', duration: '1 час', bestTime: 'Закат', difficulty: 'Легкая', rating: 4.8, lat: 43.6700, lng: 51.1800 },
+            { id: 24, name: 'Гора Отпан', category: 'history', categoryName: 'История', icon: 'mountain', description: 'Историческая гора, где собирались казахские воины для защиты земель.', location: 'Мангистауская область', duration: '2 часа', bestTime: 'Рассвет', difficulty: 'Легкая', rating: 4.6, lat: 44.0500, lng: 52.0500 }
+        ];
+
+        let currentFilter = 'all';
+        let currentSearch = '';
+        let currentView = 'grid';
+
+        // Получить цвет иконки по категории
+        function getIconForCategory(category) {
+            const icons = {
+                'nature': 'fas fa-mountain',
+                'culture': 'fas fa-mosque',
+                'city': 'fas fa-building',
+                'history': 'fas fa-landmark',
+                'beach': 'fas fa-umbrella-beach'
+            };
+            return icons[category] || 'fas fa-map-marker-alt';
+        }
+
+        // Отображение в виде сетки
+        function renderGridView(places) {
+            return `
+                <div class="places-grid">
+                    ${places.map(place => `
+                        <div class="place-card" onclick="showPlaceDetails(${place.id})">
+                            <div class="place-image">
+                                <i class="${getIconForCategory(place.category)}"></i>
+                                <span class="place-category">${place.categoryName}</span>
+                                <div class="place-rating">
+                                    <i class="fas fa-star"></i>
+                                    <span>${place.rating}</span>
+                                </div>
+                            </div>
+                            <div class="place-content">
+                                <h3>${place.name}</h3>
+                                <div class="place-location">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                    <span>${place.location}</span>
+                                </div>
+                                <p class="place-description">${place.description.substring(0, 100)}${place.description.length > 100 ? '...' : ''}</p>
+                                <div class="place-tags">
+                                    <span class="place-tag"><i class="far fa-clock"></i> ${place.duration}</span>
+                                    <span class="place-tag"><i class="fas fa-chart-line"></i> ${place.difficulty}</span>
+                                </div>
+                                <div class="place-actions">
+                                    <button class="btn-place btn-route" onclick="event.stopPropagation(); buildRoute(${place.lat}, ${place.lng}, '${place.name}')">
+                                        <i class="fas fa-directions"></i> Маршрут
+                                    </button>
+                                    <button class="btn-place btn-details" onclick="event.stopPropagation(); showPlaceDetails(${place.id})">
+                                        <i class="fas fa-info-circle"></i> Подробнее
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+        }
+
+        // Отображение в виде списка
+        function renderListView(places) {
+            return `
+                <div class="places-list-view">
+                    ${places.map(place => `
+                        <div class="place-row" onclick="showPlaceDetails(${place.id})">
+                            <div class="place-row-icon">
+                                <i class="${getIconForCategory(place.category)}"></i>
+                            </div>
+                            <div class="place-row-info">
+                                <h3>${place.name}</h3>
+                                <p>${place.location}</p>
+                                <span class="place-row-category">${place.categoryName}</span>
+                            </div>
+                            <div class="place-row-actions">
+                                <button class="row-btn btn-route" onclick="event.stopPropagation(); buildRoute(${place.lat}, ${place.lng}, '${place.name}')">
+                                    <i class="fas fa-directions"></i> Маршрут
+                                </button>
+                                <button class="row-btn btn-details" onclick="event.stopPropagation(); showPlaceDetails(${place.id})">
+                                    <i class="fas fa-info-circle"></i>
+                                </button>
+                            </div>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+        }
+
+        // Фильтрация и отображение
+        function filterAndRender() {
+            let filtered = placesData;
+            
+            if (currentFilter !== 'all') {
+                filtered = filtered.filter(place => place.category === currentFilter);
+            }
+            
+            if (currentSearch) {
+                filtered = filtered.filter(place => 
+                    place.name.toLowerCase().includes(currentSearch.toLowerCase()) ||
+                    place.description.toLowerCase().includes(currentSearch.toLowerCase()) ||
+                    place.location.toLowerCase().includes(currentSearch.toLowerCase())
+                );
+            }
+            
+            const container = document.getElementById('placesContainer');
+            const noResults = document.getElementById('noResults');
+            
+            if (filtered.length === 0) {
+                container.style.display = 'none';
+                noResults.style.display = 'block';
+                return;
+            }
+            
+            container.style.display = 'block';
+            noResults.style.display = 'none';
+            
+            if (currentView === 'grid') {
+                container.innerHTML = renderGridView(filtered);
+            } else {
+                container.innerHTML = renderListView(filtered);
+            }
+        }
+
+        // Показать детали места
+        function showPlaceDetails(placeId) {
+            const place = placesData.find(p => p.id === placeId);
+            if (!place) return;
+            
+            const modalContent = document.getElementById('modalContent');
+            modalContent.innerHTML = `
+                <div style="text-align: center;">
+                    <div style="font-size: 3rem; margin-bottom: 16px;">
+                        <i class="${getIconForCategory(place.category)}" style="color: var(--accent-blue);"></i>
+                    </div>
+                    <h2 style="margin-bottom: 12px;">${place.name}</h2>
+                    <div style="display: flex; justify-content: center; gap: 8px; margin-bottom: 16px;">
+                        <span style="background: rgba(255,255,255,0.05); padding: 4px 12px; border-radius: 100px; font-size: 0.8rem;">${place.categoryName}</span>
+                        <span style="background: rgba(255,255,255,0.05); padding: 4px 12px; border-radius: 100px; font-size: 0.8rem;"><i class="fas fa-star" style="color: var(--warning);"></i> ${place.rating}</span>
+                    </div>
+                    <p style="color: var(--text-gray); margin-bottom: 20px; line-height: 1.6;">${place.description}</p>
+                    <div style="background: rgba(255,255,255,0.05); border-radius: var(--radius-md); padding: 16px; text-align: left; margin-bottom: 20px;">
+                        <p style="margin-bottom: 8px;"><i class="fas fa-map-marker-alt" style="color: var(--accent-blue); width: 100px;"></i> ${place.location}</p>
+                        <p style="margin-bottom: 8px;"><i class="far fa-clock" style="color: var(--accent-blue); width: 100px;"></i> ${place.duration}</p>
+                        <p style="margin-bottom: 8px;"><i class="fas fa-sun" style="color: var(--accent-blue); width: 100px;"></i> Лучшее время: ${place.bestTime}</p>
+                        <p><i class="fas fa-chart-line" style="color: var(--accent-blue); width: 100px;"></i> Сложность: ${place.difficulty}</p>
+                    </div>
+                    <div style="display: flex; gap: 12px;">
+                        <button class="btn-place btn-route" onclick="buildRoute(${place.lat}, ${place.lng}, '${place.name}'); closeModal();" style="flex: 1;">
+                            <i class="fas fa-directions"></i> Построить маршрут
+                        </button>
+                        <button class="btn-place btn-details" onclick="saveToFavorites(${place.id}, '${place.name}'); closeModal();" style="flex: 1;">
+                            <i class="fas fa-heart"></i> Сохранить
+                        </button>
+                    </div>
+                </div>
+            `;
+            
+            document.getElementById('detailsModal').classList.add('active');
+        }
+
+        // Построить маршрут
+        function buildRoute(lat, lng, name) {
+            const url = `https://www.google.com/maps/dir/?api=1&destination=${lat},${lng}`;
+            window.open(url, '_blank');
+        }
+
+        // Сохранить в избранное
+        function saveToFavorites(id, name) {
+            let favorites = JSON.parse(localStorage.getItem('mangystau_favorites') || '[]');
+            if (!favorites.includes(id)) {
+                favorites.push(id);
+                localStorage.setItem('mangystau_favorites', JSON.stringify(favorites));
+                alert(`✅ "${name}" добавлено в избранное!`);
+            } else {
+                alert(`📍 "${name}" уже в избранном`);
+            }
+        }
+
+        function closeModal() {
+            document.getElementById('detailsModal').classList.remove('active');
+        }
+
+        // Event listeners
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                currentFilter = btn.dataset.category;
+                filterAndRender();
+            });
+        });
+        
+        document.getElementById('searchInput').addEventListener('input', (e) => {
+            currentSearch = e.target.value;
+            filterAndRender();
+        });
+        
+        document.querySelectorAll('.view-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.view-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                currentView = btn.dataset.view;
+                filterAndRender();
+            });
+        });
+
+        // Инициализация
+        filterAndRender();
+
+        // Закрытие модального окна при клике вне
+        document.getElementById('detailsModal').addEventListener('click', (e) => {
+            if (e.target === document.getElementById('detailsModal')) {
+                closeModal();
+            }
+        });
+    </script>
+</body>
+</html>

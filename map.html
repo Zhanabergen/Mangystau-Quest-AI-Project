@@ -1,0 +1,1035 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Карта Мангистау | Интерактивная карта достопримечательностей</title>
+    <meta name="description" content="Интерактивная карта Мангистау с отмеченными достопримечательностями, микрорайонами Актау, маршрутами и информацией о каждом месте">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-dark: #0a0e27;
+            --primary-main: #1a1f3d;
+            --primary-light: #2a2f4f;
+            --accent-blue: #2563eb;
+            --accent-cyan: #06b6d4;
+            --accent-indigo: #4f46e5;
+            --text-white: #ffffff;
+            --text-gray: #a1a5b0;
+            --text-light: #cbd5e1;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --border-light: rgba(255, 255, 255, 0.1);
+            --card-bg: rgba(26, 31, 61, 0.95);
+            --gradient-primary: linear-gradient(135deg, #2563eb, #4f46e5);
+            --shadow-md: 0 10px 20px rgba(0, 0, 0, 0.4);
+            --shadow-lg: 0 20px 40px rgba(0, 0, 0, 0.5);
+            --radius-md: 12px;
+            --radius-lg: 20px;
+            --radius-xl: 28px;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary-main) 100%);
+            color: var(--text-white);
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* Navigation */
+        .navbar-premium {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(10, 14, 39, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border-light);
+            z-index: 1000;
+            padding: 16px 0;
+        }
+
+        .nav-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-premium {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.5rem;
+            font-weight: 700;
+            text-decoration: none;
+            color: var(--text-white);
+        }
+
+        .logo-premium i {
+            color: var(--accent-blue);
+            font-size: 1.75rem;
+        }
+
+        .logo-accent {
+            color: var(--accent-blue);
+        }
+
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+        }
+
+        .nav-link {
+            text-decoration: none;
+            color: var(--text-gray);
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+            padding: 8px 0;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: var(--text-white);
+        }
+
+        .nav-link.active::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: var(--gradient-primary);
+            border-radius: 2px;
+        }
+
+        .btn-login-premium {
+            background: var(--gradient-primary);
+            padding: 10px 24px;
+            border-radius: var(--radius-md);
+            text-decoration: none;
+            color: white;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .mobile-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--text-white);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Map Header */
+        .map-header {
+            padding: 100px 24px 40px;
+            text-align: center;
+            background: linear-gradient(135deg, var(--primary-dark), var(--primary-main));
+        }
+
+        .map-header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 12px;
+        }
+
+        .map-header h1 i {
+            color: var(--accent-blue);
+            margin-right: 12px;
+        }
+
+        .map-header p {
+            color: var(--text-gray);
+            font-size: 1rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Map Container */
+        .map-wrapper {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .map-container {
+            background: var(--card-bg);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-xl);
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+            margin-bottom: 48px;
+        }
+
+        #map {
+            height: 550px;
+            width: 100%;
+            z-index: 1;
+        }
+
+        /* Map Controls Panel */
+        .map-controls {
+            padding: 16px 20px;
+            background: rgba(26, 31, 61, 0.8);
+            backdrop-filter: blur(10px);
+            border-top: 1px solid var(--border-light);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .control-group {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .control-btn {
+            padding: 8px 16px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-md);
+            color: var(--text-white);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.875rem;
+        }
+
+        .control-btn:hover {
+            background: var(--gradient-primary);
+            border-color: transparent;
+        }
+
+        .control-btn i {
+            font-size: 14px;
+        }
+
+        .location-info {
+            font-size: 0.875rem;
+            color: var(--text-gray);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .location-info i {
+            color: var(--success);
+        }
+
+        /* Sidebar with places list */
+        .map-sidebar {
+            display: grid;
+            grid-template-columns: 350px 1fr;
+            gap: 24px;
+            margin-bottom: 48px;
+        }
+
+        .places-list {
+            background: var(--card-bg);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            height: fit-content;
+            max-height: 600px;
+            overflow-y: auto;
+        }
+
+        .places-header {
+            padding: 20px;
+            background: rgba(37, 99, 235, 0.1);
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .places-header h3 {
+            font-size: 1.125rem;
+            margin-bottom: 12px;
+        }
+
+        .search-places {
+            width: 100%;
+            padding: 10px 14px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-md);
+            color: var(--text-white);
+            font-size: 0.875rem;
+        }
+
+        .search-places::placeholder {
+            color: var(--text-gray);
+        }
+
+        .search-places:focus {
+            outline: none;
+            border-color: var(--accent-blue);
+        }
+
+        .places-items {
+            padding: 8px 0;
+        }
+
+        .place-list-item {
+            padding: 16px 20px;
+            border-bottom: 1px solid var(--border-light);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .place-list-item:hover {
+            background: rgba(37, 99, 235, 0.1);
+            transform: translateX(4px);
+        }
+
+        .place-list-icon {
+            width: 40px;
+            height: 40px;
+            background: rgba(37, 99, 235, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .place-list-icon i {
+            font-size: 18px;
+            color: var(--accent-blue);
+        }
+
+        .place-list-info {
+            flex: 1;
+        }
+
+        .place-list-name {
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .place-list-category {
+            font-size: 0.7rem;
+            color: var(--text-gray);
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 2px 8px;
+            border-radius: 100px;
+        }
+
+        .place-list-coords {
+            font-size: 0.7rem;
+            color: var(--text-gray);
+            margin-top: 4px;
+        }
+
+        .route-btn-small {
+            padding: 6px 12px;
+            background: rgba(6, 182, 212, 0.1);
+            border: 1px solid var(--accent-cyan);
+            border-radius: var(--radius-md);
+            color: var(--accent-cyan);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.7rem;
+        }
+
+        .route-btn-small:hover {
+            background: var(--accent-cyan);
+            color: white;
+        }
+
+        /* Legend */
+        .map-legend {
+            background: var(--card-bg);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-lg);
+            padding: 16px 20px;
+            margin-bottom: 24px;
+        }
+
+        .legend-title {
+            font-size: 0.875rem;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        .legend-items {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.75rem;
+            color: var(--text-gray);
+        }
+
+        .legend-color {
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+        }
+
+        .legend-color.nature { background: #10b981; }
+        .legend-color.history { background: #f59e0b; }
+        .legend-color.culture { background: #8b5cf6; }
+        .legend-color.city { background: #3b82f6; }
+        .legend-color.beach { background: #06b6d4; }
+
+        /* Place Details Panel */
+        .place-details {
+            background: var(--card-bg);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            display: none;
+        }
+
+        .place-details.active {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .place-details-header {
+            padding: 20px;
+            background: linear-gradient(135deg, rgba(37, 99, 235, 0.2), rgba(79, 70, 229, 0.2));
+            border-bottom: 1px solid var(--border-light);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .place-details-header h3 {
+            font-size: 1.25rem;
+        }
+
+        .close-details {
+            background: none;
+            border: none;
+            color: var(--text-gray);
+            font-size: 1.25rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .close-details:hover {
+            color: var(--danger);
+        }
+
+        .place-details-content {
+            padding: 20px;
+        }
+
+        .detail-row {
+            margin-bottom: 16px;
+            display: flex;
+            gap: 12px;
+        }
+
+        .detail-label {
+            width: 100px;
+            color: var(--text-gray);
+            font-size: 0.875rem;
+        }
+
+        .detail-value {
+            flex: 1;
+            font-size: 0.875rem;
+        }
+
+        .detail-value i {
+            margin-right: 8px;
+            color: var(--accent-blue);
+        }
+
+        .detail-buttons {
+            display: flex;
+            gap: 12px;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border-light);
+        }
+
+        .detail-btn {
+            flex: 1;
+            padding: 10px;
+            border-radius: var(--radius-md);
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.875rem;
+            font-weight: 500;
+        }
+
+        .detail-btn.route {
+            background: rgba(6, 182, 212, 0.1);
+            border: 1px solid var(--accent-cyan);
+            color: var(--accent-cyan);
+        }
+
+        .detail-btn.route:hover {
+            background: var(--accent-cyan);
+            color: white;
+        }
+
+        .detail-btn.save {
+            background: rgba(16, 185, 129, 0.1);
+            border: 1px solid var(--success);
+            color: var(--success);
+        }
+
+        .detail-btn.save:hover {
+            background: var(--success);
+            color: white;
+        }
+
+        /* Footer */
+        .footer-premium {
+            background: var(--primary-dark);
+            border-top: 1px solid var(--border-light);
+            padding: 40px 0 30px;
+            margin-top: 60px;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid var(--border-light);
+            color: var(--text-gray);
+            font-size: 0.875rem;
+        }
+
+        /* Scrollbar */
+        .places-list::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .places-list::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .places-list::-webkit-scrollbar-thumb {
+            background: var(--accent-blue);
+            border-radius: 3px;
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Popup custom styles */
+        .custom-popup .leaflet-popup-content-wrapper {
+            background: var(--card-bg);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-md);
+            color: var(--text-white);
+        }
+
+        .custom-popup .leaflet-popup-tip {
+            background: var(--card-bg);
+        }
+
+        .popup-content {
+            padding: 4px;
+            min-width: 200px;
+        }
+
+        .popup-title {
+            font-weight: 700;
+            font-size: 1rem;
+            margin-bottom: 6px;
+        }
+
+        .popup-category {
+            font-size: 0.7rem;
+            color: var(--accent-cyan);
+            margin-bottom: 8px;
+        }
+
+        .popup-desc {
+            font-size: 0.75rem;
+            color: var(--text-gray);
+            margin-bottom: 10px;
+        }
+
+        .popup-btn {
+            background: var(--gradient-primary);
+            padding: 6px 12px;
+            border-radius: var(--radius-md);
+            text-align: center;
+            cursor: pointer;
+            font-size: 0.75rem;
+            transition: all 0.3s ease;
+        }
+
+        .popup-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        /* Responsive */
+        @media (max-width: 968px) {
+            .map-sidebar {
+                grid-template-columns: 1fr;
+            }
+
+            .places-list {
+                max-height: 400px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-menu {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: var(--primary-main);
+                flex-direction: column;
+                padding: 20px;
+                border-top: 1px solid var(--border-light);
+            }
+            
+            .nav-menu.show {
+                display: flex;
+            }
+            
+            .mobile-toggle {
+                display: block;
+            }
+
+            .map-header h1 {
+                font-size: 1.75rem;
+            }
+
+            .map-controls {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .control-group {
+                justify-content: center;
+            }
+
+            #map {
+                height: 400px;
+            }
+
+            .legend-items {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar-premium">
+        <div class="nav-container">
+            <a href="index.html" class="logo-premium">
+                <i class="fas fa-mountain"></i>
+                <span>Mangystau<span class="logo-accent">Quest</span></span>
+            </a>
+            <div class="nav-menu">
+                <a href="index.html" class="nav-link">Главная</a>
+                <a href="map.html" class="nav-link active">Карта</a>
+                <a href="all-places.html" class="nav-link">Все места</a>
+                <a href="ai-guide.html" class="nav-link">AI Гид</a>
+                <a href="login.html" class="btn-login-premium">
+                    <i class="fas fa-user"></i>
+                    <span>Войти</span>
+                </a>
+            </div>
+            <button class="mobile-toggle" id="mobileToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <div class="map-header">
+        <h1><i class="fas fa-map-marked-alt"></i> Интерактивная карта Мангистау</h1>
+        <p>Исследуйте достопримечательности, микрорайоны Актау, стройте маршруты и открывайте новые места</p>
+    </div>
+
+    <div class="map-wrapper">
+        <div class="map-container">
+            <div id="map"></div>
+            <div class="map-controls">
+                <div class="control-group">
+                    <button class="control-btn" id="zoomInBtn"><i class="fas fa-plus"></i> Приблизить</button>
+                    <button class="control-btn" id="zoomOutBtn"><i class="fas fa-minus"></i> Отдалить</button>
+                    <button class="control-btn" id="resetViewBtn"><i class="fas fa-home"></i> Сбросить вид</button>
+                    <button class="control-btn" id="currentLocationBtn"><i class="fas fa-location-dot"></i> Моё местоположение</button>
+                </div>
+                <div class="location-info" id="locationInfo">
+                    <i class="fas fa-info-circle"></i>
+                    <span>Нажмите на маркер, чтобы увидеть информацию</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Legend -->
+        <div class="map-legend">
+            <div class="legend-title">Легенда карты</div>
+            <div class="legend-items">
+                <div class="legend-item"><div class="legend-color nature"></div><span>Природные объекты</span></div>
+                <div class="legend-item"><div class="legend-color history"></div><span>Исторические места</span></div>
+                <div class="legend-item"><div class="legend-color culture"></div><span>Духовные объекты</span></div>
+                <div class="legend-item"><div class="legend-color city"></div><span>Микрорайоны Актау</span></div>
+                <div class="legend-item"><div class="legend-color beach"></div><span>Пляжи и набережные</span></div>
+            </div>
+        </div>
+
+        <div class="map-sidebar">
+            <!-- Places List -->
+            <div class="places-list">
+                <div class="places-header">
+                    <h3><i class="fas fa-list"></i> Все места (25+)</h3>
+                    <input type="text" class="search-places" id="searchPlaces" placeholder="Поиск места...">
+                </div>
+                <div class="places-items" id="placesList">
+                    <!-- Will be populated by JavaScript -->
+                </div>
+            </div>
+
+            <!-- Place Details Panel -->
+            <div class="place-details" id="placeDetails">
+                <div class="place-details-header">
+                    <h3 id="detailTitle">Информация о месте</h3>
+                    <button class="close-details" id="closeDetails"><i class="fas fa-times"></i></button>
+                </div>
+                <div class="place-details-content" id="detailContent">
+                    <!-- Will be populated -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer-premium">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>&copy; 2024 Mangystau Quest. Интерактивная карта всех достопримечательностей и микрорайонов Мангистау</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Мобильное меню
+        const mobileToggle = document.getElementById('mobileToggle');
+        const navMenu = document.querySelector('.nav-menu');
+        
+        if (mobileToggle) {
+            mobileToggle.addEventListener('click', () => {
+                navMenu.classList.toggle('show');
+            });
+        }
+
+        // Данные о местах (обновленные микрорайоны: 1,2,3,4,5,18а,17,15,13,14)
+        const placesData = [
+            // Природные объекты
+            { id: 1, name: 'Бозжыра', lat: 44.5333, lng: 52.0167, category: 'nature', categoryName: 'Природа', icon: 'mountain', description: 'Уникальный каньон с белыми скалами мелового периода. Высота скал до 150 метров. Одно из самых красивых мест Казахстана.', bestTime: 'Рассвет (5:30-6:30)', duration: '3-4 часа', difficulty: 'Средняя', address: 'Мангистауская область, 150 км от Актау' },
+            { id: 2, name: 'Ущелье Торыш', lat: 44.0167, lng: 51.9833, category: 'nature', categoryName: 'Природа', icon: 'mountain', description: 'Живописное ущелье с причудливыми скальными образованиями и пресноводными родниками. Местные называют его "Казахская Швейцария".', bestTime: 'Любое', duration: '3 часа', difficulty: 'Средняя', address: 'Мангистауская область' },
+            { id: 3, name: 'Ущелье Кызылкуп', lat: 44.1000, lng: 52.0000, category: 'nature', categoryName: 'Природа', icon: 'mountain', description: 'Живописное ущелье с красными скалами, образованными оксидами железа. Название переводится как "Красная пустыня".', bestTime: 'Закат', duration: '2-3 часа', difficulty: 'Средняя', address: 'Мангистауская область' },
+            { id: 4, name: 'Ущелье Тамшалы', lat: 44.1000, lng: 52.1000, category: 'nature', categoryName: 'Природа', icon: 'water', description: 'Ущелье с пресноводными источниками и древними петроглифами. Очень красивое место для отдыха.', bestTime: 'Утро', duration: '3-4 часа', difficulty: 'Средняя', address: 'Мангистауская область' },
+            { id: 5, name: 'Гора Отпан', lat: 44.0500, lng: 52.0500, category: 'history', categoryName: 'История', icon: 'mountain', description: 'Историческая гора, где по легенде собирались казахские воины для защиты земель. Отсюда открывается потрясающий вид на степь.', bestTime: 'Рассвет', duration: '2 часа', difficulty: 'Легкая', address: 'Мангистауская область' },
+            
+            // Духовные объекты
+            { id: 6, name: 'Бекет-Ата', lat: 43.3500, lng: 54.0833, category: 'culture', categoryName: 'Духовное', icon: 'mosque', description: 'Подземная мечеть XVIII века, высеченная в скале. Духовный центр Мангистау. Место паломничества верующих со всего Казахстана.', bestTime: 'Полдень', duration: '2 часа', difficulty: 'Легкая', address: 'Мангистауская область' },
+            { id: 7, name: 'Шакпак-Ата', lat: 44.0167, lng: 52.0000, category: 'culture', categoryName: 'Духовное', icon: 'landmark', description: 'Древний некрополь и подземная мечеть IX-X века. Уникальный архитектурный комплекс, высеченный в скале.', bestTime: 'Закат', duration: '2 часа', difficulty: 'Средняя', address: 'Мангистауская область' },
+            { id: 8, name: 'Мечеть Султан-Эпе', lat: 43.3800, lng: 54.1000, category: 'culture', categoryName: 'Духовное', icon: 'mosque', description: 'Древняя подземная мечеть X века. Уважайте святое место. Уникальная архитектура, высеченная в скале.', bestTime: 'Полдень', duration: '1-2 часа', difficulty: 'Легкая', address: 'Мангистауская область' },
+            
+            // Микрорайоны Актау (обновленные: 1,2,3,4,5,18а,17,15,13,14)
+            { id: 9, name: 'Микрорайон 1', lat: 43.6512, lng: 51.1542, category: 'city', categoryName: 'Микрорайон', icon: 'city', description: 'Исторический центр Актау с красивой набережной и парками. Здесь расположены главные административные здания города. Один из первых микрорайонов города.', bestTime: 'Весь день', duration: '1-2 часа', difficulty: 'Легкая', address: 'г. Актау, микрорайон 1' },
+            { id: 10, name: 'Микрорайон 2', lat: 43.6535, lng: 51.1578, category: 'city', categoryName: 'Микрорайон', icon: 'building', description: 'Один из старейших микрорайонов Актау с уникальной советской архитектурой и уютными дворами. Атмосферное место для прогулок.', bestTime: 'Утро', duration: '1 час', difficulty: 'Легкая', address: 'г. Актау, микрорайон 2' },
+            { id: 11, name: 'Микрорайон 3', lat: 43.6550, lng: 51.1600, category: 'city', categoryName: 'Микрорайон', icon: 'shopping-bag', description: 'Торговый центр Актау с множеством магазинов, кафе и ресторанов. Сердце городской жизни. Лучшее место для шопинга и вечернего отдыха.', bestTime: 'Вечер', duration: '2-3 часа', difficulty: 'Легкая', address: 'г. Актау, микрорайон 3' },
+            { id: 12, name: 'Микрорайон 4', lat: 43.6480, lng: 51.1480, category: 'city', categoryName: 'Микрорайон', icon: 'home', description: 'Спокойный жилой район с красивыми видами на Каспийское море. Тихий район с прекрасными видами на море. Отличные места для фото закатов.', bestTime: 'Закат', duration: '1 час', difficulty: 'Легкая', address: 'г. Актау, микрорайон 4' },
+            { id: 13, name: 'Микрорайон 5', lat: 43.6450, lng: 51.1450, category: 'city', categoryName: 'Микрорайон', icon: 'home', description: 'Престижный район Актау с современными жилыми комплексами и развитой инфраструктурой. Много кофеен, ресторанов. Приятное место для прогулок.', bestTime: 'Любое', duration: '1 час', difficulty: 'Легкая', address: 'г. Актау, микрорайон 5' },
+            { id: 14, name: 'Микрорайон 13', lat: 43.6380, lng: 51.1330, category: 'city', categoryName: 'Микрорайон', icon: 'home', description: 'Современный жилой район с новой инфраструктурой. Много магазинов и аптек. Удобная транспортная развязка.', bestTime: 'День', duration: '1 час', difficulty: 'Легкая', address: 'г. Актау, микрорайон 13' },
+            { id: 15, name: 'Микрорайон 14', lat: 43.6350, lng: 51.1280, category: 'city', categoryName: 'Микрорайон', icon: 'home', description: 'Спокойный район Актау. Рядом находятся несколько школ и детских садов. Хорошо развитая инфраструктура.', bestTime: 'День', duration: '1 час', difficulty: 'Легкая', address: 'г. Актау, микрорайон 14' },
+            { id: 16, name: 'Микрорайон 15', lat: 43.6320, lng: 51.1230, category: 'city', categoryName: 'Микрорайон', icon: 'home', description: 'Район с хорошей экологией и зелеными зонами. Много парков и скверов. Идеально для семейного отдыха.', bestTime: 'Утро', duration: '1 час', difficulty: 'Легкая', address: 'г. Актау, микрорайон 15' },
+            { id: 17, name: 'Микрорайон 17', lat: 43.6280, lng: 51.1180, category: 'city', categoryName: 'Микрорайон', icon: 'home', description: 'Один из новых микрорайонов Актау. Современная застройка, широкие улицы. Развивающаяся инфраструктура.', bestTime: 'День', duration: '1 час', difficulty: 'Легкая', address: 'г. Актау, микрорайон 17' },
+            { id: 18, name: 'Микрорайон 18а', lat: 43.6250, lng: 51.1150, category: 'city', categoryName: 'Микрорайон', icon: 'home', description: 'Новый микрорайон Актау с современной планировкой. Здесь много новостроек и развивающаяся инфраструктура.', bestTime: 'День', duration: '1 час', difficulty: 'Легкая', address: 'г. Актау, микрорайон 18а' },
+            
+            // Парки и набережные
+            { id: 19, name: 'Парк имени 60-летия', lat: 43.6520, lng: 51.1560, category: 'city', categoryName: 'Парк', icon: 'tree', description: 'Центральный парк Актау с фонтанами, аттракционами и прогулочными аллеями. Вечером включается подсветка фонтанов.', bestTime: 'Вечер', duration: '2-3 часа', difficulty: 'Легкая', address: 'г. Актау, между микрорайонами 1 и 2' },
+            { id: 20, name: 'Набережная Актау', lat: 43.6560, lng: 51.1650, category: 'beach', categoryName: 'Набережная', icon: 'water', description: 'Живописная набережная вдоль Каспийского моря с велодорожками и зонами отдыха. Лучшее место для прогулок и фото.', bestTime: 'Закат', duration: '3 часа', difficulty: 'Легкая', address: 'г. Актау, побережье Каспийского моря' },
+            { id: 21, name: 'Актауский маяк', lat: 43.6700, lng: 51.1800, category: 'city', categoryName: 'Достопримечательность', icon: 'lighthouse', description: 'Символ города, расположенный на мысе с видом на Каспийское море. Лучшая фото-точка города.', bestTime: 'Закат', duration: '1 час', difficulty: 'Легкая', address: 'г. Актау, мыс' },
+            
+            // Пляжи
+            { id: 22, name: 'Каспийское побережье', lat: 43.6500, lng: 51.1500, category: 'beach', categoryName: 'Пляж', icon: 'umbrella-beach', description: 'Песчаные пляжи и лазурная вода Каспийского моря. Лучшие пляжи в микрорайонах 10 и 11 для купания летом.', bestTime: 'Лето', duration: '4 часа', difficulty: 'Легкая', address: 'г. Актау, побережье' }
+        ];
+
+        let map;
+        let markers = [];
+        let currentPlaceId = null;
+
+        // Инициализация карты
+        function initMap() {
+            const center = [43.65, 51.15];
+            
+            map = L.map('map').setView(center, 12);
+            
+            L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
+                attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OSM</a> &copy; CartoDB',
+                subdomains: 'abcd',
+                maxZoom: 19,
+                className: 'map-tiles'
+            }).addTo(map);
+            
+            // Добавить все маркеры
+            addAllMarkers();
+        }
+        
+        // Получить цвет маркера по категории
+        function getMarkerColor(category) {
+            const colors = {
+                'nature': '#10b981',
+                'history': '#f59e0b',
+                'culture': '#8b5cf6',
+                'city': '#3b82f6',
+                'beach': '#06b6d4'
+            };
+            return colors[category] || '#3b82f6';
+        }
+        
+        // Получить иконку по категории
+        function getMarkerIcon(category) {
+            const icons = {
+                'nature': '🏔️',
+                'history': '🏛️',
+                'culture': '🕌',
+                'city': '🏘️',
+                'beach': '🏖️'
+            };
+            return icons[category] || '📍';
+        }
+        
+        // Добавить все маркеры
+        function addAllMarkers() {
+            placesData.forEach(place => {
+                const color = getMarkerColor(place.category);
+                const iconHtml = getMarkerIcon(place.category);
+                
+                const customIcon = L.divIcon({
+                    html: `<div style="background: ${color}; width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; border: 2px solid white; box-shadow: 0 2px 10px rgba(0,0,0,0.3); font-size: 16px;">${iconHtml}</div>`,
+                    className: 'custom-marker',
+                    iconSize: [32, 32],
+                    popupAnchor: [0, -16]
+                });
+                
+                const marker = L.marker([place.lat, place.lng], { icon: customIcon }).addTo(map);
+                
+                marker.bindPopup(`
+                    <div class="popup-content">
+                        <div class="popup-title">${place.name}</div>
+                        <div class="popup-category">${place.categoryName}</div>
+                        <div class="popup-desc">${place.description.substring(0, 80)}...</div>
+                        <div class="popup-btn" onclick="showPlaceDetails(${place.id})">Подробнее →</div>
+                    </div>
+                `, { className: 'custom-popup' });
+                
+                marker.on('click', () => {
+                    showPlaceDetails(place.id);
+                });
+                
+                markers.push({ marker, place });
+            });
+        }
+        
+        // Показать детали места
+        function showPlaceDetails(placeId) {
+            const place = placesData.find(p => p.id === placeId);
+            if (!place) return;
+            
+            currentPlaceId = placeId;
+            
+            const detailsPanel = document.getElementById('placeDetails');
+            const detailTitle = document.getElementById('detailTitle');
+            const detailContent = document.getElementById('detailContent');
+            
+            detailTitle.textContent = place.name;
+            detailContent.innerHTML = `
+                <div class="detail-row">
+                    <div class="detail-label">Категория:</div>
+                    <div class="detail-value"><i class="fas fa-tag"></i> ${place.categoryName}</div>
+                </div>
+                <div class="detail-row">
+                    <div class="detail-label">Адрес:</div>
+                    <div class="detail-value"><i class="fas fa-location-dot"></i> ${place.address}</div>
+                </div>
+                <div class="detail-row">
+                    <div class="detail-label">Описание:</div>
+                    <div class="detail-value">${place.description}</div>
+                </div>
+                <div class="detail-row">
+                    <div class="detail-label">Лучшее время:</div>
+                    <div class="detail-value"><i class="fas fa-clock"></i> ${place.bestTime}</div>
+                </div>
+                <div class="detail-row">
+                    <div class="detail-label">Длительность:</div>
+                    <div class="detail-value"><i class="fas fa-hourglass-half"></i> ${place.duration}</div>
+                </div>
+                <div class="detail-row">
+                    <div class="detail-label">Сложность:</div>
+                    <div class="detail-value"><i class="fas fa-chart-line"></i> ${place.difficulty}</div>
+                </div>
+                <div class="detail-row">
+                    <div class="detail-label">Координаты:</div>
+                    <div class="detail-value"><i class="fas fa-map-pin"></i> ${place.lat}, ${place.lng}</div>
+                </div>
+                <div class="detail-buttons">
+                    <div class="detail-btn route" onclick="buildRoute(${place.lat}, ${place.lng}, '${place.name}')">
+                        <i class="fas fa-directions"></i> Построить маршрут
+                    </div>
+                    <div class="detail-btn save" onclick="savePlace(${place.id}, '${place.name}')">
+                        <i class="fas fa-heart"></i> Сохранить
+                    </div>
+                </div>
+            `;
+            
+            detailsPanel.classList.add('active');
+            
+            // Плавно прокрутить к деталям
+            detailsPanel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            
+            // Центрировать карту на месте
+            map.setView([place.lat, place.lng], 14);
+        }
+        
+        // Построить маршрут
+        function buildRoute(lat, lng, name) {
+            const url = `https://www.google.com/maps/dir/?api=1&destination=${lat},${lng}`;
+            window.open(url, '_blank');
+        }
+        
+        // Сохранить место (в localStorage)
+        function savePlace(id, name) {
+            let savedPlaces = JSON.parse(localStorage.getItem('savedPlaces') || '[]');
+            if (!savedPlaces.includes(id)) {
+                savedPlaces.push(id);
+                localStorage.setItem('savedPlaces', JSON.stringify(savedPlaces));
+                alert(`✅ "${name}" добавлено в сохраненные!`);
+            } else {
+                alert(`📍 "${name}" уже в сохраненных`);
+            }
+        }
+        
+        // Закрыть детали
+        document.getElementById('closeDetails').addEventListener('click', () => {
+            document.getElementById('placeDetails').classList.remove('active');
+        });
+        
+        // Управление картой
+        document.getElementById('zoomInBtn').addEventListener('click', () => {
+            map.zoomIn();
+        });
+        
+        document.getElementById('zoomOutBtn').addEventListener('click', () => {
+            map.zoomOut();
+        });
+        
+        document.getElementById('resetViewBtn').addEventListener('click', () => {
+            map.setView([43.65, 51.15], 12);
+        });
+        
+        document.getElementById('currentLocationBtn').addEventListener('click', () => {
+            if (navigator.geolocation) {
+                navigator.geolocation.getCurrentPosition((position) => {
+                    map.setView([position.coords.latitude, position.coords.longitude], 13);
+                    L.marker([position.coords.latitude, position.coords.longitude])
+                        .addTo(map)
+                        .bindPopup('📍 Вы здесь!')
+                        .openPopup();
+                }, () => {
+                    alert('❌ Не удалось определить местоположение');
+                });
+            } else {
+                alert('❌ Геолокация не поддерживается вашим браузером');
+            }
+        });
+        
+        // Поиск мест
+        function renderPlacesList(filter = '') {
+            const container = document.getElementById('placesList');
+            const filteredPlaces = placesData.filter(place => 
+                place.name.toLowerCase().includes(filter.toLowerCase())
+            );
+            
+            container.innerHTML = filteredPlaces.map(place => `
+                <div class="place-list-item" onclick="showPlaceDetails(${place.id})">
+                    <div class="place-list-icon">
+                        <i class="fas fa-${place.icon === 'mountain' ? 'mountain' : 
+                                    place.icon === 'mosque' ? 'mosque' :
+                                    place.icon === 'city' ? 'city' :
+                                    place.icon === 'water' ? 'water' :
+                                    place.icon === 'tree' ? 'tree' :
+                                    place.icon === 'shopping-bag' ? 'shopping-bag' :
+                                    place.icon === 'lighthouse' ? 'lighthouse' :
+                                    place.icon === 'umbrella-beach' ? 'umbrella-beach' : 
+                                    place.icon === 'building' ? 'building' :
+                                    place.icon === 'home' ? 'home' : 'map-marker-alt'}"></i>
+                    </div>
+                    <div class="place-list-info">
+                        <div class="place-list-name">${place.name}</div>
+                        <span class="place-list-category">${place.categoryName}</span>
+                        <div class="place-list-coords">${place.lat}, ${place.lng}</div>
+                    </div>
+                    <button class="route-btn-small" onclick="event.stopPropagation(); buildRoute(${place.lat}, ${place.lng}, '${place.name}')">
+                        <i class="fas fa-directions"></i>
+                    </button>
+                </div>
+            `).join('');
+        }
+        
+        document.getElementById('searchPlaces').addEventListener('input', (e) => {
+            renderPlacesList(e.target.value);
+        });
+        
+        // Инициализация
+        initMap();
+        renderPlacesList();
+    </script>
+</body>
+</html>

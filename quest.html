@@ -1,0 +1,1256 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Достижения | Mangystau Quest - Открывайте новые уровни и награды</title>
+    <meta name="description" content="Система достижений и геймификации в Мангистау. Получайте баллы за посещения, открывайте новые уровни, соревнуйтесь с друзьями">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-dark: #0a0e27;
+            --primary-main: #1a1f3d;
+            --primary-light: #2a2f4f;
+            --accent-blue: #2563eb;
+            --accent-cyan: #06b6d4;
+            --accent-indigo: #4f46e5;
+            --accent-purple: #8b5cf6;
+            --text-white: #ffffff;
+            --text-gray: #a1a5b0;
+            --text-light: #cbd5e1;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --border-light: rgba(255, 255, 255, 0.1);
+            --card-bg: rgba(26, 31, 61, 0.95);
+            --gradient-primary: linear-gradient(135deg, #2563eb, #4f46e5);
+            --gradient-gold: linear-gradient(135deg, #fbbf24, #f59e0b);
+            --gradient-purple: linear-gradient(135deg, #8b5cf6, #6366f1);
+            --shadow-sm: 0 4px 6px rgba(0, 0, 0, 0.3);
+            --shadow-md: 0 10px 20px rgba(0, 0, 0, 0.4);
+            --shadow-lg: 0 20px 40px rgba(0, 0, 0, 0.5);
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 20px;
+            --radius-xl: 28px;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary-main) 100%);
+            color: var(--text-white);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        .navbar-premium {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(10, 14, 39, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border-light);
+            z-index: 1000;
+            padding: 16px 0;
+        }
+
+        .nav-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-premium {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.5rem;
+            font-weight: 700;
+            text-decoration: none;
+            color: var(--text-white);
+        }
+
+        .logo-premium i {
+            color: var(--accent-blue);
+            font-size: 1.75rem;
+        }
+
+        .logo-accent {
+            color: var(--accent-blue);
+        }
+
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+        }
+
+        .nav-link {
+            text-decoration: none;
+            color: var(--text-gray);
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+            padding: 8px 0;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: var(--text-white);
+        }
+
+        .nav-link.active::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: var(--gradient-primary);
+            border-radius: 2px;
+        }
+
+        .btn-login-premium {
+            background: var(--gradient-primary);
+            padding: 10px 24px;
+            border-radius: var(--radius-md);
+            text-decoration: none;
+            color: white;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .mobile-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--text-white);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .quest-hero {
+            padding: 120px 24px 60px;
+            text-align: center;
+            background: linear-gradient(135deg, var(--primary-dark), var(--primary-main));
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .quest-hero h1 {
+            font-size: 3rem;
+            margin-bottom: 16px;
+        }
+
+        .quest-hero h1 i {
+            color: var(--warning);
+            margin-right: 12px;
+        }
+
+        .quest-hero p {
+            color: var(--text-gray);
+            font-size: 1.125rem;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* User Level Card */
+        .user-level-card {
+            max-width: 1280px;
+            margin: -30px auto 0;
+            padding: 0 24px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .level-container {
+            background: var(--gradient-gold);
+            border-radius: var(--radius-xl);
+            padding: 24px 32px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .level-info {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .level-icon {
+            width: 70px;
+            height: 70px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+        }
+
+        .level-text h3 {
+            font-size: 0.9rem;
+            margin-bottom: 4px;
+            opacity: 0.9;
+        }
+
+        .level-value {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: white;
+        }
+
+        .points-info {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+        }
+
+        .points-box {
+            text-align: center;
+        }
+
+        .points-number {
+            font-size: 2rem;
+            font-weight: 700;
+        }
+
+        .points-label {
+            font-size: 0.7rem;
+            opacity: 0.8;
+        }
+
+        /* Stats Cards */
+        .stats-section {
+            max-width: 1280px;
+            margin: 48px auto;
+            padding: 0 24px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .stat-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-lg);
+            padding: 20px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--accent-blue);
+        }
+
+        .stat-icon {
+            width: 50px;
+            height: 50px;
+            background: rgba(37, 99, 235, 0.15);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 12px;
+        }
+
+        .stat-icon i {
+            font-size: 1.5rem;
+            color: var(--accent-blue);
+        }
+
+        .stat-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--accent-blue);
+        }
+
+        .stat-label {
+            font-size: 0.75rem;
+            color: var(--text-gray);
+        }
+
+        /* Progress Section */
+        .progress-section {
+            max-width: 1280px;
+            margin: 0 auto 48px;
+            padding: 0 24px;
+        }
+
+        .progress-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-lg);
+            padding: 24px;
+        }
+
+        .progress-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .progress-header h3 {
+            font-size: 1rem;
+        }
+
+        .progress-header span {
+            font-size: 0.8rem;
+            color: var(--text-gray);
+        }
+
+        .progress-bar-container {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 100px;
+            height: 12px;
+            overflow: hidden;
+            margin-bottom: 12px;
+        }
+
+        .progress-fill {
+            background: var(--gradient-primary);
+            height: 100%;
+            border-radius: 100px;
+            transition: width 0.5s ease;
+        }
+
+        .next-level-info {
+            font-size: 0.75rem;
+            color: var(--text-gray);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* Achievements Grid */
+        .achievements-section {
+            max-width: 1280px;
+            margin: 0 auto 48px;
+            padding: 0 24px;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 32px;
+        }
+
+        .section-title h2 {
+            font-size: 1.75rem;
+            margin-bottom: 8px;
+        }
+
+        .section-title p {
+            color: var(--text-gray);
+        }
+
+        .achievements-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 24px;
+        }
+
+        .achievement-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-lg);
+            padding: 24px;
+            text-align: center;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .achievement-card.unlocked {
+            border-color: var(--success);
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.05), rgba(16, 185, 129, 0.02));
+        }
+
+        .achievement-card.locked {
+            opacity: 0.7;
+        }
+
+        .achievement-icon {
+            width: 80px;
+            height: 80px;
+            background: rgba(245, 158, 11, 0.15);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 16px;
+            font-size: 2.5rem;
+        }
+
+        .achievement-card.unlocked .achievement-icon {
+            background: rgba(245, 158, 11, 0.25);
+        }
+
+        .achievement-name {
+            font-size: 1.125rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .achievement-desc {
+            font-size: 0.75rem;
+            color: var(--text-gray);
+            margin-bottom: 12px;
+        }
+
+        .achievement-points {
+            font-size: 0.7rem;
+            color: var(--warning);
+            margin-bottom: 16px;
+        }
+
+        .achievement-status {
+            font-size: 0.7rem;
+            padding: 4px 12px;
+            border-radius: 100px;
+            display: inline-block;
+        }
+
+        .status-unlocked {
+            background: rgba(16, 185, 129, 0.15);
+            color: var(--success);
+        }
+
+        .status-locked {
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text-gray);
+        }
+
+        .lock-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(10, 14, 39, 0.8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(5px);
+        }
+
+        .lock-overlay i {
+            font-size: 2rem;
+            color: var(--text-gray);
+        }
+
+        /* Check-in Section */
+        .checkin-section {
+            max-width: 1280px;
+            margin: 0 auto 48px;
+            padding: 0 24px;
+        }
+
+        .checkin-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .checkin-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-lg);
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+
+        .checkin-card:hover {
+            transform: translateY(-2px);
+            border-color: var(--accent-blue);
+        }
+
+        .checkin-card.completed {
+            border-color: var(--success);
+            background: rgba(16, 185, 129, 0.05);
+        }
+
+        .checkin-info h4 {
+            font-size: 1rem;
+            margin-bottom: 4px;
+        }
+
+        .checkin-info p {
+            font-size: 0.7rem;
+            color: var(--text-gray);
+        }
+
+        .checkin-points {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--warning);
+        }
+
+        .btn-checkin {
+            padding: 8px 16px;
+            background: var(--gradient-primary);
+            border: none;
+            border-radius: var(--radius-md);
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.75rem;
+        }
+
+        .btn-checkin:hover {
+            transform: translateY(-2px);
+        }
+
+        .btn-checkin:disabled {
+            background: rgba(255, 255, 255, 0.1);
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .checked-badge {
+            padding: 6px 12px;
+            background: rgba(16, 185, 129, 0.15);
+            border-radius: var(--radius-md);
+            color: var(--success);
+            font-size: 0.7rem;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        /* Leaderboard */
+        .leaderboard-section {
+            max-width: 1280px;
+            margin: 0 auto 48px;
+            padding: 0 24px;
+        }
+
+        .leaderboard-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+        }
+
+        .leaderboard-header {
+            padding: 20px 24px;
+            background: rgba(37, 99, 235, 0.1);
+            border-bottom: 1px solid var(--border-light);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .leaderboard-header i {
+            color: var(--warning);
+        }
+
+        .leaderboard-list {
+            padding: 0 24px;
+        }
+
+        .leaderboard-item {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 16px 0;
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .leaderboard-item:last-child {
+            border-bottom: none;
+        }
+
+        .rank {
+            width: 40px;
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--warning);
+        }
+
+        .rank-1 { color: #ffd700; }
+        .rank-2 { color: #c0c0c0; }
+        .rank-3 { color: #cd7f32; }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            background: var(--gradient-primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+        }
+
+        .user-info {
+            flex: 1;
+        }
+
+        .user-name {
+            font-weight: 500;
+            margin-bottom: 4px;
+        }
+
+        .user-points {
+            font-size: 0.7rem;
+            color: var(--text-gray);
+        }
+
+        .user-level {
+            font-size: 0.7rem;
+            padding: 4px 10px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 100px;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(10px);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.active {
+            display: flex;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal-content {
+            background: var(--card-bg);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-xl);
+            padding: 32px;
+            max-width: 400px;
+            width: 90%;
+            text-align: center;
+        }
+
+        .modal-icon {
+            font-size: 4rem;
+            margin-bottom: 16px;
+        }
+
+        .modal-btn {
+            padding: 12px 24px;
+            background: var(--gradient-primary);
+            border: none;
+            border-radius: var(--radius-md);
+            color: white;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+
+        /* Footer */
+        .footer-premium {
+            background: var(--primary-dark);
+            border-top: 1px solid var(--border-light);
+            padding: 40px 0 30px;
+            margin-top: 60px;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid var(--border-light);
+            color: var(--text-gray);
+            font-size: 0.875rem;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-menu {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: var(--primary-main);
+                flex-direction: column;
+                padding: 20px;
+                border-top: 1px solid var(--border-light);
+            }
+            
+            .nav-menu.show {
+                display: flex;
+            }
+            
+            .mobile-toggle {
+                display: block;
+            }
+
+            .quest-hero h1 {
+                font-size: 2rem;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .level-container {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .points-info {
+                justify-content: center;
+            }
+
+            .achievements-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .checkin-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar-premium">
+        <div class="nav-container">
+            <a href="index.html" class="logo-premium">
+                <i class="fas fa-mountain"></i>
+                <span>Mangystau<span class="logo-accent">Quest</span></span>
+            </a>
+            <div class="nav-menu">
+                <a href="index.html" class="nav-link">Главная</a>
+                <a href="explore.html" class="nav-link">Исследовать</a>
+                <a href="map.html" class="nav-link">Карта</a>
+                <a href="quest.html" class="nav-link active">Достижения</a>
+                <a href="photospots.html" class="nav-link">Фото-точки</a>
+                <a href="partners.html" class="nav-link">Скидки</a>
+                <a href="login.html" class="btn-login-premium">Войти</a>
+            </div>
+            <button class="mobile-toggle" id="mobileToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <div class="quest-hero">
+        <h1><i class="fas fa-trophy"></i> Mangystau Quest</h1>
+        <p>Исследуйте достопримечательности, получайте баллы, открывайте достижения и становитесь легендой Мангистау!</p>
+    </div>
+
+    <div class="user-level-card">
+        <div class="level-container">
+            <div class="level-info">
+                <div class="level-icon">🏆</div>
+                <div class="level-text">
+                    <h3>Ваш уровень</h3>
+                    <div class="level-value" id="userLevel">Исследователь</div>
+                </div>
+            </div>
+            <div class="points-info">
+                <div class="points-box">
+                    <div class="points-number" id="userPoints">0</div>
+                    <div class="points-label">Всего баллов</div>
+                </div>
+                <div class="points-box">
+                    <div class="points-number" id="userVisits">0</div>
+                    <div class="points-label">Посещено мест</div>
+                </div>
+                <div class="points-box">
+                    <div class="points-number" id="userAchievements">0</div>
+                    <div class="points-label">Достижений</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="stats-section">
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon"><i class="fas fa-map-marker-alt"></i></div>
+                <div class="stat-value" id="statVisits">0</div>
+                <div class="stat-label">Посещено мест</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon"><i class="fas fa-coins"></i></div>
+                <div class="stat-value" id="statPoints">0</div>
+                <div class="stat-label">Накоплено баллов</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon"><i class="fas fa-trophy"></i></div>
+                <div class="stat-value" id="statAchievements">0</div>
+                <div class="stat-label">Получено наград</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon"><i class="fas fa-chart-line"></i></div>
+                <div class="stat-value" id="statNextLevel">30</div>
+                <div class="stat-label">До следующего уровня</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="progress-section">
+        <div class="progress-card">
+            <div class="progress-header">
+                <h3><i class="fas fa-chart-simple"></i> Прогресс до следующего уровня</h3>
+                <span id="progressText">0 / 30 баллов</span>
+            </div>
+            <div class="progress-bar-container">
+                <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+            </div>
+            <div class="next-level-info">
+                <i class="fas fa-arrow-up"></i>
+                <span id="nextLevelInfo">Посетите 3 места, чтобы получить уровень "Исследователь"</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="achievements-section">
+        <div class="section-title">
+            <h2>🏅 Мои достижения</h2>
+            <p>Открывайте новые достижения, исследуя Мангистау</p>
+        </div>
+        <div class="achievements-grid" id="achievementsGrid">
+            <!-- Will be populated by JS -->
+        </div>
+    </div>
+
+    <div class="checkin-section">
+        <div class="section-title">
+            <h2>📍 Отметить посещение</h2>
+            <p>Посетите место и получите +10 баллов</p>
+        </div>
+        <div class="checkin-grid" id="checkinGrid">
+            <!-- Will be populated by JS -->
+        </div>
+    </div>
+
+    <div class="leaderboard-section">
+        <div class="leaderboard-card">
+            <div class="leaderboard-header">
+                <i class="fas fa-crown"></i>
+                <h3>Таблица лидеров</h3>
+            </div>
+            <div class="leaderboard-list" id="leaderboardList">
+                <!-- Will be populated by JS -->
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer-premium">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>&copy; 2024 Mangystau Quest. Станьте легендой Мангистау!</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal -->
+    <div class="modal" id="achievementModal">
+        <div class="modal-content">
+            <div class="modal-icon">🏆</div>
+            <h3 id="modalTitle">Новое достижение!</h3>
+            <p id="modalMessage">Вы открыли новое достижение!</p>
+            <button class="modal-btn" onclick="closeModal()">Отлично!</button>
+        </div>
+    </div>
+
+    <script>
+        // Мобильное меню
+        const mobileToggle = document.getElementById('mobileToggle');
+        const navMenu = document.querySelector('.nav-menu');
+        
+        if (mobileToggle) {
+            mobileToggle.addEventListener('click', () => {
+                navMenu.classList.toggle('show');
+            });
+        }
+
+        // Данные о достижениях
+        const achievementsData = [
+            { id: 1, name: '🌟 Первый шаг', description: 'Посетите первое место', points: 10, icon: '🚶', required: 1, unlocked: false },
+            { id: 2, name: '🏔️ Исследователь', description: 'Посетите 3 места', points: 30, icon: '🗺️', required: 3, unlocked: false },
+            { id: 3, name: '⭐ 50 баллов', description: 'Накопите 50 баллов', points: 20, icon: '💰', required: 50, unlocked: false },
+            { id: 4, name: '🎒 Adventurer', description: 'Посетите 7 мест', points: 50, icon: '🧭', required: 7, unlocked: false },
+            { id: 5, name: '🎯 100 баллов', description: 'Накопите 100 баллов', points: 40, icon: '💎', required: 100, unlocked: false },
+            { id: 6, name: '👑 Legend', description: 'Посетите 12 мест', points: 100, icon: '👑', required: 12, unlocked: false },
+            { id: 7, name: '🏆 Master', description: 'Накопите 200 баллов', points: 80, icon: '🏆', required: 200, unlocked: false },
+            { id: 8, name: '📸 Фотограф', description: 'Сделайте фото на 5 локациях', points: 50, icon: '📸', required: 5, unlocked: false },
+            { id: 9, name: '🤝 Социальный', description: 'Поделитесь прогрессом', points: 30, icon: '🤝', required: 1, unlocked: false },
+            { id: 10, name: '💎 Легенда', description: 'Накопите 500 баллов', points: 200, icon: '💎', required: 500, unlocked: false }
+        ];
+
+        // Список мест для чекина
+        const placesForCheckin = [
+            { id: 1, name: 'Бозжыра', points: 10, visited: false },
+            { id: 2, name: 'Бекет-Ата', points: 10, visited: false },
+            { id: 3, name: 'Шакпак-Ата', points: 10, visited: false },
+            { id: 4, name: 'Каспийское побережье', points: 10, visited: false },
+            { id: 5, name: 'Ущелье Торыш', points: 10, visited: false },
+            { id: 6, name: 'Ущелье Кызылкуп', points: 10, visited: false },
+            { id: 7, name: 'Набережная Актау', points: 10, visited: false },
+            { id: 8, name: 'Микрорайон 10', points: 10, visited: false }
+        ];
+
+        // Данные пользователя
+        let userData = {
+            points: 0,
+            visits: [],
+            achievements: [],
+            level: 'Новичок'
+        };
+
+        // Загрузка данных из localStorage
+        function loadUserData() {
+            const savedUser = localStorage.getItem('mangystau_user');
+            if (savedUser) {
+                try {
+                    const user = JSON.parse(savedUser);
+                    userData.points = user.points || 0;
+                    userData.visits = user.visits || [];
+                } catch(e) {}
+            }
+            
+            const savedAchievements = localStorage.getItem('mangystau_achievements');
+            if (savedAchievements) {
+                try {
+                    userData.achievements = JSON.parse(savedAchievements);
+                } catch(e) {}
+            }
+            
+            const savedVisits = localStorage.getItem('mangystau_visits');
+            if (savedVisits) {
+                try {
+                    const visits = JSON.parse(savedVisits);
+                    userData.visits = visits.map(v => v.id);
+                    userData.points = visits.reduce((sum, v) => sum + v.points, 0);
+                } catch(e) {}
+            }
+            
+            // Обновляем статус достижений
+            updateAchievementsStatus();
+        }
+
+        // Обновление статуса достижений
+        function updateAchievementsStatus() {
+            const visitsCount = userData.visits.length;
+            const points = userData.points;
+            
+            achievementsData.forEach(ach => {
+                let isUnlocked = false;
+                
+                switch(ach.id) {
+                    case 1: isUnlocked = visitsCount >= 1; break;
+                    case 2: isUnlocked = visitsCount >= 3; break;
+                    case 3: isUnlocked = points >= 50; break;
+                    case 4: isUnlocked = visitsCount >= 7; break;
+                    case 5: isUnlocked = points >= 100; break;
+                    case 6: isUnlocked = visitsCount >= 12; break;
+                    case 7: isUnlocked = points >= 200; break;
+                    case 8: isUnlocked = visitsCount >= 5; break;
+                    case 9: isUnlocked = localStorage.getItem('shared_progress') === 'true'; break;
+                    case 10: isUnlocked = points >= 500; break;
+                }
+                
+                if (isUnlocked && !userData.achievements.includes(ach.id)) {
+                    userData.achievements.push(ach.id);
+                    showAchievementModal(ach.name, ach.description, ach.points);
+                }
+                
+                ach.unlocked = isUnlocked;
+            });
+            
+            // Определяем уровень
+            if (points >= 500) userData.level = 'Легенда Мангистау';
+            else if (points >= 200) userData.level = 'Мастер путешествий';
+            else if (points >= 100) userData.level = 'Искатель приключений';
+            else if (points >= 50) userData.level = 'Исследователь';
+            else userData.level = 'Новичок';
+            
+            // Сохраняем
+            localStorage.setItem('mangystau_achievements', JSON.stringify(userData.achievements));
+        }
+
+        // Показать модальное окно достижения
+        function showAchievementModal(name, description, points) {
+            const modal = document.getElementById('achievementModal');
+            document.getElementById('modalTitle').textContent = `🏆 ${name}!`;
+            document.getElementById('modalMessage').textContent = `${description} +${points} баллов!`;
+            modal.classList.add('active');
+            
+            setTimeout(() => {
+                if (modal.classList.contains('active')) {
+                    closeModal();
+                }
+            }, 3000);
+        }
+
+        function closeModal() {
+            document.getElementById('achievementModal').classList.remove('active');
+        }
+
+        // Обновление UI
+        function updateUI() {
+            const visitsCount = userData.visits.length;
+            const points = userData.points;
+            const unlockedCount = achievementsData.filter(a => a.unlocked).length;
+            
+            // Обновляем значения
+            document.getElementById('userLevel').textContent = userData.level;
+            document.getElementById('userPoints').textContent = points;
+            document.getElementById('userVisits').textContent = visitsCount;
+            document.getElementById('userAchievements').textContent = unlockedCount;
+            document.getElementById('statVisits').textContent = visitsCount;
+            document.getElementById('statPoints').textContent = points;
+            document.getElementById('statAchievements').textContent = unlockedCount;
+            
+            // Прогресс до следующего уровня
+            let nextLevelPoints = 0;
+            let currentProgress = 0;
+            
+            if (points < 50) {
+                nextLevelPoints = 50;
+                currentProgress = points;
+                document.getElementById('statNextLevel').textContent = 50 - points;
+                document.getElementById('nextLevelInfo').innerHTML = 'Посетите еще несколько мест, чтобы получить уровень "Исследователь"';
+            } else if (points < 100) {
+                nextLevelPoints = 100;
+                currentProgress = points - 50;
+                document.getElementById('statNextLevel').textContent = 100 - points;
+                document.getElementById('nextLevelInfo').innerHTML = 'До уровня "Искатель приключений" осталось ' + (100 - points) + ' баллов';
+            } else if (points < 200) {
+                nextLevelPoints = 200;
+                currentProgress = points - 100;
+                document.getElementById('statNextLevel').textContent = 200 - points;
+                document.getElementById('nextLevelInfo').innerHTML = 'До уровня "Мастер путешествий" осталось ' + (200 - points) + ' баллов';
+            } else if (points < 500) {
+                nextLevelPoints = 500;
+                currentProgress = points - 200;
+                document.getElementById('statNextLevel').textContent = 500 - points;
+                document.getElementById('nextLevelInfo').innerHTML = 'До уровня "Легенда Мангистау" осталось ' + (500 - points) + ' баллов';
+            } else {
+                document.getElementById('statNextLevel').textContent = 0;
+                document.getElementById('nextLevelInfo').innerHTML = '🎉 Максимальный уровень достигнут! Вы легенда Мангистау!';
+            }
+            
+            const progressPercent = nextLevelPoints > 0 ? (currentProgress / (nextLevelPoints - (points < 50 ? 0 : points < 100 ? 50 : points < 200 ? 100 : 200))) * 100 : 100;
+            document.getElementById('progressFill').style.width = Math.min(progressPercent, 100) + '%';
+            document.getElementById('progressText').textContent = `${currentProgress} / ${nextLevelPoints - (points < 50 ? 0 : points < 100 ? 50 : points < 200 ? 100 : 200)} баллов`;
+            
+            // Рендер достижений
+            renderAchievements();
+            
+            // Рендер чекинов
+            renderCheckins();
+            
+            // Рендер таблицы лидеров
+            renderLeaderboard();
+        }
+
+        // Рендер достижений
+        function renderAchievements() {
+            const container = document.getElementById('achievementsGrid');
+            container.innerHTML = achievementsData.map(ach => `
+                <div class="achievement-card ${ach.unlocked ? 'unlocked' : 'locked'}">
+                    <div class="achievement-icon">${ach.icon}</div>
+                    <h3 class="achievement-name">${ach.name}</h3>
+                    <p class="achievement-desc">${ach.description}</p>
+                    <div class="achievement-points">+${ach.points} баллов</div>
+                    <div class="achievement-status ${ach.unlocked ? 'status-unlocked' : 'status-locked'}">
+                        ${ach.unlocked ? '✅ Получено' : '🔒 Не получено'}
+                    </div>
+                    ${!ach.unlocked ? '<div class="lock-overlay"><i class="fas fa-lock"></i></div>' : ''}
+                </div>
+            `).join('');
+        }
+
+        // Рендер чекинов
+        function renderCheckins() {
+            const container = document.getElementById('checkinGrid');
+            
+            // Обновляем статус посещений
+            placesForCheckin.forEach(place => {
+                place.visited = userData.visits.includes(place.id);
+            });
+            
+            container.innerHTML = placesForCheckin.map(place => `
+                <div class="checkin-card ${place.visited ? 'completed' : ''}">
+                    <div class="checkin-info">
+                        <h4>${place.name}</h4>
+                        <p>+${place.points} баллов за посещение</p>
+                    </div>
+                    ${place.visited ? 
+                        '<div class="checked-badge"><i class="fas fa-check-circle"></i> Посещено</div>' :
+                        `<button class="btn-checkin" onclick="checkin(${place.id}, '${place.name}', ${place.points})">📍 Отметить</button>`
+                    }
+                </div>
+            `).join('');
+        }
+
+        // Функция чекина
+        function checkin(placeId, placeName, points) {
+            if (userData.visits.includes(placeId)) {
+                alert('Вы уже посещали это место!');
+                return;
+            }
+            
+            // Добавляем посещение
+            userData.visits.push(placeId);
+            userData.points += points;
+            
+            // Сохраняем в localStorage
+            const savedUser = localStorage.getItem('mangystau_user');
+            if (savedUser) {
+                const user = JSON.parse(savedUser);
+                user.points = userData.points;
+                user.visits = userData.visits;
+                localStorage.setItem('mangystau_user', JSON.stringify(user));
+            }
+            
+            // Сохраняем посещения отдельно
+            let visits = JSON.parse(localStorage.getItem('mangystau_visits') || '[]');
+            visits.push({ id: placeId, name: placeName, points: points, date: new Date().toISOString() });
+            localStorage.setItem('mangystau_visits', JSON.stringify(visits));
+            
+            // Обновляем достижения
+            updateAchievementsStatus();
+            
+            // Обновляем UI
+            updateUI();
+            
+            // Показываем уведомление
+            showNotification(`+${points} баллов за посещение ${placeName}!`, 'success');
+        }
+
+        // Показать уведомление
+        function showNotification(message, type) {
+            const notification = document.createElement('div');
+            notification.className = `alert-message ${type}`;
+            notification.style.cssText = `
+                position: fixed;
+                bottom: 20px;
+                right: 20px;
+                background: var(--card-bg);
+                border-left: 4px solid ${type === 'success' ? 'var(--success)' : 'var(--danger)'};
+                padding: 12px 20px;
+                border-radius: var(--radius-md);
+                z-index: 2000;
+                animation: slideIn 0.3s ease;
+            `;
+            notification.innerHTML = `
+                <i class="fas ${type === 'success' ? 'fa-check-circle' : 'fa-exclamation-circle'}" style="color: ${type === 'success' ? 'var(--success)' : 'var(--danger)'}; margin-right: 10px;"></i>
+                <span>${message}</span>
+            `;
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.remove();
+            }, 3000);
+        }
+
+        // Рендер таблицы лидеров
+        function renderLeaderboard() {
+            // Имитация данных лидеров
+            const leaders = [
+                { name: 'Айжан С.', points: 340, level: 'Мастер путешествий' },
+                { name: 'Ерлан Н.', points: 280, level: 'Мастер путешествий' },
+                { name: 'Дмитрий К.', points: 210, level: 'Искатель приключений' },
+                { name: 'Мария С.', points: 180, level: 'Искатель приключений' },
+                { name: 'Аслан Б.', points: 150, level: 'Искатель приключений' }
+            ];
+            
+            // Добавляем текущего пользователя, если есть
+            const savedUser = localStorage.getItem('mangystau_user');
+            if (savedUser) {
+                const user = JSON.parse(savedUser);
+                leaders.unshift({ name: user.name || 'Вы', points: userData.points, level: userData.level, isCurrent: true });
+            }
+            
+            const container = document.getElementById('leaderboardList');
+            container.innerHTML = leaders.slice(0, 10).map((user, index) => `
+                <div class="leaderboard-item" style="${user.isCurrent ? 'background: rgba(37, 99, 235, 0.1); margin: 0 -24px; padding-left: 24px; padding-right: 24px;' : ''}">
+                    <div class="rank rank-${index + 1 === 1 ? '1' : index + 1 === 2 ? '2' : index + 1 === 3 ? '3' : ''}">${index + 1}</div>
+                    <div class="user-avatar">${user.name.charAt(0)}</div>
+                    <div class="user-info">
+                        <div class="user-name">${user.name} ${user.isCurrent ? '(Вы)' : ''}</div>
+                        <div class="user-points">${user.points} баллов</div>
+                    </div>
+                    <div class="user-level">${user.level}</div>
+                </div>
+            `).join('');
+        }
+
+        // Инициализация
+        loadUserData();
+        updateUI();
+
+        // Добавляем стили для анимации
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes slideIn {
+                from {
+                    opacity: 0;
+                    transform: translateX(100%);
+                }
+                to {
+                    opacity: 1;
+                    transform: translateX(0);
+                }
+            }
+            .alert-message {
+                animation: slideIn 0.3s ease;
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>

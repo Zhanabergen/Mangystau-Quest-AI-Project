@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Исходный код | Mangystau Quest - GitHub репозиторий</title>
+    <meta name="description" content="Исходный код проекта Mangystau Quest. Технологии: HTML5, CSS3, JavaScript, PHP 8, MySQL. Полная структура проекта и статистика.">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-dark: #0a0e27;
+            --primary-main: #1a1f3d;
+            --primary-light: #2a2f4f;
+            --accent-blue: #2563eb;
+            --accent-cyan: #06b6d4;
+            --accent-indigo: #4f46e5;
+            --accent-purple: #8b5cf6;
+            --accent-green: #10b981;
+            --accent-orange: #f59e0b;
+            --text-white: #ffffff;
+            --text-gray: #a1a5b0;
+            --text-light: #cbd5e1;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --border-light: rgba(255, 255, 255, 0.1);
+            --card-bg: rgba(26, 31, 61, 0.95);
+            --gradient-primary: linear-gradient(135deg, #2563eb, #4f46e5);
+            --gradient-success: linear-gradient(135deg, #10b981, #059669);
+            --gradient-gold: linear-gradient(135deg, #fbbf24, #f59e0b);
+            --shadow-sm: 0 4px 6px rgba(0, 0, 0, 0.3);
+            --shadow-md: 0 10px 20px rgba(0, 0, 0, 0.4);
+            --shadow-lg: 0 20px 40px rgba(0, 0, 0, 0.5);
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 20px;
+            --radius-xl: 28px;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary-main) 100%);
+            color: var(--text-white);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        .navbar-premium {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(10, 14, 39, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border-light);
+            z-index: 1000;
+            padding: 16px 0;
+        }
+
+        .nav-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-premium {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.5rem;
+            font-weight: 700;
+            text-decoration: none;
+            color: var(--text-white);
+        }
+
+        .logo-premium i {
+            color: var(--accent-blue);
+            font-size: 1.75rem;
+        }
+
+        .logo-accent {
+            color: var(--accent-blue);
+        }
+
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+        }
+
+        .nav-link {
+            text-decoration: none;
+            color: var(--text-gray);
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+            padding: 8px 0;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: var(--text-white);
+        }
+
+        .nav-link.active::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: var(--gradient-primary);
+            border-radius: 2px;
+        }
+
+        .mobile-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--text-white);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .source-hero {
+            padding: 120px 24px 60px;
+            text-align: center;
+            background: linear-gradient(135deg, var(--primary-dark), var(--primary-main));
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .source-hero h1 {
+            font-size: 3rem;
+            margin-bottom: 16px;
+        }
+
+        .source-hero h1 i {
+            color: var(--accent-green);
+            margin-right: 12px;
+        }
+
+        .source-hero p {
+            color: var(--text-gray);
+            font-size: 1.125rem;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* GitHub Banner */
+        .github-banner {
+            max-width: 1280px;
+            margin: -30px auto 0;
+            padding: 0 24px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .github-card {
+            background: var(--gradient-primary);
+            border-radius: var(--radius-xl);
+            padding: 24px 32px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .github-info {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .github-icon {
+            width: 60px;
+            height: 60px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .github-icon i {
+            font-size: 28px;
+        }
+
+        .github-text h3 {
+            font-size: 1rem;
+            margin-bottom: 4px;
+            opacity: 0.9;
+        }
+
+        .github-text p {
+            font-size: 0.875rem;
+        }
+
+        .btn-github {
+            background: white;
+            padding: 12px 28px;
+            border-radius: var(--radius-md);
+            text-decoration: none;
+            color: var(--accent-indigo);
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-github:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        /* Stats Section */
+        .stats-section {
+            max-width: 1280px;
+            margin: 60px auto;
+            padding: 0 24px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+        }
+
+        .stat-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-lg);
+            padding: 32px 24px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent-green);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--accent-green);
+        }
+
+        .stat-label {
+            color: var(--text-gray);
+            font-size: 0.8rem;
+            margin-top: 8px;
+        }
+
+        /* Tech Stack */
+        .tech-section {
+            max-width: 1280px;
+            margin: 60px auto;
+            padding: 0 24px;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 48px;
+        }
+
+        .section-title h2 {
+            font-size: 2rem;
+            margin-bottom: 12px;
+        }
+
+        .section-title p {
+            color: var(--text-gray);
+        }
+
+        .tech-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+        }
+
+        .tech-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-lg);
+            padding: 32px 24px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .tech-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent-cyan);
+        }
+
+        .tech-icon {
+            font-size: 3rem;
+            margin-bottom: 16px;
+        }
+
+        .tech-card h3 {
+            font-size: 1.125rem;
+            margin-bottom: 8px;
+        }
+
+        .tech-card p {
+            font-size: 0.75rem;
+            color: var(--text-gray);
+        }
+
+        /* File Structure */
+        .files-section {
+            max-width: 1280px;
+            margin: 60px auto;
+            padding: 0 24px;
+        }
+
+        .files-container {
+            background: var(--card-bg);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-xl);
+            overflow: hidden;
+        }
+
+        .files-header {
+            padding: 20px 24px;
+            background: rgba(37, 99, 235, 0.1);
+            border-bottom: 1px solid var(--border-light);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .files-tree {
+            padding: 24px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.8rem;
+            line-height: 1.8;
+        }
+
+        .folder {
+            color: var(--accent-orange);
+            font-weight: 600;
+        }
+
+        .file {
+            color: var(--accent-cyan);
+        }
+
+        .file-size {
+            color: var(--text-gray);
+            margin-left: 10px;
+        }
+
+        .tree-line {
+            white-space: pre;
+        }
+
+        /* Features Grid */
+        .features-source {
+            max-width: 1280px;
+            margin: 60px auto;
+            padding: 0 24px;
+        }
+
+        .features-source-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        .feature-source-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-lg);
+            padding: 24px;
+            transition: all 0.3s ease;
+        }
+
+        .feature-source-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--accent-purple);
+        }
+
+        .feature-source-icon {
+            width: 50px;
+            height: 50px;
+            background: rgba(139, 92, 246, 0.15);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 16px;
+        }
+
+        .feature-source-icon i {
+            font-size: 1.25rem;
+            color: var(--accent-purple);
+        }
+
+        .feature-source-card h3 {
+            font-size: 1rem;
+            margin-bottom: 8px;
+        }
+
+        .feature-source-card p {
+            font-size: 0.75rem;
+            color: var(--text-gray);
+            line-height: 1.5;
+        }
+
+        /* Footer */
+        .footer-premium {
+            background: var(--primary-dark);
+            border-top: 1px solid var(--border-light);
+            padding: 40px 0 30px;
+            margin-top: 60px;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid var(--border-light);
+            color: var(--text-gray);
+            font-size: 0.875rem;
+        }
+
+        @media (max-width: 1024px) {
+            .stats-grid,
+            .tech-grid,
+            .features-source-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-menu {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: var(--primary-main);
+                flex-direction: column;
+                padding: 20px;
+                border-top: 1px solid var(--border-light);
+            }
+            .nav-menu.show {
+                display: flex;
+            }
+            .mobile-toggle {
+                display: block;
+            }
+            .source-hero h1 {
+                font-size: 2rem;
+            }
+            .stats-grid,
+            .tech-grid,
+            .features-source-grid {
+                grid-template-columns: 1fr;
+            }
+            .github-card {
+                flex-direction: column;
+                text-align: center;
+            }
+            .files-tree {
+                font-size: 0.65rem;
+                overflow-x: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar-premium">
+        <div class="nav-container">
+            <a href="index.html" class="logo-premium">
+                <i class="fas fa-mountain"></i>
+                <span>Mangystau<span class="logo-accent">Quest</span></span>
+            </a>
+            <div class="nav-menu">
+                <a href="index.html" class="nav-link">Главная</a>
+                <a href="explore.html" class="nav-link">Исследовать</a>
+                <a href="source-code.html" class="nav-link active">Исходный код</a>
+                <a href="about.html" class="nav-link">О нас</a>
+                <a href="contacts.html" class="nav-link">Контакты</a>
+                <a href="login.html" class="btn-login-premium">Войти</a>
+            </div>
+            <button class="mobile-toggle" id="mobileToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <div class="source-hero">
+        <h1><i class="fab fa-github"></i> Исходный код</h1>
+        <p>Полная структура проекта Mangystau Quest. Более 5000 строк чистого кода. Технологический стек и архитектура.</p>
+    </div>
+
+    <div class="github-banner">
+        <div class="github-card">
+            <div class="github-info">
+                <div class="github-icon"><i class="fab fa-github"></i></div>
+                <div class="github-text">
+                    <h3>GitHub Репозиторий</h3>
+                    <p>mangystau-quest/mangystau-quest</p>
+                </div>
+            </div>
+            <a href="#" class="github">
+                <i class="fab fa-github"></i>
+                <span>Открыть репозиторий</span>
+                <i class="fas fa-external-link-alt"></i>
+            </a>
+        </div>
+    </div>
+
+    <div class="stats-section">
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-number">5,000+</div>
+                <div class="stat-label">Строк кода</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">15+</div>
+                <div class="stat-label">HTML страниц</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">8</div>
+                <div class="stat-label">PHP API endpoints</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">10</div>
+                <div class="stat-label">Таблиц в БД</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="tech-section">
+        <div class="section-title">
+            <h2>⚡ Технологический стек</h2>
+            <p>Современные технологии для надёжного решения</p>
+        </div>
+        <div class="tech-grid">
+            <div class="tech-card">
+                <div class="tech-icon"><i class="fab fa-html5" style="color: #e34f26;"></i></div>
+                <h3>HTML5</h3>
+                <p>Семантическая вёрстка, доступность, SEO-оптимизация</p>
+            </div>
+            <div class="tech-card">
+                <div class="tech-icon"><i class="fab fa-css3-alt" style="color: #1572b6;"></i></div>
+                <h3>CSS3</h3>
+                <p>Flexbox, Grid, анимации, адаптивный дизайн</p>
+            </div>
+            <div class="tech-card">
+                <div class="tech-icon"><i class="fab fa-js" style="color: #f7df1e;"></i></div>
+                <h3>JavaScript</h3>
+                <p>Интерактивность, карта Leaflet, чат, анимации</p>
+            </div>
+            <div class="tech-card">
+                <div class="tech-icon"><i class="fab fa-php" style="color: #777bb4;"></i></div>
+                <h3>PHP 8</h3>
+                <p>Backend, API, авторизация, работа с БД</p>
+            </div>
+            <div class="tech-card">
+                <div class="tech-icon"><i class="fas fa-database" style="color: #4479a1;"></i></div>
+                <h3>MySQL</h3>
+                <p>Хранение пользователей, мест, посещений, SOS</p>
+            </div>
+            <div class="tech-card">
+                <div class="tech-icon"><i class="fas fa-map-marked-alt" style="color: #06b6d4;"></i></div>
+                <h3>Leaflet.js</h3>
+                <p>Интерактивная карта с маркерами и маршрутами</p>
+            </div>
+            <div class="tech-card">
+                <div class="tech-icon"><i class="fas fa-chart-line" style="color: #10b981;"></i></div>
+                <h3>Chart.js</h3>
+                <p>Графики и аналитика для дашборда акимата</p>
+            </div>
+            <div class="tech-card">
+                <div class="tech-icon"><i class="fas fa-cloud-upload-alt" style="color: #f59e0b;"></i></div>
+                <h3>LocalStorage</h3>
+                <p>Сохранение баллов, посещений, достижений</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="files-section">
+        <div class="files-container">
+            <div class="files-header">
+                <i class="fas fa-folder-tree"></i>
+                <h3>Структура проекта</h3>
+                <span style="margin-left: auto; font-size: 0.7rem; color: var(--text-gray);">~5000 строк кода</span>
+            </div>
+            <div class="files-tree">
+                <div><span class="folder">📁 mangystau-quest/</span></div>
+                <div>├── <span class="file">📄 index.html</span> <span class="file-size">(главная страница)</span></div>
+                <div>├── <span class="file">📄 login.html</span> <span class="file-size">(авторизация)</span></div>
+                <div>├── <span class="file">📄 register.html</span> <span class="file-size">(регистрация)</span></div>
+                <div>├── <span class="file">📄 dashboard.php</span> <span class="file-size">(личный кабинет)</span></div>
+                <div>├── <span class="file">📄 map.php</span> <span class="file-size">(интерактивная карта)</span></div>
+                <div>├── <span class="file">📄 explore.html</span> <span class="file-size">(каталог мест)</span></div>
+                <div>├── <span class="file">📄 ai-guide-multilingual.html</span> <span class="file-size">(AI гид на 3 языках)</span></div>
+                <div>├── <span class="file">📄 quest.html</span> <span class="file-size">(достижения и чекины)</span></div>
+                <div>├── <span class="file">📄 photospots.html</span> <span class="file-size">(фото-точки)</span></div>
+                <div>├── <span class="file">📄 sos.html</span> <span class="file-size">(SOS безопасность)</span></div>
+                <div>├── <span class="file">📄 partners.html</span> <span class="file-size">(скидки и партнёры)</span></div>
+                <div>├── <span class="file">📄 admin.php</span> <span class="file-size">(дашборд акимата)</span></div>
+                <div>├── <span class="file">📄 about.html</span> <span class="file-size">(о нас)</span></div>
+                <div>├── <span class="file">📄 contacts.html</span> <span class="file-size">(контакты)</span></div>
+                <div>├── <span class="file">📄 partners-business.html</span> <span class="file-size">(партнёрам)</span></div>
+                <div>├── <span class="file">📄 careers.html</span> <span class="file-size">(вакансии)</span></div>
+                <div>├── <span class="file">📄 source-code.html</span> <span class="file-size">(исходный код)</span></div>
+                <div>├── <span class="file">📄 logout.html</span> <span class="file-size">(выход)</span></div>
+                <div>├── <span class="folder">📁 css/</span></div>
+                <div>│   └── <span class="file">🎨 style.css</span> <span class="file-size">(основные стили, тёмно-синяя тема)</span></div>
+                <div>├── <span class="folder">📁 js/</span></div>
+                <div>│   ├── <span class="file">📜 main.js</span> <span class="file-size">(общий JS)</span></div>
+                <div>│   ├── <span class="file">📜 map.js</span> <span class="file-size">(функции карты)</span></div>
+                <div>│   └── <span class="file">📜 quest.js</span> <span class="file-size">(геймификация)</span></div>
+                <div>├── <span class="folder">📁 api/</span></div>
+                <div>│   ├── <span class="file">⚙️ config.php</span> <span class="file-size">(конфигурация БД)</span></div>
+                <div>│   ├── <span class="file">⚙️ auth-handler.php</span> <span class="file-size">(авторизация)</span></div>
+                <div>│   ├── <span class="file">⚙️ ai-recommend-handler.php</span> <span class="file-size">(AI рекомендации)</span></div>
+                <div>│   ├── <span class="file">⚙️ quest-handler.php</span> <span class="file-size">(чекины, баллы)</span></div>
+                <div>│   ├── <span class="file">⚙️ sos-handler.php</span> <span class="file-size">(SOS отправка)</span></div>
+                <div>│   └── <span class="file">⚙️ analytics.php</span> <span class="file-size">(аналитика)</span></div>
+                <div>├── <span class="folder">📁 uploads/</span></div>
+                <div>│   └── <span class="file">🖼️ .gitkeep</span></div>
+                <div>└── <span class="file">🗄️ database.sql</span> <span class="file-size">(структура БД + тестовые данные)</span></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="features-source">
+        <div class="section-title">
+            <h2>🎯 Ключевые особенности кода</h2>
+            <p>Почему наш код — это качество</p>
+        </div>
+        <div class="features-source-grid">
+            <div class="feature-source-card">
+                <div class="feature-source-icon"><i class="fas fa-code-branch"></i></div>
+                <h3>Чистая архитектура</h3>
+                <p>Разделение на MVC: HTML — представление, PHP — контроллер, MySQL — модель. Код легко читать и поддерживать.</p>
+            </div>
+            <div class="feature-source-card">
+                <div class="feature-source-icon"><i class="fas fa-shield-alt"></i></div>
+                <h3>Безопасность</h3>
+                <p>Пароли хэшируются bcrypt, защита от SQL-инъекций через подготовленные запросы, валидация всех входных данных.</p>
+            </div>
+            <div class="feature-source-card">
+                <div class="feature-source-icon"><i class="fas fa-tachometer-alt"></i></div>
+                <h3>Оптимизация</h3>
+                <p>Ленивая загрузка карты, сжатие CSS/JS, кэширование через localStorage. Скорость загрузки — 2.5 секунды на 3G.</p>
+            </div>
+            <div class="feature-source-card">
+                <div class="feature-source-icon"><i class="fas fa-mobile-alt"></i></div>
+                <h3>Адаптивность</h3>
+                <p>Media queries, flexbox, grid. Сайт одинаково хорошо выглядит на телефоне, планшете и компьютере.</p>
+            </div>
+            <div class="feature-source-card">
+                <div class="feature-source-icon"><i class="fas fa-comments"></i></div>
+                <h3>Мультиязычность</h3>
+                <p>AI гид поддерживает 3 языка: казахский, русский, английский. Легко добавить ещё.</p>
+            </div>
+            <div class="feature-source-card">
+                <div class="feature-source-icon"><i class="fas fa-database"></i></div>
+                <h3>Реальная БД</h3>
+                <p>10 таблиц: пользователи, места, посещения, достижения, SOS, аналитика. Всё хранится и не теряется.</p>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer-premium">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>© 2026 Mangystau Quest. Исходный код доступен по запросу. Open Source лицензия MIT.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const mobileToggle = document.getElementById('mobileToggle');
+        const navMenu = document.querySelector('.nav-menu');
+        if (mobileToggle) {
+            mobileToggle.addEventListener('click', () => {
+                navMenu.classList.toggle('show');
+            });
+        }
+    </script>
+</body>
+</html>

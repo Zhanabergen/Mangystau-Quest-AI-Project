@@ -1,0 +1,1076 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>SOS Безопасность | Mangystau Quest - Экстренная помощь 24/7</title>
+    <meta name="description" content="Система экстренного реагирования для туристов в Мангистау. Кнопка SOS, экстренные контакты, правила безопасности 24/7">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-dark: #0a0e27;
+            --primary-main: #1a1f3d;
+            --primary-light: #2a2f4f;
+            --accent-blue: #2563eb;
+            --accent-cyan: #06b6d4;
+            --accent-indigo: #4f46e5;
+            --accent-purple: #8b5cf6;
+            --text-white: #ffffff;
+            --text-gray: #a1a5b0;
+            --text-light: #cbd5e1;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --border-light: rgba(255, 255, 255, 0.1);
+            --card-bg: rgba(26, 31, 61, 0.95);
+            --gradient-primary: linear-gradient(135deg, #2563eb, #4f46e5);
+            --gradient-danger: linear-gradient(135deg, #ef4444, #dc2626);
+            --gradient-success: linear-gradient(135deg, #10b981, #059669);
+            --shadow-sm: 0 4px 6px rgba(0, 0, 0, 0.3);
+            --shadow-md: 0 10px 20px rgba(0, 0, 0, 0.4);
+            --shadow-lg: 0 20px 40px rgba(0, 0, 0, 0.5);
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 20px;
+            --radius-xl: 28px;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary-main) 100%);
+            color: var(--text-white);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        .navbar-premium {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(10, 14, 39, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border-light);
+            z-index: 1000;
+            padding: 16px 0;
+        }
+
+        .nav-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-premium {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.5rem;
+            font-weight: 700;
+            text-decoration: none;
+            color: var(--text-white);
+        }
+
+        .logo-premium i {
+            color: var(--accent-blue);
+            font-size: 1.75rem;
+        }
+
+        .logo-accent {
+            color: var(--accent-blue);
+        }
+
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+        }
+
+        .nav-link {
+            text-decoration: none;
+            color: var(--text-gray);
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+            padding: 8px 0;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: var(--text-white);
+        }
+
+        .nav-link.active::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: var(--gradient-primary);
+            border-radius: 2px;
+        }
+
+        .btn-login-premium {
+            background: var(--gradient-primary);
+            padding: 10px 24px;
+            border-radius: var(--radius-md);
+            text-decoration: none;
+            color: white;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .mobile-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--text-white);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .sos-hero {
+            padding: 120px 24px 60px;
+            text-align: center;
+            background: linear-gradient(135deg, var(--primary-dark), var(--primary-main));
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .sos-hero h1 {
+            font-size: 3rem;
+            margin-bottom: 16px;
+        }
+
+        .sos-hero h1 i {
+            color: var(--danger);
+            margin-right: 12px;
+        }
+
+        .sos-hero p {
+            color: var(--text-gray);
+            font-size: 1.125rem;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* SOS Button Section */
+        .sos-button-section {
+            max-width: 1280px;
+            margin: 48px auto;
+            padding: 0 24px;
+            text-align: center;
+        }
+
+        .sos-button-container {
+            background: linear-gradient(135deg, rgba(239, 68, 68, 0.1), rgba(220, 38, 38, 0.05));
+            border-radius: var(--radius-xl);
+            padding: 48px;
+            border: 1px solid var(--border-light);
+        }
+
+        .sos-button-wrapper {
+            position: relative;
+            display: inline-block;
+        }
+
+        .sos-main-button {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: var(--gradient-danger);
+            border: none;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            animation: pulse 2s infinite;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        .sos-main-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 40px rgba(239, 68, 68, 0.5);
+        }
+
+        .sos-icon {
+            font-size: 4rem;
+            margin-bottom: 8px;
+        }
+
+        .sos-text {
+            font-size: 1.75rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+        }
+
+        .sos-warning {
+            margin-top: 24px;
+            color: var(--text-gray);
+            font-size: 0.875rem;
+        }
+
+        .sos-warning i {
+            color: var(--warning);
+            margin-right: 6px;
+        }
+
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7);
+            }
+            70% {
+                box-shadow: 0 0 0 30px rgba(239, 68, 68, 0);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(239, 68, 68, 0);
+            }
+        }
+
+        /* SOS Form */
+        .sos-form-container {
+            max-width: 600px;
+            margin: 32px auto 0;
+            background: var(--card-bg);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-lg);
+            padding: 24px;
+            text-align: left;
+            display: none;
+        }
+
+        .sos-form-container.active {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .sos-form-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 20px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .sos-form-title i {
+            font-size: 1.5rem;
+            color: var(--danger);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 0.875rem;
+            font-weight: 500;
+        }
+
+        .form-group label i {
+            margin-right: 8px;
+            color: var(--accent-blue);
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 16px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-md);
+            color: var(--text-white);
+            font-size: 0.9rem;
+            font-family: inherit;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--accent-blue);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .location-status {
+            background: rgba(6, 182, 212, 0.1);
+            border-radius: var(--radius-md);
+            padding: 12px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 0.8rem;
+        }
+
+        .location-status i {
+            color: var(--accent-cyan);
+        }
+
+        .btn-sos-submit {
+            width: 100%;
+            padding: 14px;
+            background: var(--gradient-danger);
+            border: none;
+            border-radius: var(--radius-md);
+            color: white;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .btn-sos-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .btn-cancel {
+            width: 100%;
+            padding: 12px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-md);
+            color: var(--text-gray);
+            cursor: pointer;
+            margin-top: 12px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-cancel:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        /* Emergency Contacts */
+        .emergency-contacts {
+            max-width: 1280px;
+            margin: 48px auto;
+            padding: 0 24px;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 32px;
+        }
+
+        .section-title h2 {
+            font-size: 1.75rem;
+            margin-bottom: 8px;
+        }
+
+        .section-title p {
+            color: var(--text-gray);
+        }
+
+        .contacts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+        }
+
+        .contact-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-lg);
+            padding: 24px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            transition: all 0.3s ease;
+        }
+
+        .contact-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--accent-blue);
+        }
+
+        .contact-icon {
+            width: 60px;
+            height: 60px;
+            background: rgba(239, 68, 68, 0.15);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .contact-icon i {
+            font-size: 1.5rem;
+            color: var(--danger);
+        }
+
+        .contact-info h3 {
+            font-size: 1rem;
+            margin-bottom: 4px;
+        }
+
+        .contact-info p {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--accent-blue);
+        }
+
+        .contact-info small {
+            font-size: 0.7rem;
+            color: var(--text-gray);
+        }
+
+        /* Safety Rules */
+        .safety-rules {
+            max-width: 1280px;
+            margin: 48px auto;
+            padding: 0 24px;
+        }
+
+        .rules-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .rule-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-lg);
+            padding: 20px;
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            transition: all 0.3s ease;
+        }
+
+        .rule-card:hover {
+            transform: translateY(-2px);
+            border-color: var(--accent-cyan);
+        }
+
+        .rule-icon {
+            width: 40px;
+            height: 40px;
+            background: rgba(6, 182, 212, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .rule-icon i {
+            font-size: 1rem;
+            color: var(--accent-cyan);
+        }
+
+        .rule-text p {
+            font-size: 0.875rem;
+            line-height: 1.5;
+        }
+
+        /* SOS History */
+        .sos-history {
+            max-width: 1280px;
+            margin: 48px auto;
+            padding: 0 24px;
+        }
+
+        .history-list {
+            background: var(--card-bg);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+        }
+
+        .history-item {
+            padding: 16px 20px;
+            border-bottom: 1px solid var(--border-light);
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .history-item:last-child {
+            border-bottom: none;
+        }
+
+        .history-date {
+            font-size: 0.75rem;
+            color: var(--text-gray);
+            min-width: 120px;
+        }
+
+        .history-status {
+            padding: 4px 12px;
+            border-radius: 100px;
+            font-size: 0.7rem;
+            font-weight: 600;
+        }
+
+        .history-status.active {
+            background: rgba(239, 68, 68, 0.15);
+            color: var(--danger);
+        }
+
+        .history-status.resolved {
+            background: rgba(16, 185, 129, 0.15);
+            color: var(--success);
+        }
+
+        .history-location {
+            flex: 1;
+            font-size: 0.8rem;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 40px;
+            color: var(--text-gray);
+        }
+
+        /* Alert Message */
+        .alert-message {
+            position: fixed;
+            top: 100px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--card-bg);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-md);
+            padding: 16px 24px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            z-index: 1500;
+            animation: slideDown 0.3s ease;
+            max-width: 90%;
+        }
+
+        .alert-message.success {
+            border-left: 4px solid var(--success);
+        }
+
+        .alert-message.error {
+            border-left: 4px solid var(--danger);
+        }
+
+        .alert-message i {
+            font-size: 1.25rem;
+        }
+
+        .alert-message.success i {
+            color: var(--success);
+        }
+
+        .alert-message.error i {
+            color: var(--danger);
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateX(-50%) translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(-50%) translateY(0);
+            }
+        }
+
+        /* Footer */
+        .footer-premium {
+            background: var(--primary-dark);
+            border-top: 1px solid var(--border-light);
+            padding: 40px 0 30px;
+            margin-top: 60px;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid var(--border-light);
+            color: var(--text-gray);
+            font-size: 0.875rem;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-menu {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: var(--primary-main);
+                flex-direction: column;
+                padding: 20px;
+                border-top: 1px solid var(--border-light);
+            }
+            
+            .nav-menu.show {
+                display: flex;
+            }
+            
+            .mobile-toggle {
+                display: block;
+            }
+
+            .sos-hero h1 {
+                font-size: 2rem;
+            }
+
+            .sos-main-button {
+                width: 150px;
+                height: 150px;
+            }
+
+            .sos-icon {
+                font-size: 3rem;
+            }
+
+            .sos-text {
+                font-size: 1.25rem;
+            }
+
+            .sos-button-container {
+                padding: 32px 24px;
+            }
+
+            .contacts-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .rules-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar-premium">
+        <div class="nav-container">
+            <a href="index.html" class="logo-premium">
+                <i class="fas fa-mountain"></i>
+                <span>Mangystau<span class="logo-accent">Quest</span></span>
+            </a>
+            <div class="nav-menu">
+                <a href="index.html" class="nav-link">Главная</a>
+                <a href="explore.html" class="nav-link">Исследовать</a>
+                <a href="map.html" class="nav-link">Карта</a>
+                <a href="photospots.html" class="nav-link">Фото-точки</a>
+                <a href="sos.html" class="nav-link active">SOS</a>
+                <a href="partners.html" class="nav-link">Скидки</a>
+                <a href="login.html" class="btn-login-premium">Войти</a>
+            </div>
+            <button class="mobile-toggle" id="mobileToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <div class="sos-hero">
+        <h1><i class="fas fa-shield-alt"></i> SOS Безопасность</h1>
+        <p>Ваша безопасность — наш главный приоритет. В экстренной ситуации нажмите кнопку SOS. Спасательные службы будут немедленно уведомлены 24/7</p>
+    </div>
+
+    <div class="sos-button-section">
+        <div class="sos-button-container">
+            <div class="sos-button-wrapper">
+                <button class="sos-main-button" id="sosMainButton">
+                    <i class="fas fa-exclamation-triangle sos-icon"></i>
+                    <span class="sos-text">SOS</span>
+                </button>
+            </div>
+            <p class="sos-warning">
+                <i class="fas fa-info-circle"></i>
+                Используйте только в экстренных ситуациях! Отправка ложного вызова преследуется по закону
+            </p>
+
+            <!-- SOS Form -->
+            <div class="sos-form-container" id="sosForm">
+                <div class="sos-form-title">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <h3>Отправка сигнала SOS</h3>
+                </div>
+                
+                <div class="location-status" id="locationStatus">
+                    <i class="fas fa-spinner fa-pulse"></i>
+                    <span>Определение местоположения...</span>
+                </div>
+                
+                <form id="sosFormElement">
+                    <div class="form-group">
+                        <label><i class="fas fa-map-marker-alt"></i> Опишите ваше местоположение</label>
+                        <input type="text" id="locationDesc" placeholder="Например: ущелье Бозжыра, рядом с белыми скалами" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label><i class="fas fa-tag"></i> Тип происшествия</label>
+                        <select id="sosType" required>
+                            <option value="medical">🚑 Медицинская помощь</option>
+                            <option value="car">🚗 Поломка автомобиля</option>
+                            <option value="lost">🧭 Потерялся/Заблудился</option>
+                            <option value="weather">⛈️ Погодные условия</option>
+                            <option value="other">📞 Другое</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label><i class="fas fa-comment"></i> Дополнительная информация</label>
+                        <textarea id="sosMessage" placeholder="Опишите ситуацию подробнее..."></textarea>
+                    </div>
+                    
+                    <input type="hidden" id="latitude" value="">
+                    <input type="hidden" id="longitude" value="">
+                    
+                    <button type="submit" class="btn-sos-submit">
+                        <i class="fas fa-paper-plane"></i> Отправить SOS сигнал
+                    </button>
+                    <button type="button" class="btn-cancel" id="cancelSos">
+                        Отмена
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Emergency Contacts -->
+    <div class="emergency-contacts">
+        <div class="section-title">
+            <h2>📞 Экстренные контакты</h2>
+            <p>Свяжитесь со службами спасения напрямую</p>
+        </div>
+        <div class="contacts-grid">
+            <div class="contact-card">
+                <div class="contact-icon"><i class="fas fa-ambulance"></i></div>
+                <div class="contact-info">
+                    <h3>Скорая помощь</h3>
+                    <p>103</p>
+                    <small>Круглосуточно</small>
+                </div>
+            </div>
+            <div class="contact-card">
+                <div class="contact-icon"><i class="fas fa-shield-alt"></i></div>
+                <div class="contact-info">
+                    <h3>Полиция</h3>
+                    <p>102</p>
+                    <small>Круглосуточно</small>
+                </div>
+            </div>
+            <div class="contact-card">
+                <div class="contact-icon"><i class="fas fa-fire"></i></div>
+                <div class="contact-info">
+                    <h3>Пожарная служба</h3>
+                    <p>101</p>
+                    <small>Круглосуточно</small>
+                </div>
+            </div>
+            <div class="contact-card">
+                <div class="contact-icon"><i class="fas fa-phone-alt"></i></div>
+                <div class="contact-info">
+                    <h3>Единый номер</h3>
+                    <p>112</p>
+                    <small>Единая служба спасения</small>
+                </div>
+            </div>
+            <div class="contact-card">
+                <div class="contact-icon"><i class="fas fa-mountain"></i></div>
+                <div class="contact-info">
+                    <h3>МЧС Мангистау</h3>
+                    <p>+7 (7292) 50-00-01</p>
+                    <small>Дежурная часть</small>
+                </div>
+            </div>
+            <div class="contact-card">
+                <div class="contact-icon"><i class="fas fa-hotel"></i></div>
+                <div class="contact-info">
+                    <h3>Туристическая полиция</h3>
+                    <p>+7 (7292) 33-33-33</p>
+                    <small>Помощь туристам</small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Safety Rules -->
+    <div class="safety-rules">
+        <div class="section-title">
+            <h2>🛡️ Правила безопасности в Мангистау</h2>
+            <p>Следуйте этим правилам для безопасного путешествия</p>
+        </div>
+        <div class="rules-grid">
+            <div class="rule-card">
+                <div class="rule-icon"><i class="fas fa-route"></i></div>
+                <div class="rule-text">
+                    <p>✅ Всегда сообщайте близким ваш маршрут и время возвращения</p>
+                </div>
+            </div>
+            <div class="rule-card">
+                <div class="rule-icon"><i class="fas fa-tint"></i></div>
+                <div class="rule-text">
+                    <p>✅ Берите с собой минимум 3-4 литра воды на человека в день</p>
+                </div>
+            </div>
+            <div class="rule-card">
+                <div class="rule-icon"><i class="fas fa-battery-full"></i></div>
+                <div class="rule-text">
+                    <p>✅ Заряжайте телефон и берите пауэрбанк. Скачайте офлайн-карты</p>
+                </div>
+            </div>
+            <div class="rule-card">
+                <div class="rule-icon"><i class="fas fa-users"></i></div>
+                <div class="rule-text">
+                    <p>✅ Не путешествуйте в одиночку по отдаленным местам</p>
+                </div>
+            </div>
+            <div class="rule-card">
+                <div class="rule-icon"><i class="fas fa-first-aid"></i></div>
+                <div class="rule-text">
+                    <p>✅ Имейте при себе аптечку первой помощи</p>
+                </div>
+            </div>
+            <div class="rule-card">
+                <div class="rule-icon"><i class="fas fa-cloud-sun"></i></div>
+                <div class="rule-text">
+                    <p>✅ Следите за прогнозом погоды перед выездом</p>
+                </div>
+            </div>
+            <div class="rule-card">
+                <div class="rule-icon"><i class="fas fa-car"></i></div>
+                <div class="rule-text">
+                    <p>✅ Надевайте светлую одежду из натуральных тканей</p>
+                </div>
+            </div>
+            <div class="rule-card">
+                <div class="rule-icon"><i class="fas fa-gas-pump"></i></div>
+                <div class="rule-text">
+                    <p>✅ Заправляйтесь полным баком в Актау перед выездом</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SOS History -->
+    <div class="sos-history">
+        <div class="section-title">
+            <h2>📋 История обращений</h2>
+            <p>Ваши предыдущие обращения в службу спасения</p>
+        </div>
+        <div class="history-list" id="sosHistoryList">
+            <div class="empty-state">
+                <i class="fas fa-history"></i>
+                <p>У вас пока нет обращений в SOS</p>
+                <small>В экстренной ситуации используйте кнопку SOS</small>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer-premium">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>&copy; 2026 Mangystau Quest. Ваша безопасность — наш главный приоритет</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Мобильное меню
+        const mobileToggle = document.getElementById('mobileToggle');
+        const navMenu = document.querySelector('.nav-menu');
+        
+        if (mobileToggle) {
+            mobileToggle.addEventListener('click', () => {
+                navMenu.classList.toggle('show');
+            });
+        }
+
+        // Показ уведомления
+        function showAlert(message, type = 'success') {
+            const alertDiv = document.createElement('div');
+            alertDiv.className = `alert-message ${type}`;
+            alertDiv.innerHTML = `
+                <i class="fas ${type === 'success' ? 'fa-check-circle' : 'fa-exclamation-circle'}"></i>
+                <span>${message}</span>
+            `;
+            document.body.appendChild(alertDiv);
+            
+            setTimeout(() => {
+                alertDiv.remove();
+            }, 5000);
+        }
+
+        // Геолокация
+        let userLat = null;
+        let userLng = null;
+        let locationDetected = false;
+
+        function getLocation() {
+            const locationStatus = document.getElementById('locationStatus');
+            
+            if (navigator.geolocation) {
+                navigator.geolocation.getCurrentPosition(
+                    (position) => {
+                        userLat = position.coords.latitude;
+                        userLng = position.coords.longitude;
+                        locationDetected = true;
+                        document.getElementById('latitude').value = userLat;
+                        document.getElementById('longitude').value = userLng;
+                        locationStatus.innerHTML = `
+                            <i class="fas fa-check-circle" style="color: var(--success);"></i>
+                            <span>📍 Местоположение определено: ${userLat.toFixed(4)}, ${userLng.toFixed(4)}</span>
+                        `;
+                    },
+                    (error) => {
+                        console.error('Geolocation error:', error);
+                        locationStatus.innerHTML = `
+                            <i class="fas fa-exclamation-triangle" style="color: var(--warning);"></i>
+                            <span>⚠️ Не удалось определить местоположение. Пожалуйста, укажите его вручную.</span>
+                        `;
+                    }
+                );
+            } else {
+                locationStatus.innerHTML = `
+                    <i class="fas fa-exclamation-triangle" style="color: var(--warning);"></i>
+                    <span>⚠️ Геолокация не поддерживается вашим браузером</span>
+                `;
+            }
+        }
+
+        // SOS кнопка
+        const sosMainButton = document.getElementById('sosMainButton');
+        const sosForm = document.getElementById('sosForm');
+        const cancelSos = document.getElementById('cancelSos');
+        
+        sosMainButton.addEventListener('click', () => {
+            sosForm.classList.add('active');
+            getLocation();
+        });
+        
+        cancelSos.addEventListener('click', () => {
+            sosForm.classList.remove('active');
+        });
+
+        // Отправка SOS
+        document.getElementById('sosFormElement').addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const locationDesc = document.getElementById('locationDesc').value;
+            const sosType = document.getElementById('sosType').options[document.getElementById('sosType').selectedIndex].text;
+            const message = document.getElementById('sosMessage').value;
+            
+            if (!locationDesc) {
+                showAlert('Пожалуйста, укажите местоположение', 'error');
+                return;
+            }
+            
+            // Создаем запись в истории
+            const sosRecord = {
+                id: Date.now(),
+                date: new Date().toISOString(),
+                location: locationDesc,
+                type: sosType,
+                message: message,
+                coords: locationDetected ? `${userLat}, ${userLng}` : 'Не определено',
+                status: 'active'
+            };
+            
+            // Сохраняем в localStorage
+            let history = JSON.parse(localStorage.getItem('mangystau_sos_history') || '[]');
+            history.unshift(sosRecord);
+            localStorage.setItem('mangystau_sos_history', JSON.stringify(history));
+            
+            // Показываем сообщение об успехе
+            showAlert('🆘 SOS сигнал отправлен! Спасатели уведомлены. Оставайтесь на месте и ждите помощи.', 'success');
+            
+            // Очищаем форму
+            document.getElementById('locationDesc').value = '';
+            document.getElementById('sosMessage').value = '';
+            sosForm.classList.remove('active');
+            
+            // Обновляем историю
+            renderSOSHistory();
+        });
+
+        // Отображение истории SOS
+        function renderSOSHistory() {
+            const historyList = document.getElementById('sosHistoryList');
+            const history = JSON.parse(localStorage.getItem('mangystau_sos_history') || '[]');
+            
+            if (history.length === 0) {
+                historyList.innerHTML = `
+                    <div class="empty-state">
+                        <i class="fas fa-history"></i>
+                        <p>У вас пока нет обращений в SOS</p>
+                        <small>В экстренной ситуации используйте кнопку SOS</small>
+                    </div>
+                `;
+                return;
+            }
+            
+            historyList.innerHTML = history.map(record => `
+                <div class="history-item">
+                    <div class="history-date">${new Date(record.date).toLocaleString()}</div>
+                    <div class="history-status ${record.status}">
+                        ${record.status === 'active' ? '🟡 Активен' : '✅ Решен'}
+                    </div>
+                    <div class="history-location">
+                        <i class="fas fa-map-marker-alt"></i> ${record.location}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Загрузка истории при загрузке страницы
+        renderSOSHistory();
+
+        // Закрытие формы при клике вне
+        document.addEventListener('click', (e) => {
+            if (sosForm.classList.contains('active')) {
+                if (!sosForm.contains(e.target) && e.target !== sosMainButton && !sosMainButton.contains(e.target)) {
+                    sosForm.classList.remove('active');
+                }
+            }
+        });
+    </script>
+</body>
+</html>

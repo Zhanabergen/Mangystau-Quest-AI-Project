@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Партнерам | Mangystau Quest - Станьте нашим партнером</title>
+    <meta name="description" content="Станьте партнером Mangystau Quest. Разместите свои предложения, получите доступ к аудитории туристов и увеличьте продажи">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-dark: #0a0e27;
+            --primary-main: #1a1f3d;
+            --primary-light: #2a2f4f;
+            --accent-blue: #2563eb;
+            --accent-cyan: #06b6d4;
+            --accent-indigo: #4f46e5;
+            --accent-purple: #8b5cf6;
+            --text-white: #ffffff;
+            --text-gray: #a1a5b0;
+            --text-light: #cbd5e1;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --border-light: rgba(255, 255, 255, 0.1);
+            --card-bg: rgba(26, 31, 61, 0.95);
+            --gradient-primary: linear-gradient(135deg, #2563eb, #4f46e5);
+            --gradient-gold: linear-gradient(135deg, #fbbf24, #f59e0b);
+            --shadow-sm: 0 4px 6px rgba(0, 0, 0, 0.3);
+            --shadow-md: 0 10px 20px rgba(0, 0, 0, 0.4);
+            --shadow-lg: 0 20px 40px rgba(0, 0, 0, 0.5);
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 20px;
+            --radius-xl: 28px;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary-main) 100%);
+            color: var(--text-white);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .navbar-premium {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(10, 14, 39, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border-light);
+            z-index: 1000;
+            padding: 16px 0;
+        }
+
+        .nav-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-premium {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.5rem;
+            font-weight: 700;
+            text-decoration: none;
+            color: var(--text-white);
+        }
+
+        .logo-premium i {
+            color: var(--accent-blue);
+            font-size: 1.75rem;
+        }
+
+        .logo-accent {
+            color: var(--accent-blue);
+        }
+
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+        }
+
+        .nav-link {
+            text-decoration: none;
+            color: var(--text-gray);
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+            padding: 8px 0;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: var(--text-white);
+        }
+
+        .nav-link.active::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: var(--gradient-primary);
+            border-radius: 2px;
+        }
+
+        .mobile-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--text-white);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        .btn-login-premium {
+            background: var(--gradient-primary);
+            padding: 10px 24px;
+            border-radius: var(--radius-md);
+            text-decoration: none;
+            color: white;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* Hero */
+        .partners-hero {
+            padding: 120px 24px 60px;
+            text-align: center;
+            background: linear-gradient(135deg, var(--primary-dark), var(--primary-main));
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .partners-hero h1 {
+            font-size: 3rem;
+            margin-bottom: 16px;
+        }
+
+        .partners-hero h1 i {
+            color: var(--warning);
+            margin-right: 12px;
+        }
+
+        .partners-hero p {
+            color: var(--text-gray);
+            font-size: 1.125rem;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* Benefits */
+        .benefits-section {
+            max-width: 1280px;
+            margin: 60px auto;
+            padding: 0 24px;
+        }
+
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .benefit-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-lg);
+            padding: 32px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .benefit-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent-blue);
+        }
+
+        .benefit-icon {
+            width: 70px;
+            height: 70px;
+            background: rgba(37, 99, 235, 0.15);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+        }
+
+        .benefit-icon i {
+            font-size: 2rem;
+            color: var(--accent-blue);
+        }
+
+        .benefit-card h3 {
+            font-size: 1.25rem;
+            margin-bottom: 12px;
+        }
+
+        .benefit-card p {
+            color: var(--text-gray);
+            font-size: 0.875rem;
+            line-height: 1.6;
+        }
+
+        /* Stats */
+        .stats-partners {
+            max-width: 1280px;
+            margin: 60px auto;
+            padding: 0 24px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+        }
+
+        .stat-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-lg);
+            padding: 32px 24px;
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--accent-blue);
+        }
+
+        .stat-label {
+            color: var(--text-gray);
+            font-size: 0.8rem;
+            margin-top: 8px;
+        }
+
+        /* How It Works */
+        .how-it-works {
+            max-width: 1280px;
+            margin: 60px auto;
+            padding: 0 24px;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 48px;
+        }
+
+        .section-title h2 {
+            font-size: 2rem;
+            margin-bottom: 12px;
+        }
+
+        .section-title p {
+            color: var(--text-gray);
+        }
+
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+        }
+
+        .step {
+            text-align: center;
+        }
+
+        .step-number {
+            width: 60px;
+            height: 60px;
+            background: var(--gradient-primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin: 0 auto 20px;
+        }
+
+        .step h3 {
+            font-size: 1.125rem;
+            margin-bottom: 10px;
+        }
+
+        .step p {
+            color: var(--text-gray);
+            font-size: 0.875rem;
+        }
+
+        /* Partner Types */
+        .partner-types {
+            max-width: 1280px;
+            margin: 60px auto;
+            padding: 0 24px;
+        }
+
+        .types-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+        }
+
+        .type-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-lg);
+            padding: 24px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .type-card:hover {
+            transform: translateY(-3px);
+            border-color: var(--accent-cyan);
+        }
+
+        .type-icon {
+            font-size: 2.5rem;
+            margin-bottom: 16px;
+        }
+
+        .type-card h3 {
+            font-size: 1rem;
+            margin-bottom: 8px;
+        }
+
+        .type-card p {
+            font-size: 0.75rem;
+            color: var(--text-gray);
+        }
+
+        /* Form Section */
+        .form-section {
+            max-width: 1280px;
+            margin: 60px auto;
+            padding: 0 24px;
+        }
+
+        .form-container {
+            background: var(--card-bg);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-xl);
+            padding: 48px;
+        }
+
+        .form-title {
+            text-align: center;
+            margin-bottom: 32px;
+        }
+
+        .form-title h2 {
+            font-size: 1.5rem;
+            margin-bottom: 8px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+        }
+
+        .form-group {
+            margin-bottom: 24px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 0.875rem;
+            font-weight: 500;
+        }
+
+        .form-group label i {
+            margin-right: 8px;
+            color: var(--accent-blue);
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 16px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-md);
+            color: var(--text-white);
+            font-size: 0.9rem;
+            font-family: inherit;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--accent-blue);
+        }
+
+        .full-width {
+            grid-column: span 2;
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 14px;
+            background: var(--gradient-primary);
+            border: none;
+            border-radius: var(--radius-md);
+            color: white;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        /* Current Partners */
+        .current-partners {
+            max-width: 1280px;
+            margin: 60px auto;
+            padding: 0 24px;
+        }
+
+        .partners-logos {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 30px;
+            text-align: center;
+        }
+
+        .partner-logo {
+            background: var(--card-bg);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-lg);
+            padding: 24px;
+            transition: all 0.3s ease;
+        }
+
+        .partner-logo:hover {
+            transform: translateY(-3px);
+            border-color: var(--accent-blue);
+        }
+
+        .partner-logo i {
+            font-size: 2.5rem;
+            color: var(--accent-blue);
+            margin-bottom: 12px;
+        }
+
+        .partner-logo span {
+            display: block;
+            font-size: 0.8rem;
+            color: var(--text-gray);
+        }
+
+        /* Alert */
+        .alert-message {
+            position: fixed;
+            top: 100px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--card-bg);
+            border-left: 4px solid var(--success);
+            padding: 16px 24px;
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            z-index: 1500;
+            animation: slideDown 0.3s ease;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateX(-50%) translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(-50%) translateY(0);
+            }
+        }
+
+        /* Footer */
+        .footer-premium {
+            background: var(--primary-dark);
+            border-top: 1px solid var(--border-light);
+            padding: 40px 0 30px;
+            margin-top: 60px;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid var(--border-light);
+            color: var(--text-gray);
+            font-size: 0.875rem;
+        }
+
+        @media (max-width: 1024px) {
+            .benefits-grid, .stats-grid, .steps, .types-grid, .partners-logos {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+            .full-width {
+                grid-column: span 1;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-menu {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: var(--primary-main);
+                flex-direction: column;
+                padding: 20px;
+                border-top: 1px solid var(--border-light);
+            }
+            .nav-menu.show {
+                display: flex;
+            }
+            .mobile-toggle {
+                display: block;
+            }
+            .partners-hero h1 {
+                font-size: 2rem;
+            }
+            .benefits-grid, .stats-grid, .steps, .types-grid, .partners-logos {
+                grid-template-columns: 1fr;
+            }
+            .form-container {
+                padding: 32px 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar-premium">
+        <div class="nav-container">
+            <a href="index.html" class="logo-premium">
+                <i class="fas fa-mountain"></i>
+                <span>Mangystau<span class="logo-accent">Quest</span></span>
+            </a>
+            <div class="nav-menu">
+                <a href="index.html" class="nav-link">Главная</a>
+                <a href="partners-business.html" class="nav-link active">Партнерам</a>
+                <a href="careers.html" class="nav-link">Вакансии</a>
+                <a href="about.html" class="nav-link">О нас</a>
+                <a href="contacts.html" class="nav-link">Контакты</a>
+                <a href="login.html" class="btn-login-premium">Войти</a>
+            </div>
+            <button class="mobile-toggle" id="mobileToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <div class="partners-hero">
+        <h1><i class="fas fa-handshake"></i> Станьте нашим партнером</h1>
+        <p>Присоединяйтесь к программе лояльности Mangystau Quest и получите доступ к активным туристам со всего мира</p>
+    </div>
+
+    <div class="benefits-section">
+        <div class="benefits-grid">
+            <div class="benefit-card">
+                <div class="benefit-icon"><i class="fas fa-users"></i></div>
+                <h3>Доступ к аудитории</h3>
+                <p>Более 5000 активных туристов используют нашу платформу для планирования путешествий по Мангистау</p>
+            </div>
+            <div class="benefit-card">
+                <div class="benefit-icon"><i class="fas fa-chart-line"></i></div>
+                <h3>Рост продаж</h3>
+                <p>Увеличьте продажи до 30% благодаря эксклюзивным предложениям для наших пользователей</p>
+            </div>
+            <div class="benefit-card">
+                <div class="benefit-icon"><i class="fas fa-tag"></i></div>
+                <h3>Бесплатное размещение</h3>
+                <p>Размещение ваших предложений на платформе абсолютно бесплатно — платите только за реальные переходы</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="stats-partners">
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-number">5000+</div>
+                <div class="stat-label">Активных туристов</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">50+</div>
+                <div class="stat-label">Партнеров</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">30%</div>
+                <div class="stat-label">Средний рост продаж</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">1000+</div>
+                <div class="stat-label">Ежемесячных бронирований</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="how-it-works">
+        <div class="section-title">
+            <h2>Как стать партнером?</h2>
+            <p>4 простых шага к сотрудничеству</p>
+        </div>
+        <div class="steps">
+            <div class="step">
+                <div class="step-number">1</div>
+                <h3>Оставьте заявку</h3>
+                <p>Заполните форму на этой странице или свяжитесь с нами по email</p>
+            </div>
+            <div class="step">
+                <div class="step-number">2</div>
+                <h3>Договоренность</h3>
+                <p>Мы свяжемся с вами для обсуждения условий сотрудничества</p>
+            </div>
+            <div class="step">
+                <div class="step-number">3</div>
+                <h3>Размещение</h3>
+                <p>Ваши предложения появятся в разделе "Скидки" для всех пользователей</p>
+            </div>
+            <div class="step">
+                <div class="step-number">4</div>
+                <h3>Привлечение клиентов</h3>
+                <p>Туристы активируют скидки и посещают ваш бизнес</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="partner-types">
+        <div class="section-title">
+            <h2>Кто может стать партнером?</h2>
+            <p>Мы сотрудничаем с различными категориями бизнеса</p>
+        </div>
+        <div class="types-grid">
+            <div class="type-card">
+                <div class="type-icon">🏨</div>
+                <h3>Отели и гостиницы</h3>
+                <p>Размещение, проживание со скидкой</p>
+            </div>
+            <div class="type-card">
+                <div class="type-icon">🍽️</div>
+                <h3>Рестораны и кафе</h3>
+                <p>Скидки на питание, комплексные обеды</p>
+            </div>
+            <div class="type-card">
+                <div class="type-icon">🗺️</div>
+                <h3>Туроператоры</h3>
+                <p>Экскурсии, туры по Мангистау</p>
+            </div>
+            <div class="type-card">
+                <div class="type-icon">🛍️</div>
+                <h3>Магазины</h3>
+                <p>Сувениры, товары для туристов</p>
+            </div>
+            <div class="type-card">
+                <div class="type-icon">🚗</div>
+                <h3>Автопрокат</h3>
+                <p>Аренда автомобилей</p>
+            </div>
+            <div class="type-card">
+                <div class="type-icon">🎢</div>
+                <h3>Развлечения</h3>
+                <p>Парки аттракционов, клубы</p>
+            </div>
+            <div class="type-card">
+                <div class="type-icon">🏥</div>
+                <h3>Медицина</h3>
+                <p>Медстраховка для туристов</p>
+            </div>
+            <div class="type-card">
+                <div class="type-icon">📱</div>
+                <h3>Другие услуги</h3>
+                <p>Любой бизнес для туристов</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="current-partners">
+        <div class="section-title">
+            <h2>Наши партнеры</h2>
+            <p>С нами уже сотрудничают</p>
+        </div>
+        <div class="partners-logos">
+            <div class="partner-logo"><i class="fas fa-hotel"></i><span>Grand Nur Plaza</span></div>
+            <div class="partner-logo"><i class="fas fa-utensils"></i><span>Caspian Riviera</span></div>
+            <div class="partner-logo"><i class="fas fa-bus"></i><span>Mangystau Tours</span></div>
+            <div class="partner-logo"><i class="fas fa-shopping-bag"></i><span>Nomad Souvenirs</span></div>
+            <div class="partner-logo"><i class="fas fa-tree"></i><span>Adventure Park</span></div>
+        </div>
+    </div>
+
+    <div class="form-section">
+        <div class="form-container">
+            <div class="form-title">
+                <h2>Оставить заявку на партнерство</h2>
+                <p>Заполните форму, и мы свяжемся с вами в ближайшее время</p>
+            </div>
+            <form id="partnerForm">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label><i class="fas fa-building"></i> Название компании *</label>
+                        <input type="text" id="companyName" placeholder="ООО '..." required>
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fas fa-tag"></i> Категория бизнеса *</label>
+                        <select id="businessType" required>
+                            <option value="">Выберите категорию</option>
+                            <option value="hotel">🏨 Отель / Гостиница</option>
+                            <option value="restaurant">🍽️ Ресторан / Кафе</option>
+                            <option value="tour">🗺️ Туроператор / Экскурсии</option>
+                            <option value="shop">🛍️ Магазин / Сувениры</option>
+                            <option value="car">🚗 Автопрокат</option>
+                            <option value="entertainment">🎢 Развлечения</option>
+                            <option value="other">📌 Другое</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fas fa-user"></i> Контактное лицо *</label>
+                        <input type="text" id="contactPerson" placeholder="Иванов Иван" required>
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fas fa-envelope"></i> Email *</label>
+                        <input type="email" id="email" placeholder="company@example.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fas fa-phone"></i> Телефон *</label>
+                        <input type="tel" id="phone" placeholder="+7 700 123 45 67" required>
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fas fa-map-marker-alt"></i> Город</label>
+                        <input type="text" id="city" placeholder="Актау">
+                    </div>
+                    <div class="form-group full-width">
+                        <label><i class="fas fa-comment"></i> Дополнительная информация</label>
+                        <textarea id="message" rows="4" placeholder="Расскажите о вашем предложении, условиях скидки для туристов..."></textarea>
+                    </div>
+                </div>
+                <button type="submit" class="btn-submit"><i class="fas fa-paper-plane"></i> Отправить заявку</button>
+            </form>
+        </div>
+    </div>
+
+    <footer class="footer-premium">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>&copy; 2026 Mangystau Quest. Станьте нашим партнером сегодня!</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const mobileToggle = document.getElementById('mobileToggle');
+        const navMenu = document.querySelector('.nav-menu');
+        if (mobileToggle) {
+            mobileToggle.addEventListener('click', () => { navMenu.classList.toggle('show'); });
+        }
+
+        function showAlert(message, isError = false) {
+            const alertDiv = document.createElement('div');
+            alertDiv.className = 'alert-message';
+            alertDiv.style.borderLeftColor = isError ? 'var(--danger)' : 'var(--success)';
+            alertDiv.innerHTML = `<i class="fas ${isError ? 'fa-exclamation-circle' : 'fa-check-circle'}"></i><span>${message}</span>`;
+            document.body.appendChild(alertDiv);
+            setTimeout(() => alertDiv.remove(), 4000);
+        }
+
+        document.getElementById('partnerForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const companyName = document.getElementById('companyName').value.trim();
+            const businessType = document.getElementById('businessType').value;
+            const contactPerson = document.getElementById('contactPerson').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const phone = document.getElementById('phone').value.trim();
+
+            if (!companyName) { showAlert('Введите название компании', true); return; }
+            if (!businessType) { showAlert('Выберите категорию бизнеса', true); return; }
+            if (!contactPerson) { showAlert('Введите контактное лицо', true); return; }
+            if (!email || !email.includes('@')) { showAlert('Введите корректный email', true); return; }
+            if (!phone) { showAlert('Введите номер телефона', true); return; }
+
+            const partners = JSON.parse(localStorage.getItem('partners_applications') || '[]');
+            partners.push({ id: Date.now(), companyName, businessType, contactPerson, email, phone, date: new Date().toISOString() });
+            localStorage.setItem('partners_applications', JSON.stringify(partners));
+
+            showAlert('✅ Заявка отправлена! Мы свяжемся с вами в ближайшее время.');
+            document.getElementById('partnerForm').reset();
+        });
+    </script>
+</body>
+</html>

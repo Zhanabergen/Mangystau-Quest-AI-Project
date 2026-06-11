@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Mangystau Quest | Премиальный цифровой гид по Мангистау</title>
+    <meta name="description" content="Откройте для себя удивительный Мангистау с персональным AI-гидом. Эксклюзивные маршруты, кэшбэк баллами, SOS безопасность 24/7.">
+    <meta name="keywords" content="Мангистау, туризм, Актау, Бозжыра, достопримечательности">
+    <meta name="theme-color" content="#0a0e27">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Премиум навигация -->
+    <nav class="navbar-premium">
+        <div class="nav-container">
+            <a href="index.html" class="logo-premium">
+                <i class="fas fa-mountain"></i>
+                <span>Mangystau<span class="logo-accent">Quest</span></span>
+            </a>
+            
+            <div class="nav-menu">
+                <a href="index.html" class="nav-link active">Главная</a>
+                <a href="map.html" class="nav-link">Исследовать</a>
+                <a href="ai-guide.html" class="nav-link">AI Гид</a>
+                <a href="photospots.html" class="nav-link">Фото-точки</a>
+                <a href="sos.html" class="nav-link">SOS</a>
+                <a href="partners.html" class="nav-link">Скидки</a>
+                
+                    <a href="dashboard.html" class="nav-link profile-link">
+                        <i class="fas fa-user-circle"></i>
+                        <span></span>
+                    </a>
+                    <a href="logout.html" class="nav-link logout-link">
+                        <i class="fas fa-sign-out-alt"></i>
+                    </a>
+               
+                    <a href="login.html" class="btn-login-premium">
+                        <i class="fas fa-user"></i>
+                        <span>Войти</span>
+                    </a>
+               
+            </div>
+            
+            <button class="mobile-toggle" id="mobileToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero секция с видео фоном -->
+    <section class="hero-premium">
+        <div class="hero-overlay"></div>
+        <div class="hero-content-premium">
+            <div class="hero-badge">
+                <i class="fas fa-crown"></i>
+                <span>Официальный туристический портал</span>
+            </div>
+            <h1 class="hero-title">
+                Откройте <span class="gradient-text">Мангистау</span><br>
+                с персональным AI-гидом
+            </h1>
+            <p class="hero-subtitle">
+                7 уникальных локаций • AI маршруты • Кэшбэк баллами • SOS 24/7
+            </p>
+            <div class="hero-buttons">
+                <a href="login.html" class="btn-primary-premium">
+                    <i class="fas fa-rocket"></i>
+                    <span>Начать путешествие</span>
+                </a>
+                <a href="map.html" class="btn-secondary-premium">
+                    <i class="fas fa-map-marked-alt"></i>
+                    <span>Исследовать карту</span>
+                </a>
+            </div>
+            <div class="hero-stats">
+                <div class="stat-item">
+                    <div class="stat-number">7+</div>
+                    <div class="stat-label">Уникальных локаций</div>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat-item">
+                    <div class="stat-number">5000+</div>
+                    <div class="stat-label">Активных туристов</div>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat-item">
+                    <div class="stat-number">24/7</div>
+                    <div class="stat-label">SOS поддержка</div>
+                </div>
+            </div>
+        </div>
+        <div class="hero-scroll">
+            <span>Листайте вниз</span>
+            <i class="fas fa-chevron-down"></i>
+        </div>
+    </section>
+
+    <!-- Преимущества -->
+    <section class="features-premium">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Почему мы</span>
+                <h2>Сервис премиум-класса для<br>путешественников</h2>
+                <p>Всё, что нужно для идеального путешествия по Мангистау</p>
+            </div>
+            <div class="features-grid-premium">
+                <div class="feature-card-premium">
+                    <div class="feature-icon-premium">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <h3>AI Travel Twin</h3>
+                    <p>Персональный AI помощник подберет маршрут под ваши интересы, бюджет и время</p>
+                    <div class="feature-link"><a href="#">Узнать подробнее →</a> </div>
+                </div>
+                <div class="feature-card-premium">
+                    <div class="feature-icon-premium">
+                        <i class="fas fa-coins"></i>
+                    </div>
+                    <h3>Кэшбэк баллами</h3>
+                    <p>За каждое посещение — баллы. Обменивайте на скидки у партнеров до 30%</p>
+                    <div class="feature-link"><a href="quest.html">Узнать подробнее →</a></div>
+                </div>
+                <div class="feature-card-premium">
+                    <div class="feature-icon-premium">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>SOS Безопасность</h3>
+                    <p>Экстренная кнопка с отправкой координат спасательным службам 24/7</p>
+                    <div class="feature-link"><a href="sos.html ">Узнать подробнее →</a></div>
+                </div>
+                <div class="feature-card-premium">
+                    <div class="feature-icon-premium">
+                        <i class="fas fa-camera"></i>
+                    </div>
+                    <h3>Фото-точки</h3>
+                    <p>Лучшие места для фото с профессиональными советами по съемке</p>
+                    <div class="feature-link"><a href="photospots.html">Узнать подробнее →</a></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Популярные места -->
+    <section class="destinations-premium">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Must visit</span>
+                <h2>Самые впечатляющие места</h2>
+                <p>Уникальные локации, которые нельзя пропустить</p>
+            </div>
+            <div class="destinations-grid">
+                <div class="destination-card" data-id="1">
+                    <div class="card-image">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTjgpWwQ7eCfBh5obmDkKyZM6wNcvUj99ptpw&s" alt="Бозжыра">
+                        <div class="card-rating">
+                            <i class="fas fa-star"></i>
+                            <span>4.9</span>
+                        </div>
+                    </div>
+                    <div class="card-content">
+                        <h3>Бозжыра</h3>
+                        <p class="card-location"><i class="fas fa-map-marker-alt"></i> Каньон, 150 км от Актау</p>
+                        <div class="card-tags">
+                            <span class="tag"><i class="fas fa-clock"></i> 3 часа</span>
+                            <span class="tag"><i class="fas fa-chart-line"></i> Средняя</span>
+                        </div>
+                        <div class="card-footer">
+                            <a href="map.html" class="card-link">Исследовать <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="destination-card" data-id="2">
+                    <div class="card-image">
+                        <img src="https://avatars.mds.yandex.net/get-altay/13054604/2a00000190b0cec1dea6494299815d423d77/orig" alt="Бекет-Ата">
+                        <div class="card-rating">
+                            <i class="fas fa-star"></i>
+                            <span>4.8</span>
+                        </div>
+                    </div>
+                    <div class="card-content">
+                        <h3>Бекет-Ата</h3>
+                        <p class="card-location"><i class="fas fa-map-marker-alt"></i> Подземная мечеть</p>
+                        <div class="card-tags">
+                            <span class="tag"><i class="fas fa-clock"></i> 2 часа</span>
+                            <span class="tag"><i class="fas fa-chart-line"></i> Легкая</span>
+                        </div>
+                        <div class="card-footer">
+                            <a href="map.html" class="card-link">Исследовать <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="destination-card" data-id="7">
+                    <div class="card-image">
+                        <img src="https://fs.tonkosti.ru/sized/f800x800/6c/4l/6c4laanu7n0o48ww0cc48owo0.jpg" alt="Каспий">
+                        <div class="card-rating">
+                            <i class="fas fa-star"></i>
+                            <span>4.7</span>
+                        </div>
+                    </div>
+                    <div class="card-content">
+                        <h3>Каспийское побережье</h3>
+                        <p class="card-location"><i class="fas fa-map-marker-alt"></i> Пляжи Актау</p>
+                        <div class="card-tags">
+                            <span class="tag"><i class="fas fa-clock"></i> 4 часа</span>
+                            <span class="tag"><i class="fas fa-chart-line"></i> Легкая</span>
+                        </div>
+                        <div class="card-footer">
+                            <a href="map.html" class="card-link">Исследовать <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="destinations-action">
+                <a href="all-places.html" class="btn-outline-premium">
+                    Смотреть все места <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- AI Гид секция -->
+    <section class="ai-guide-premium">
+        <div class="container">
+            <div class="ai-guide-content">
+                <div class="ai-guide-text">
+                    <span class="section-tag light">AI Technology</span>
+                    <h2>Ваш персональный<br>AI Travel Twin</h2>
+                    <p>Искусственный интеллект проанализирует ваши предпочтения и создаст идеальный маршрут. Просто ответьте на 4 вопроса.</p>
+                    <ul class="ai-features">
+                        <li><i class="fas fa-check-circle"></i> Индивидуальный подбор локаций</li>
+                        <li><i class="fas fa-check-circle"></i> Оптимизация маршрута по времени</li>
+                        <li><i class="fas fa-check-circle"></i> Учет бюджета и транспорта</li>
+                        <li><i class="fas fa-check-circle"></i> Рекомендации ресторанов и отелей</li>
+                    </ul>
+                    <a href="ai-guide.html" class="btn-primary-premium">
+                        <i class="fas fa-magic"></i>
+                        <span>Создать маршрут за 30 секунд</span>
+                    </a>
+                </div>
+                <div class="ai-guide-illustration">
+                    <div class="ai-bubble">
+                        <i class="fas fa-robot"></i>
+                        <div class="ai-pulse"></div>
+                    </div>
+                    <div class="ai-message">
+                        <p>"Привет! Я помогу тебе открыть лучшие места Мангистау. Готов начать?"</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Партнеры и скидки -->
+    <section class="partners-premium">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Партнеры</span>
+                <h2>Эксклюзивные скидки</h2>
+                <p>Накопленные баллы можно обменять на привилегии</p>
+            </div>
+            <div class="partners-showcase">
+                <div class="partner-item">
+                    <div class="partner-icon"><i class="fas fa-hotel"></i></div>
+                    <div class="partner-info">
+                        <h4>Grand Nur Plaza</h4>
+                        <p>Отель 5*</p>
+                    </div>
+                    <div class="partner-discount">-15%</div>
+                    <div class="partner-points">100 баллов</div>
+                </div>
+                <div class="partner-item">
+                    <div class="partner-icon"><i class="fas fa-utensils"></i></div>
+                    <div class="partner-info">
+                        <h4>Caspian Riviera</h4>
+                        <p>Ресторан</p>
+                    </div>
+                    <div class="partner-discount">-20%</div>
+                    <div class="partner-points">80 баллов</div>
+                </div>
+                <div class="partner-item">
+                    <div class="partner-icon"><i class="fas fa-bus"></i></div>
+                    <div class="partner-info">
+                        <h4>Mangystau Tours</h4>
+                        <p>Туроператор</p>
+                    </div>
+                    <div class="partner-discount">-25%</div>
+                    <div class="partner-points">150 баллов</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Отзывы -->
+    <section class="testimonials-premium">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Отзывы</span>
+                <h2>Что говорят путешественники</h2>
+            </div>
+            <div class="testimonials-slider">
+                <div class="testimonial-card">
+                    <div class="testimonial-avatar">
+                        <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="User">
+                        <div class="testimonial-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                    <p class="testimonial-text">"Лучший туристический портал! AI гид составил маршрут, который совпал с моими ожиданиями на 100%. Посетила Бозжыру на рассвете - невероятная красота!"</p>
+                    <div class="testimonial-author">
+                        <strong>Анастасия К.</strong>
+                        <span>Россия, Москва</span>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-avatar">
+                        <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="User">
+                        <div class="testimonial-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                        </div>
+                    </div>
+                    <p class="testimonial-text">"Отличный сервис! Кэшбэк баллами реально работает - получил скидку 20% в ресторане. SOS функция добавляет уверенности в путешествии."</p>
+                    <div class="testimonial-author">
+                        <strong>Ерлан Н.</strong>
+                        <span>Казахстан, Алматы</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA секция -->
+    <section class="cta-premium">
+        <div class="container">
+            <div class="cta-content">
+                <h2>Готов исследовать Мангистау?</h2>
+                <p>Присоединяйтесь к сообществу путешественников и получайте максимум от поездки</p>
+                <div class="cta-buttons">
+                    <a href="register.html" class="btn-primary-premium large">
+                        <i class="fas fa-user-plus"></i>
+                        <span>Зарегистрироваться бесплатно</span>
+                    </a>
+                    <a href="map.html" class="btn-outline-premium light large">
+                        <i class="fas fa-globe"></i>
+                        <span>Смотреть карту</span>
+                    </a>
+                </div>
+                <p class="cta-note">Регистрация занимает 1 минуту</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer-premium">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="index.html" class="logo-premium">
+                        <i class="fas fa-mountain"></i>
+                        <span>Mangystau<span class="logo-accent">Quest</span></span>
+                    </a>
+                    <p>Цифровой гид по Мангистау с AI технологиями, геймификацией и системой безопасности.</p>
+                    <div class="social-links">
+                        <a href="https://www.instagram.com/rrraudl/"><i class="fab fa-instagram"></i></a>
+                        <a href="https://web.telegram.org/a/"><i class="fab fa-telegram"></i></a>
+                        <a href="https://api.whatsapp.com/"><i class="fab fa-whatsapp"></i></a>
+                        <a href="https://www.youtube.com/@rrraudl"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <h4>О проекте</h4>
+                    <a href="about.html">О нас</a>
+                    <a href="contacts.html">Контакты</a>
+                    <a href="partners-business.html">Партнерам</a>
+                    <a href="careers.html">Вакансии</a>
+                    <a href="source-code.html">Исходный код</a>
+                </div>
+                <div class="footer-links">
+                    <h4>Туристам</h4>
+                    <a href="map.html">Карта мест</a>
+                    <a href="ai-guide.html">AI гид</a>
+                    <a href="quest.html">Достижения</a>
+                    <a href="sos.html">SOS безопасность</a>
+                    <a href="technical-report.html">Технический отчёт</a>
+                </div>
+                <div class="footer-links">
+                    <h4>Контакты</h4>
+                    <p><i class="fas fa-phone"></i> +7 702 693 8727</p>
+                    <p><i class="fas fa-envelope"></i> garikzanabergen@gmail.com</p>
+                    <p><i class="fas fa-map-marker-alt"></i> г. Актау, 6 мкр, 18, Mangystau Hub</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Mangystau Quest. Все права защищены. Официальный туристический портал Мангистау.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>

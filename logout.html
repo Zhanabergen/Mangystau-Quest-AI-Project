@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Выход из системы | Mangystau Quest</title>
+    <meta name="description" content="Вы вышли из системы Mangystau Quest">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-dark: #0a0e27;
+            --primary-main: #1a1f3d;
+            --primary-light: #2a2f4f;
+            --accent-blue: #2563eb;
+            --accent-cyan: #06b6d4;
+            --accent-indigo: #4f46e5;
+            --text-white: #ffffff;
+            --text-gray: #a1a5b0;
+            --text-light: #cbd5e1;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --border-light: rgba(255, 255, 255, 0.1);
+            --card-bg: rgba(26, 31, 61, 0.95);
+            --gradient-primary: linear-gradient(135deg, #2563eb, #4f46e5);
+            --gradient-gold: linear-gradient(135deg, #fbbf24, #f59e0b);
+            --shadow-sm: 0 4px 6px rgba(0, 0, 0, 0.3);
+            --shadow-md: 0 10px 20px rgba(0, 0, 0, 0.4);
+            --shadow-lg: 0 20px 40px rgba(0, 0, 0, 0.5);
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 20px;
+            --radius-xl: 28px;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary-main) 100%);
+            color: var(--text-white);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        .navbar-premium {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(10, 14, 39, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border-light);
+            z-index: 1000;
+            padding: 16px 0;
+        }
+
+        .nav-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-premium {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.5rem;
+            font-weight: 700;
+            text-decoration: none;
+            color: var(--text-white);
+        }
+
+        .logo-premium i {
+            color: var(--accent-blue);
+            font-size: 1.75rem;
+        }
+
+        .logo-accent {
+            color: var(--accent-blue);
+        }
+
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+        }
+
+        .nav-link {
+            text-decoration: none;
+            color: var(--text-gray);
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+            padding: 8px 0;
+        }
+
+        .nav-link:hover {
+            color: var(--text-white);
+        }
+
+        .mobile-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--text-white);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Logout Container */
+        .logout-container {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 100px 24px 60px;
+        }
+
+        .logout-card {
+            max-width: 550px;
+            width: 100%;
+            background: var(--card-bg);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-xl);
+            padding: 48px 40px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            animation: fadeInUp 0.5s ease;
+            margin-bottom: 48px;
+        }
+
+        .logout-icon {
+            width: 100px;
+            height: 100px;
+            background: rgba(239, 68, 68, 0.15);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 24px;
+            animation: scaleIn 0.5s ease;
+        }
+
+        .logout-icon i {
+            font-size: 3.5rem;
+            color: var(--danger);
+        }
+
+        .check-icon {
+            width: 80px;
+            height: 80px;
+            background: rgba(16, 185, 129, 0.15);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            animation: scaleIn 0.5s ease;
+        }
+
+        .check-icon i {
+            font-size: 2.5rem;
+            color: var(--success);
+        }
+
+        .logout-card h1 {
+            font-size: 1.75rem;
+            margin-bottom: 12px;
+        }
+
+        .logout-card p {
+            color: var(--text-gray);
+            margin-bottom: 24px;
+            line-height: 1.6;
+        }
+
+        .message-box {
+            background: rgba(16, 185, 129, 0.1);
+            border-left: 3px solid var(--success);
+            padding: 16px;
+            border-radius: var(--radius-md);
+            margin-bottom: 32px;
+            text-align: left;
+        }
+
+        .message-box i {
+            color: var(--success);
+            margin-right: 10px;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 32px;
+        }
+
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 14px 28px;
+            background: var(--gradient-primary);
+            border: none;
+            border-radius: var(--radius-md);
+            color: white;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .btn-secondary {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 14px 28px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-md);
+            color: var(--text-white);
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .redirect-info {
+            font-size: 0.8rem;
+            color: var(--text-gray);
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .redirect-timer {
+            color: var(--accent-blue);
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        .cancel-redirect {
+            color: var(--accent-cyan);
+            text-decoration: none;
+            font-size: 0.75rem;
+            cursor: pointer;
+        }
+
+        .cancel-redirect:hover {
+            text-decoration: underline;
+        }
+
+        /* Features after logout */
+        .features-section {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+            text-align: center;
+        }
+
+        .feature-item {
+            padding: 20px;
+            background: var(--card-bg);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-lg);
+            transition: all 0.3s ease;
+        }
+
+        .feature-item:hover {
+            transform: translateY(-4px);
+            border-color: var(--accent-blue);
+        }
+
+        .feature-icon {
+            width: 50px;
+            height: 50px;
+            background: rgba(37, 99, 235, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 12px;
+        }
+
+        .feature-icon i {
+            font-size: 1.25rem;
+            color: var(--accent-blue);
+        }
+
+        .feature-item h3 {
+            font-size: 0.9rem;
+            margin-bottom: 6px;
+        }
+
+        .feature-item p {
+            font-size: 0.7rem;
+            color: var(--text-gray);
+        }
+
+        /* Footer */
+        .footer-premium {
+            background: var(--primary-dark);
+            border-top: 1px solid var(--border-light);
+            padding: 40px 0 30px;
+            margin-top: 60px;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid var(--border-light);
+            color: var(--text-gray);
+            font-size: 0.875rem;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes scaleIn {
+            from {
+                opacity: 0;
+                transform: scale(0.5);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .features-section {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-menu {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: var(--primary-main);
+                flex-direction: column;
+                padding: 20px;
+                border-top: 1px solid var(--border-light);
+            }
+            
+            .nav-menu.show {
+                display: flex;
+            }
+            
+            .mobile-toggle {
+                display: block;
+            }
+
+            .logout-card {
+                padding: 32px 24px;
+            }
+
+            .logout-card h1 {
+                font-size: 1.5rem;
+            }
+
+            .btn-group {
+                flex-direction: column;
+            }
+
+            .features-section {
+                grid-template-columns: 1fr;
+                gap: 16px;
+            }
+
+            .feature-item {
+                padding: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar-premium">
+        <div class="nav-container">
+            <a href="index.html" class="logo-premium">
+                <i class="fas fa-mountain"></i>
+                <span>Mangystau<span class="logo-accent">Quest</span></span>
+            </a>
+            <div class="nav-menu">
+                <a href="index.html" class="nav-link">Главная</a>
+                <a href="map.html" class="nav-link">Карта</a>
+                <a href="all-places.html" class="nav-link">Все места</a>
+                <a href="ai-guide.html" class="nav-link">AI Гид</a>
+                <a href="partners.html" class="nav-link">Скидки</a>
+                <a href="login.html" class="nav-link">Войти</a>
+            </div>
+            <button class="mobile-toggle" id="mobileToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <div class="logout-container">
+        <div class="logout-card">
+            <div class="check-icon">
+                <i class="fas fa-check-circle"></i>
+            </div>
+            <h1>Вы успешно вышли</h1>
+            <p>Спасибо, что путешествуете с нами!<br>Ждем вас снова в Mangystau Quest.</p>
+            
+            <div class="message-box">
+                <i class="fas fa-info-circle"></i>
+                <span>Ваши данные сохранены. При следующем входе ваш прогресс будет восстановлен.</span>
+            </div>
+            
+            <div class="btn-group">
+                <a href="index.html" class="btn-primary">
+                    <i class="fas fa-home"></i>
+                    <span>На главную</span>
+                </a>
+                <a href="login.html" class="btn-secondary">
+                    <i class="fas fa-sign-in-alt"></i>
+                    <span>Войти снова</span>
+                </a>
+            </div>
+
+            <div class="redirect-info">
+                <i class="fas fa-clock"></i>
+                <span>Автоматический переход через <span id="countdown" class="redirect-timer">5</span> секунд</span>
+                <a href="#" class="cancel-redirect" id="cancelRedirect">[остановить]</a>
+            </div>
+        </div>
+
+        <!-- Features after logout -->
+        <div class="features-section">
+            <div class="feature-item">
+                <div class="feature-icon">
+                    <i class="fas fa-mountain"></i>
+                </div>
+                <h3>50+ достопримечательностей</h3>
+                <p>Исследуйте уникальные места Мангистау</p>
+            </div>
+            <div class="feature-item">
+                <div class="feature-icon">
+                    <i class="fas fa-robot"></i>
+                </div>
+                <h3>AI гид 24/7</h3>
+                <p>Персональный помощник в любое время</p>
+            </div>
+            <div class="feature-item">
+                <div class="feature-icon">
+                    <i class="fas fa-tags"></i>
+                </div>
+                <h3>Скидки до 30%</h3>
+                <p>У партнеров программы лояльности</p>
+            </div>
+            <div class="feature-item">
+                <div class="feature-icon">
+                    <i class="fas fa-shield-alt"></i>
+                </div>
+                <h3>SOS 24/7</h3>
+                <p>Безопасность в любой точке</p>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer-premium">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>&copy; 2024 Mangystau Quest. Ваш цифровой гид по Мангистау</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Мобильное меню
+        const mobileToggle = document.getElementById('mobileToggle');
+        const navMenu = document.querySelector('.nav-menu');
+        
+        if (mobileToggle) {
+            mobileToggle.addEventListener('click', () => {
+                navMenu.classList.toggle('show');
+            });
+        }
+
+        // Удаляем данные пользователя из localStorage
+        function clearUserData() {
+            // Удаляем данные пользователя
+            localStorage.removeItem('mangystau_user');
+            localStorage.removeItem('mangystau_visits');
+            localStorage.removeItem('mangystau_achievements');
+            localStorage.removeItem('mangystau_savedPlaces');
+            
+            // Очищаем сессию если есть
+            sessionStorage.clear();
+            
+            console.log('✅ Все данные пользователя удалены');
+        }
+
+        // Вызываем очистку данных
+        clearUserData();
+
+        // Таймер обратного отсчета
+        let seconds = 5;
+        let timerActive = true;
+        let redirectUrl = 'index.html';
+        
+        const countdownElement = document.getElementById('countdown');
+        const cancelBtn = document.getElementById('cancelRedirect');
+        
+        const timer = setInterval(() => {
+            if (timerActive) {
+                seconds--;
+                if (countdownElement) {
+                    countdownElement.textContent = seconds;
+                }
+                
+                if (seconds <= 0) {
+                    clearInterval(timer);
+                    window.location.href = redirectUrl;
+                }
+            }
+        }, 1000);
+        
+        // Отмена автоматического перенаправления
+        cancelBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            timerActive = false;
+            cancelBtn.textContent = '[перенаправление отменено]';
+            cancelBtn.style.color = 'var(--danger)';
+            countdownElement.textContent = '∞';
+        });
+        
+        // Предотвращение случайного ухода при клике на ссылки
+        document.querySelectorAll('a:not(#cancelRedirect)').forEach(link => {
+            link.addEventListener('click', (e) => {
+                clearInterval(timer);
+            });
+        });
+        
+        // Анимация появления элементов
+        document.querySelectorAll('.feature-item').forEach((item, index) => {
+            item.style.animation = `fadeInUp 0.5s ease ${index * 0.1}s forwards`;
+            item.style.opacity = '0';
+        });
+    </script>
+</body>
+</html>
